@@ -10,7 +10,7 @@ export default function PesertaApp() {
   const [summary, setSummary] = useState<RegistrationSummary | null>(null);
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [logoDataUrl, setLogoDataUrl] = useState<string | null>(null);
-  const [quotaModalOpen, setQuotaModalOpen] = useState(false);
+  const [quotaModalOpen, setQuotaModalOpen] = useState(true);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const notify = useCallback((message: string, type: ToastType) => {
@@ -53,6 +53,7 @@ export default function PesertaApp() {
 
   const remainingQuota = summary?.remainingQuota ?? EVENT_CONFIG.maxTotalQuota;
   const maxTotalQuota = summary?.maxTotalQuota ?? EVENT_CONFIG.maxTotalQuota;
+  const isClosed = Boolean(summary?.isClosed || (summary && remainingQuota <= 0));
 
   const toastClasses: Record<ToastType, string> = {
     success: 'bg-emerald-950/90 border-emerald-400/50 text-emerald-100',
@@ -71,10 +72,17 @@ export default function PesertaApp() {
 
           <button
             type="button"
-            onClick={() => setQuotaModalOpen(true)}
-            className="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+            onClick={() => {
+              setQuotaModalOpen(true);
+              void refreshSummary();
+            }}
+            className={`px-4 py-2 rounded-lg font-bold text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums focus-visible:outline-none focus-visible:ring-2 ${
+              isClosed
+                ? 'bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-200 focus-visible:ring-rose-300'
+                : 'bg-amber-400 hover:bg-amber-300 text-emerald-950 focus-visible:ring-amber-300'
+            }`}
           >
-            Sisa Kuota {remainingQuota}/{maxTotalQuota}
+            {isClosed ? `Kuota Penuh (${maxTotalQuota}/${maxTotalQuota})` : `Sisa Kuota ${remainingQuota}/${maxTotalQuota}`}
           </button>
         </div>
       </header>

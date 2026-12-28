@@ -1,4 +1,4 @@
-import { _ as require_react, a as registerParticipant, c as EVENT_CONFIG, d as Search, f as RefreshCw, g as require_client, h as createLucideIcon, i as fetchRegistrationSummary, l as X, m as CircleCheck, n as checkNipEligibility, o as CompanyLogo, p as Download, r as fetchCompanyLogoDataUrl, s as require_jsx_runtime, t as PanitiaApp, u as TriangleAlert, v as __commonJSMin, y as __toESM } from "./src-bcXtogwx.js";
+import { _ as require_client, a as registerParticipant, b as __toESM, c as EVENT_CONFIG, d as Search, f as RefreshCw, g as createLucideIcon, h as CircleCheck, i as fetchRegistrationSummary, l as X, m as Download, n as checkNipEligibility, o as CompanyLogo, p as Lock, r as fetchCompanyLogoDataUrl, s as require_jsx_runtime, t as PanitiaApp, u as TriangleAlert, v as require_react, y as __commonJSMin } from "./src-CrMHlmXa.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12,6 +12,80 @@ var ArrowRight = createLucideIcon("arrow-right", [["path", {
 	d: "m12 5 7 7-7 7",
 	key: "xquz4c"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Calendar = createLucideIcon("calendar", [
+	["path", {
+		d: "M8 2v4",
+		key: "1cmpym"
+	}],
+	["path", {
+		d: "M16 2v4",
+		key: "4m81vk"
+	}],
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "4",
+		rx: "2",
+		key: "1hopcy"
+	}],
+	["path", {
+		d: "M3 10h18",
+		key: "8toen8"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Megaphone = createLucideIcon("megaphone", [
+	["path", {
+		d: "M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z",
+		key: "q8bfy3"
+	}],
+	["path", {
+		d: "M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14",
+		key: "1853fq"
+	}],
+	["path", {
+		d: "M8 6v8",
+		key: "15ugcq"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Sparkles = createLucideIcon("sparkles", [
+	["path", {
+		d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
+		key: "1s2grr"
+	}],
+	["path", {
+		d: "M20 2v4",
+		key: "1rf3ol"
+	}],
+	["path", {
+		d: "M22 4h-4",
+		key: "gwowj6"
+	}],
+	["circle", {
+		cx: "4",
+		cy: "20",
+		r: "2",
+		key: "6kqj1y"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -48,132 +122,148 @@ var UserPlus = createLucideIcon("user-plus", [
 var import_react = require_react();
 var import_client = require_client();
 var import_jsx_runtime = require_jsx_runtime();
-function QuotaModal({ open, onClose, summary, loading, onRefresh }) {
+function QuotaModal({ open, onClose, summary, loading }) {
 	if (!open) return null;
 	const maxTotal = summary?.maxTotalQuota ?? EVENT_CONFIG.maxTotalQuota;
-	const registered = summary?.totalRegistered ?? 0;
-	const remaining = summary?.remainingQuota ?? maxTotal;
+	const registered = summary ? summary.totalRegistered : null;
+	const remaining = summary ? summary.remainingQuota : null;
 	const deadline = summary?.deadline || EVENT_CONFIG.registrationDeadline;
-	const percent = maxTotal > 0 ? Math.min(100, Math.round(registered / maxTotal * 100)) : 0;
+	const isClosed = Boolean(summary?.isClosed || remaining !== null && remaining <= 0);
 	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm",
+		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md transition-opacity duration-300",
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-labelledby": "quota-modal-title",
-		onClick: onClose,
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "w-full max-w-md rounded-2xl bg-[#042b22] border border-emerald-400/25 p-6 shadow-2xl space-y-5",
-			onClick: (e) => e.stopPropagation(),
+			className: `rounded-3xl p-6 md:p-8 max-w-md w-full text-center space-y-5 relative overflow-hidden border shadow-[0_25px_60px_rgba(0,0,0,0.65)] backdrop-blur-2xl ${isClosed ? "border-rose-400/50 bg-[linear-gradient(145deg,rgba(76,5,25,0.88),rgba(2,44,34,0.95))]" : "border-amber-400/45 bg-[linear-gradient(145deg,rgba(6,78,59,0.88),rgba(2,44,34,0.94))]"}`,
 			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-start justify-between gap-4",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs font-medium text-amber-300",
-						children: "Informasi Kuota Pendaftaran"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						id: "quota-modal-title",
-						className: "text-xl font-bold text-white mt-0.5",
-						children: "Fun Run Ramadhan 2027"
-					})] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-						type: "button",
-						onClick: onClose,
-						"aria-label": "Tutup informasi kuota",
-						className: "p-2 rounded-lg text-emerald-100/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
-					})]
+				isClosed ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-extrabold uppercase tracking-wider",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, {
+						className: "w-3.5 h-3.5",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "PENDAFTARAN DITUTUP" })]
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/45 text-amber-300 text-xs font-extrabold uppercase tracking-wider",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Megaphone, {
+						className: "w-3.5 h-3.5",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "INFORMASI KUOTA PENDAFTARAN" })]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+					id: "quota-modal-title",
+					className: "text-xl md:text-2xl font-extrabold text-white leading-snug",
+					children: "Fun Run Ramadhan 2027"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "grid grid-cols-3 gap-3 text-center border-y border-emerald-500/20 py-4",
+					className: "grid grid-cols-3 gap-2.5 text-center",
 					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-emerald-200/70",
-								children: "Total Kuota"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-2xl font-extrabold text-white font-mono tabular-nums mt-1",
-								children: maxTotal
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-[11px] text-emerald-200/60",
-								children: "Peserta"
-							})
-						] }),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-emerald-200/70",
-								children: "Terdaftar"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-2xl font-extrabold text-emerald-300 font-mono tabular-nums mt-1",
-								children: loading ? "—" : registered
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-[11px] text-emerald-200/60",
-								children: "Peserta"
-							})
-						] }),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-amber-200/80",
-								children: "Sisa Kuota"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-2xl font-extrabold text-amber-300 font-mono tabular-nums mt-1",
-								children: loading ? "—" : remaining
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-[11px] text-emerald-200/60",
-								children: "Slot"
-							})
-						] })
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "p-3 rounded-2xl bg-white/10 border border-white/15",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] text-emerald-200/80 font-medium",
+									children: "Total Kuota"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-2xl font-black text-white tabular-nums mt-0.5",
+									children: maxTotal
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[10px] text-emerald-300",
+									children: "Peserta"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/40",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] text-emerald-200 font-medium",
+									children: "Sudah Daftar"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-2xl font-black text-emerald-300 tabular-nums mt-0.5",
+									children: loading && registered === null ? "..." : registered ?? 0
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[10px] text-emerald-200/80",
+									children: "Peserta"
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: `p-3 rounded-2xl border ${isClosed ? "bg-rose-500/20 border-rose-400/45" : "bg-amber-400/20 border-amber-400/45"}`,
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: `text-[11px] font-medium ${isClosed ? "text-rose-200" : "text-amber-200"}`,
+									children: "Sisa Kuota"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: `text-2xl font-black tabular-nums mt-0.5 ${isClosed ? "text-rose-300" : "text-amber-300"}`,
+									children: loading && remaining === null ? "..." : remaining ?? maxTotal
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: `text-[10px] ${isClosed ? "text-rose-200/80" : "text-amber-200/80"}`,
+									children: isClosed ? "Kuota Penuh" : "Slot Tersedia"
+								})
+							]
+						})
 					]
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "space-y-2",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center justify-between text-xs text-emerald-100/80",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Keterisian kuota" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "font-mono tabular-nums text-amber-300 font-semibold",
-							children: [percent, "%"]
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "h-2 rounded-full bg-emerald-950 overflow-hidden",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "h-full bg-amber-400 transition-all duration-300",
-							style: { width: `${percent}%` }
-						})
-					})]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "text-xs text-emerald-100/80 space-y-1.5 leading-relaxed",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: ["Batas akhir pendaftaran: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-						className: "text-amber-300",
-						children: deadline
-					})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
-						"Kuota maksimal ",
-						/* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
-							className: "text-white",
-							children: [EVENT_CONFIG.maxQuotaPerNip, " peserta per NIP"]
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: `p-3.5 rounded-2xl border text-xs space-y-1 ${isClosed ? "bg-black/40 border-rose-400/40" : "bg-black/35 border-amber-400/35"}`,
+					children: isClosed ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-rose-200 font-semibold uppercase tracking-wider text-[10px]",
+							children: "Status Pendaftaran"
 						}),
-						". Pendaftaran ditutup otomatis jika kuota ",
-						maxTotal,
-						" peserta terpenuhi."
-					] })]
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-base font-extrabold text-rose-300",
+							children: [
+								"Kuota ",
+								maxTotal,
+								" Peserta Terpenuhi"
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] text-emerald-100/80 pt-0.5 leading-relaxed",
+							children: "Terima kasih atas antusiasme Anda. Pendaftaran Fun Run Ramadhan 2027 telah ditutup otomatis karena seluruh slot sudah terisi."
+						})
+					] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-emerald-200/80 font-semibold uppercase tracking-wider text-[10px]",
+							children: "Batas Akhir Pendaftaran"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-base font-extrabold text-amber-300 inline-flex items-center justify-center gap-1.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Calendar, {
+								className: "w-4 h-4 shrink-0",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: deadline })]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-[11px] text-emerald-100/75 pt-0.5",
+							children: [
+								"Kuota maksimal ",
+								/* @__PURE__ */ import_jsx_runtime.jsxs("strong", {
+									className: "text-white",
+									children: [EVENT_CONFIG.maxQuotaPerNip, " orang per NIP"]
+								}),
+								". Pendaftaran ditutup otomatis jika kuota ",
+								maxTotal,
+								" peserta terpenuhi."
+							]
+						})
+					] })
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-center gap-3 pt-1",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: onRefresh,
-						disabled: loading,
-						className: "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-400/25 hover:bg-white/5 text-emerald-100 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-3.5 h-3.5 ${loading ? "animate-spin" : ""}` }), "Perbarui"]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-						type: "button",
-						onClick: onClose,
-						className: "flex-1 py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm transition-colors cursor-pointer whitespace-nowrap",
-						children: "Lanjutkan ke Pendaftaran"
+				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: onClose,
+					className: `w-full py-3.5 rounded-2xl font-extrabold text-sm shadow-lg transition cursor-pointer inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 ${isClosed ? "bg-white/10 hover:bg-white/20 border border-white/20 text-white focus-visible:ring-rose-300" : "bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-emerald-950 focus-visible:ring-amber-300"}`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isClosed ? "Tutup Informasi" : "Lanjutkan ke Pendaftaran" }), !isClosed && /* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, {
+						className: "w-4 h-4",
+						"aria-hidden": "true"
 					})]
 				})
 			]
@@ -2920,6 +3010,7 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 	const totalRegistered = summary?.totalRegistered ?? 0;
 	const remainingQuota = summary?.remainingQuota ?? maxTotal;
 	const deadline = summary?.deadline || EVENT_CONFIG.registrationDeadline;
+	const isQuotaClosed = Boolean(summary?.isClosed || summary && remainingQuota <= 0);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "max-w-4xl mx-auto space-y-8",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
@@ -2974,7 +3065,7 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 						className: "text-xs text-emerald-200/70",
 						children: "Sisa Slot"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-2xl font-bold text-amber-300 font-mono tabular-nums mt-0.5",
+						className: `text-2xl font-bold font-mono tabular-nums mt-0.5 ${isQuotaClosed ? "text-rose-300" : "text-amber-300"}`,
 						children: summaryLoading ? "—" : remainingQuota
 					})] }),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -3002,6 +3093,57 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 			ticket,
 			logoDataUrl,
 			onRegisterAnother: resetForAnotherParticipant
+		}) : isQuotaClosed ? /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+			className: "rounded-2xl bg-[linear-gradient(145deg,rgba(76,5,25,0.45),rgba(4,43,34,0.85))] border border-rose-400/40 p-8 sm:p-10 text-center space-y-4",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/45 flex items-center justify-center mx-auto text-rose-300",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Lock, {
+						className: "w-6 h-6",
+						"aria-hidden": "true"
+					})
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "space-y-2 max-w-md mx-auto",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs font-bold uppercase tracking-wider text-rose-300",
+							children: "Pendaftaran Ditutup"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
+							className: "text-2xl font-extrabold text-white",
+							children: [
+								"Kuota ",
+								maxTotal,
+								" Peserta Sudah Terpenuhi"
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-sm text-emerald-100/80 leading-relaxed",
+							children: [
+								"Terima kasih atas antusiasme Anda. Seluruh slot Fun Run Ramadhan 2027 (",
+								totalRegistered,
+								"/",
+								maxTotal,
+								") telah terisi sehingga formulir pendaftaran dikunci otomatis."
+							]
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "pt-2",
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: onRefreshSummary,
+						disabled: summaryLoading,
+						className: "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-emerald-400/25 hover:bg-white/5 text-emerald-100 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, {
+							className: `w-3.5 h-3.5 ${summaryLoading ? "animate-spin" : ""}`,
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: summaryLoading ? "Memeriksa..." : "Cek Ulang Status Kuota" })]
+					})
+				})
+			]
 		}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-6 sm:p-8 space-y-8",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
@@ -3343,7 +3485,7 @@ function PesertaApp() {
 	const [summary, setSummary] = import_react.useState(null);
 	const [summaryLoading, setSummaryLoading] = import_react.useState(false);
 	const [logoDataUrl, setLogoDataUrl] = import_react.useState(null);
-	const [quotaModalOpen, setQuotaModalOpen] = import_react.useState(false);
+	const [quotaModalOpen, setQuotaModalOpen] = import_react.useState(true);
 	const [toast, setToast] = import_react.useState(null);
 	const notify = import_react.useCallback((message, type) => {
 		setToast({
@@ -3378,6 +3520,7 @@ function PesertaApp() {
 	}, [refreshSummary, loadLogo]);
 	const remainingQuota = summary?.remainingQuota ?? EVENT_CONFIG.maxTotalQuota;
 	const maxTotalQuota = summary?.maxTotalQuota ?? EVENT_CONFIG.maxTotalQuota;
+	const isClosed = Boolean(summary?.isClosed || summary && remainingQuota <= 0);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "min-h-screen flex flex-col",
 		children: [
@@ -3388,16 +3531,14 @@ function PesertaApp() {
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: "text-base sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0",
 						children: "Fun Run Ramadhan 2027"
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
-						onClick: () => setQuotaModalOpen(true),
-						className: "px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300",
-						children: [
-							"Sisa Kuota ",
-							remainingQuota,
-							"/",
-							maxTotalQuota
-						]
+						onClick: () => {
+							setQuotaModalOpen(true);
+							refreshSummary();
+						},
+						className: `px-4 py-2 rounded-lg font-bold text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums focus-visible:outline-none focus-visible:ring-2 ${isClosed ? "bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-200 focus-visible:ring-rose-300" : "bg-amber-400 hover:bg-amber-300 text-emerald-950 focus-visible:ring-amber-300"}`,
+						children: isClosed ? `Kuota Penuh (${maxTotalQuota}/${maxTotalQuota})` : `Sisa Kuota ${remainingQuota}/${maxTotalQuota}`
 					})]
 				})
 			}),

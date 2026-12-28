@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Search, AlertTriangle, CheckCircle2, ArrowRight, RefreshCw } from 'lucide-react';
+import { Search, AlertTriangle, CheckCircle2, ArrowRight, RefreshCw, Lock } from 'lucide-react';
 import { CompanyLogo } from './CompanyLogo';
 import { ETicketCard } from './ETicketCard';
 import { EVENT_CONFIG } from '../config';
@@ -212,6 +212,7 @@ export function ParticipantPage({
   const totalRegistered = summary?.totalRegistered ?? 0;
   const remainingQuota = summary?.remainingQuota ?? maxTotal;
   const deadline = summary?.deadline || EVENT_CONFIG.registrationDeadline;
+  const isQuotaClosed = Boolean(summary?.isClosed || (summary && remainingQuota <= 0));
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
@@ -246,7 +247,11 @@ export function ParticipantPage({
           </div>
           <div>
             <p className="text-xs text-emerald-200/70">Sisa Slot</p>
-            <p className="text-2xl font-bold text-amber-300 font-mono tabular-nums mt-0.5">
+            <p
+              className={`text-2xl font-bold font-mono tabular-nums mt-0.5 ${
+                isQuotaClosed ? 'text-rose-300' : 'text-amber-300'
+              }`}
+            >
               {summaryLoading ? '—' : remainingQuota}
             </p>
           </div>
@@ -273,6 +278,34 @@ export function ParticipantPage({
           logoDataUrl={logoDataUrl}
           onRegisterAnother={resetForAnotherParticipant}
         />
+      ) : isQuotaClosed ? (
+        <section className="rounded-2xl bg-[linear-gradient(145deg,rgba(76,5,25,0.45),rgba(4,43,34,0.85))] border border-rose-400/40 p-8 sm:p-10 text-center space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/45 flex items-center justify-center mx-auto text-rose-300">
+            <Lock className="w-6 h-6" aria-hidden="true" />
+          </div>
+          <div className="space-y-2 max-w-md mx-auto">
+            <p className="text-xs font-bold uppercase tracking-wider text-rose-300">
+              Pendaftaran Ditutup
+            </p>
+            <h2 className="text-2xl font-extrabold text-white">
+              Kuota {maxTotal} Peserta Sudah Terpenuhi
+            </h2>
+            <p className="text-sm text-emerald-100/80 leading-relaxed">
+              Terima kasih atas antusiasme Anda. Seluruh slot Fun Run Ramadhan 2027 ({totalRegistered}/{maxTotal}) telah terisi sehingga formulir pendaftaran dikunci otomatis.
+            </p>
+          </div>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={onRefreshSummary}
+              disabled={summaryLoading}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-emerald-400/25 hover:bg-white/5 text-emerald-100 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${summaryLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <span>{summaryLoading ? 'Memeriksa...' : 'Cek Ulang Status Kuota'}</span>
+            </button>
+          </div>
+        </section>
       ) : (
         <div className="rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-6 sm:p-8 space-y-8">
           {/* Step 1: Verifikasi NIP */}

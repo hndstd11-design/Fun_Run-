@@ -23,6 +23,9 @@ interface GasWindow {
   };
 }
 
+const GAS_PERMISSION_HINT =
+  'Pastikan Google Apps Script sudah di-deploy ulang memakai google-apps-script/Kode.gs terbaru dengan pengaturan Execute as: "Me" dan Who has access: "Anyone".';
+
 function getGasRunner() {
   const g = window as unknown as GasWindow;
   return g.google?.script?.run;
@@ -71,7 +74,7 @@ function buildUrlWithParams(baseUrl: string, params: Record<string, string>): st
   return url.toString();
 }
 
-function requestJsonp<T>(baseUrl: string, params: Record<string, string>, timeoutMs = 15000): Promise<T> {
+function requestJsonp<T>(baseUrl: string, params: Record<string, string>, timeoutMs = 20000): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const callbackName = `__frr_cb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
     const script = document.createElement('script');
@@ -92,7 +95,7 @@ function requestJsonp<T>(baseUrl: string, params: Record<string, string>, timeou
       if (settled) return;
       settled = true;
       cleanup();
-      reject(new Error('Koneksi ke Google Apps Script melewati batas waktu.'));
+      reject(new Error(`Koneksi ke Google Apps Script timeout. ${GAS_PERMISSION_HINT}`));
     }, timeoutMs);
 
     (window as unknown as Record<string, unknown>)[callbackName] = (data: T) => {
@@ -110,7 +113,7 @@ function requestJsonp<T>(baseUrl: string, params: Record<string, string>, timeou
       settled = true;
       window.clearTimeout(timer);
       cleanup();
-      reject(new Error('Gagal terhubung ke Google Apps Script. Pastikan akses deployment diset "Anyone".'));
+      reject(new Error(`Tidak dapat membaca respons Google Apps Script. ${GAS_PERMISSION_HINT}`));
     };
 
     document.body.appendChild(script);
@@ -132,21 +135,30 @@ async function postToGas<T>(body: Record<string, unknown>, timeoutMs = 25000): P
     });
 
     if (!response.ok) {
-      throw new Error(`Server mengembalikan status HTTP ${response.status}.`);
+      throw new Error(`Server mengembalikan HTTP ${response.status}. ${GAS_PERMISSION_HINT}`);
     }
 
     const rawText = await response.text();
     try {
       return JSON.parse(rawText) as T;
     } catch {
-      throw new Error('Respons server bukan JSON valid.');
+      throw new Error(`Respons server bukan JSON valid (kemungkinan dialihkan ke halaman login Google). ${GAS_PERMISSION_HINT}`);
     }
+  } catch (err) {
+    if (err instanceof Error && (err.name === 'AbortError' || /failed to fetch/i.test(err.message))) {
+      throw new Error(`Koneksi CORS/jaringan ke Google Apps Script diblokir. ${GAS_PERMISSION_HINT}`);
+    }
+    throw err instanceof Error ? err : new Error(`Gagal menghubungi Google Apps Script. ${GAS_PERMISSION_HINT}`);
   } finally {
     window.clearTimeout(timer);
   }
 }
 
-async function requestGas<T>(
+/**
+ * Untuk aksi baca/verifikasi dari domain eksternal (GitHub Pages), gunakan JSONP lebih dulu
+ * karena bebas masalah redirect CORS Google Apps Script, lalu fallback ke POST bila gagal.
+ */
+async function requestGasJsonpFirst<T>(
   gasMethod: string,
   gasArgs: unknown[],
   params: Record<string, string>,
@@ -157,25 +169,25 @@ async function requestGas<T>(
 
   const baseUrl = ensureGasUrl();
   try {
-    return await postToGas<T>(params);
-  } catch (postError) {
+    return await requestJsonp<T>(baseUrl, params);
+  } catch (jsonpError) {
     try {
-      return await requestJsonp<T>(baseUrl, params);
+      return await postToGas<T>(params);
     } catch {
-      throw postError instanceof Error
-        ? postError
-        : new Error('Gagal terhubung ke Google Apps Script.');
+      throw jsonpError instanceof Error
+        ? jsonpError
+        : new Error(`Gagal terhubung ke Google Apps Script. ${GAS_PERMISSION_HINT}`);
     }
   }
 }
 
 export async function fetchRegistrationSummary(): Promise<RegistrationSummary> {
-  return requestGas<RegistrationSummary>('getRegistrationSummary', [], { action: 'getsummary' });
+  return requestGasJsonpFirst<RegistrationSummary>('getRegistrationSummary', [], { action: 'getsummary' });
 }
 
 export async function checkNipEligibility(nip: string): Promise<NipEligibilityResponse> {
   const cleanNip = nip.trim().toUpperCase();
-  return requestGas<NipEligibilityResponse>('checkNipEligibility', [cleanNip], {
+  return requestGasJsonpFirst<NipEligibilityResponse>('checkNipEligibility', [cleanNip], {
     action: 'checknip',
     nip: cleanNip,
   });
@@ -185,7 +197,34 @@ export async function registerParticipant(payload: RegisterPayload): Promise<Reg
   if (getGasRunner()) {
     return callGasRun<RegisterResponse>('registerParticipant', [payload]);
   }
-  return postToGas<RegisterResponse>({ action: 'register', payload });
+
+  const baseUrl = ensureGasUrl();
+  try {
+    return await postToGas<RegisterResponse>({ action: 'register', payload });
+  } catch (postError) {
+    // Fallback ke GET JSONP agar pendaftaran tetap berhasil meski POST diblokir CORS
+    try {
+      return await requestJsonp<RegisterResponse>(baseUrl, {
+        action: 'register',
+        nip: payload.nip,
+        nama: payload.nama,
+        namaBib: payload.namaBib,
+        gender: payload.gender,
+        tglLahir: payload.tglLahir,
+        usia: payload.usia,
+        wa: payload.wa,
+        email: payload.email,
+        kategori: payload.kategori,
+        jersey: payload.jersey,
+        darurat: payload.darurat,
+        medis: payload.medis,
+      });
+    } catch {
+      throw postError instanceof Error
+        ? postError
+        : new Error(`Gagal menyimpan pendaftaran ke Google Sheets. ${GAS_PERMISSION_HINT}`);
+    }
+  }
 }
 
 export async function fetchParticipants(): Promise<Participant[]> {
@@ -194,7 +233,7 @@ export async function fetchParticipants(): Promise<Participant[]> {
     return Array.isArray(list) ? list : [];
   }
 
-  const res = await requestGas<{
+  const res = await requestGasJsonpFirst<{
     success: boolean;
     participants?: Participant[];
     message?: string;
@@ -208,7 +247,7 @@ export async function fetchParticipants(): Promise<Participant[]> {
 
 export async function checkInParticipant(bib: string): Promise<CheckInResponse> {
   const cleanBib = bib.trim().toUpperCase();
-  return requestGas<CheckInResponse>('checkInParticipant', [cleanBib], {
+  return requestGasJsonpFirst<CheckInResponse>('checkInParticipant', [cleanBib], {
     action: 'checkin',
     bib: cleanBib,
   });
@@ -217,7 +256,7 @@ export async function checkInParticipant(bib: string): Promise<CheckInResponse> 
 export async function fetchCompanyLogoDataUrl(fileId?: string): Promise<LogoResponse> {
   const params: Record<string, string> = { action: 'getlogo' };
   if (fileId) params.fileId = fileId;
-  return requestGas<LogoResponse>('getCompanyLogoDataUrl', [fileId], params);
+  return requestGasJsonpFirst<LogoResponse>('getCompanyLogoDataUrl', [fileId], params);
 }
 
 export async function verifyPanitiaPin(pin: string): Promise<{ success: boolean; message: string }> {
@@ -233,7 +272,7 @@ export async function verifyPanitiaPin(pin: string): Promise<{ success: boolean;
         return { success: res.success, message: res.message };
       }
     } catch {
-      // Fallback ke PIN bawaan jika deployment Kode.gs lama belum menyertakan verifypin
+      // Fallback ke PIN bawaan jika deployment Kode.gs belum menyertakan verifypin
     }
   }
 

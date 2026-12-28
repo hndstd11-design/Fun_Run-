@@ -185,6 +185,23 @@ function doGet(e) {
     return buildApiResponse(checkNipEligibility(params.nip), cb);
   }
 
+  if (action === 'register') {
+    return buildApiResponse(registerParticipant({
+      nip: params.nip,
+      nama: params.nama,
+      namaBib: params.namaBib,
+      gender: params.gender,
+      tglLahir: params.tglLahir,
+      usia: params.usia,
+      wa: params.wa,
+      email: params.email,
+      kategori: params.kategori || 'Fun Run',
+      jersey: params.jersey || '-',
+      darurat: params.darurat,
+      medis: params.medis,
+    }), cb);
+  }
+
   if (action === 'getlogo') {
     return buildApiResponse(getCompanyLogoDataUrl(params.fileId), cb);
   }

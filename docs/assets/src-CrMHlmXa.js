@@ -11588,6 +11588,7 @@ var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((expor
 			props: maybeKey
 		};
 	}
+	exports.Fragment = Symbol.for("react.fragment");
 	exports.jsx = jsxProd;
 	exports.jsxs = jsxProd;
 }));
@@ -11672,6 +11673,7 @@ function CompanyLogo({ logoDataUrl, sizeClass = "w-16 h-16", alt = "Logo Perusah
 	});
 }
 // src/services/gasApi.ts
+var GAS_PERMISSION_HINT = "Pastikan Google Apps Script sudah di-deploy ulang memakai google-apps-script/Kode.gs terbaru dengan pengaturan Execute as: \"Me\" dan Who has access: \"Anyone\".";
 function getGasRunner() {
 	return window.google?.script?.run;
 }
@@ -11706,7 +11708,7 @@ function buildUrlWithParams(baseUrl, params) {
 	});
 	return url.toString();
 }
-function requestJsonp(baseUrl, params, timeoutMs = 15e3) {
+function requestJsonp(baseUrl, params, timeoutMs = 2e4) {
 	return new Promise((resolve, reject) => {
 		const callbackName = `__frr_cb_${Date.now()}_${Math.floor(Math.random() * 1e5)}`;
 		const script = document.createElement("script");
@@ -11723,7 +11725,7 @@ function requestJsonp(baseUrl, params, timeoutMs = 15e3) {
 			if (settled) return;
 			settled = true;
 			cleanup();
-			reject(/* @__PURE__ */ new Error("Koneksi ke Google Apps Script melewati batas waktu."));
+			reject(/* @__PURE__ */ new Error(`Koneksi ke Google Apps Script timeout. ${GAS_PERMISSION_HINT}`));
 		}, timeoutMs);
 		window[callbackName] = (data) => {
 			if (settled) return;
@@ -11742,7 +11744,7 @@ function requestJsonp(baseUrl, params, timeoutMs = 15e3) {
 			settled = true;
 			window.clearTimeout(timer);
 			cleanup();
-			reject(/* @__PURE__ */ new Error("Gagal terhubung ke Google Apps Script. Pastikan akses deployment diset \"Anyone\"."));
+			reject(/* @__PURE__ */ new Error(`Tidak dapat membaca respons Google Apps Script. ${GAS_PERMISSION_HINT}`));
 		};
 		document.body.appendChild(script);
 	});
@@ -11759,59 +11761,89 @@ async function postToGas(body, timeoutMs = 25e3) {
 			redirect: "follow",
 			signal: controller.signal
 		});
-		if (!response.ok) throw new Error(`Server mengembalikan status HTTP ${response.status}.`);
+		if (!response.ok) throw new Error(`Server mengembalikan HTTP ${response.status}. ${GAS_PERMISSION_HINT}`);
 		const rawText = await response.text();
 		try {
 			return JSON.parse(rawText);
 		} catch {
-			throw new Error("Respons server bukan JSON valid.");
+			throw new Error(`Respons server bukan JSON valid (kemungkinan dialihkan ke halaman login Google). ${GAS_PERMISSION_HINT}`);
 		}
+	} catch (err) {
+		if (err instanceof Error && (err.name === "AbortError" || /failed to fetch/i.test(err.message))) throw new Error(`Koneksi CORS/jaringan ke Google Apps Script diblokir. ${GAS_PERMISSION_HINT}`);
+		throw err instanceof Error ? err : /* @__PURE__ */ new Error(`Gagal menghubungi Google Apps Script. ${GAS_PERMISSION_HINT}`);
 	} finally {
 		window.clearTimeout(timer);
 	}
 }
-async function requestGas(gasMethod, gasArgs, params) {
+/**
+* Untuk aksi baca/verifikasi dari domain eksternal (GitHub Pages), gunakan JSONP lebih dulu
+* karena bebas masalah redirect CORS Google Apps Script, lalu fallback ke POST bila gagal.
+*/
+async function requestGasJsonpFirst(gasMethod, gasArgs, params) {
 	if (getGasRunner()) return callGasRun(gasMethod, gasArgs);
 	const baseUrl = ensureGasUrl();
 	try {
-		return await postToGas(params);
-	} catch (postError) {
+		return await requestJsonp(baseUrl, params);
+	} catch (jsonpError) {
 		try {
-			return await requestJsonp(baseUrl, params);
+			return await postToGas(params);
 		} catch {
-			throw postError instanceof Error ? postError : /* @__PURE__ */ new Error("Gagal terhubung ke Google Apps Script.");
+			throw jsonpError instanceof Error ? jsonpError : /* @__PURE__ */ new Error(`Gagal terhubung ke Google Apps Script. ${GAS_PERMISSION_HINT}`);
 		}
 	}
 }
 async function fetchRegistrationSummary() {
-	return requestGas("getRegistrationSummary", [], { action: "getsummary" });
+	return requestGasJsonpFirst("getRegistrationSummary", [], { action: "getsummary" });
 }
 async function checkNipEligibility(nip) {
 	const cleanNip = nip.trim().toUpperCase();
-	return requestGas("checkNipEligibility", [cleanNip], {
+	return requestGasJsonpFirst("checkNipEligibility", [cleanNip], {
 		action: "checknip",
 		nip: cleanNip
 	});
 }
 async function registerParticipant(payload) {
 	if (getGasRunner()) return callGasRun("registerParticipant", [payload]);
-	return postToGas({
-		action: "register",
-		payload
-	});
+	const baseUrl = ensureGasUrl();
+	try {
+		return await postToGas({
+			action: "register",
+			payload
+		});
+	} catch (postError) {
+		try {
+			return await requestJsonp(baseUrl, {
+				action: "register",
+				nip: payload.nip,
+				nama: payload.nama,
+				namaBib: payload.namaBib,
+				gender: payload.gender,
+				tglLahir: payload.tglLahir,
+				usia: payload.usia,
+				wa: payload.wa,
+				email: payload.email,
+				kategori: payload.kategori,
+				jersey: payload.jersey,
+				darurat: payload.darurat,
+				medis: payload.medis
+			});
+		} catch {
+			throw postError instanceof Error ? postError : /* @__PURE__ */ new Error(`Gagal menyimpan pendaftaran ke Google Sheets. ${GAS_PERMISSION_HINT}`);
+		}
+	}
 }
 async function fetchParticipants() {
 	if (getGasRunner()) {
 		const list = await callGasRun("getParticipants", []);
 		return Array.isArray(list) ? list : [];
 	}
-	const res = await requestGas("getParticipants", [], { action: "getparticipants" });
+	const res = await requestGasJsonpFirst("getParticipants", [], { action: "getparticipants" });
 	if (!res || !res.success) throw new Error(res?.message || "Gagal membaca data peserta dari Spreadsheet.");
 	return Array.isArray(res.participants) ? res.participants : [];
 }
 async function checkInParticipant(bib) {
 	const cleanBib = bib.trim().toUpperCase();
-	return requestGas("checkInParticipant", [cleanBib], {
+	return requestGasJsonpFirst("checkInParticipant", [cleanBib], {
 		action: "checkin",
 		bib: cleanBib
 	});
@@ -11819,7 +11851,7 @@ async function checkInParticipant(bib) {
 async function fetchCompanyLogoDataUrl(fileId) {
 	const params = { action: "getlogo" };
 	if (fileId) params.fileId = fileId;
-	return requestGas("getCompanyLogoDataUrl", [fileId], params);
+	return requestGasJsonpFirst("getCompanyLogoDataUrl", [fileId], params);
 }
 async function verifyPanitiaPin(pin) {
 	const cleanPin = pin.trim();
@@ -52291,4 +52323,4 @@ function PanitiaApp() {
 		]
 	});
 }
-export { require_react as _, registerParticipant as a, EVENT_CONFIG as c, Search as d, RefreshCw as f, require_client as g, createLucideIcon as h, fetchRegistrationSummary as i, X as l, CircleCheck as m, checkNipEligibility as n, CompanyLogo as o, Download as p, fetchCompanyLogoDataUrl as r, require_jsx_runtime as s, PanitiaApp as t, TriangleAlert as u, __commonJSMin as v, __toESM as y };
+export { require_client as _, registerParticipant as a, __toESM as b, EVENT_CONFIG as c, Search as d, RefreshCw as f, createLucideIcon as g, CircleCheck as h, fetchRegistrationSummary as i, X as l, Download as m, checkNipEligibility as n, CompanyLogo as o, Lock as p, fetchCompanyLogoDataUrl as r, require_jsx_runtime as s, PanitiaApp as t, TriangleAlert as u, require_react as v, __commonJSMin as y };

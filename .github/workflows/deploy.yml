@@ -25,17 +25,24 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: '22'
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
 
       - name: Build application
         env:
           VITE_GAS_WEBAPP_URL: ${{ vars.VITE_GAS_WEBAPP_URL || secrets.VITE_GAS_WEBAPP_URL }}
           VITE_PANITIA_PIN: ${{ vars.VITE_PANITIA_PIN || secrets.VITE_PANITIA_PIN || '1234' }}
         run: npm run build
+
+      - name: Add .nojekyll file
+        run: touch ./dist/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,17 +1,4 @@
-import { _ as require_client, a as registerParticipant, b as __toESM, c as EVENT_CONFIG, d as Search, f as RefreshCw, g as createLucideIcon, h as CircleCheck, i as fetchRegistrationSummary, l as X, m as Download, n as checkNipEligibility, o as CompanyLogo, p as Lock, r as fetchCompanyLogoDataUrl, s as require_jsx_runtime, t as PanitiaApp, u as TriangleAlert, v as require_react, y as __commonJSMin } from "./src-9Jk5aovH.js";
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ArrowRight = createLucideIcon("arrow-right", [["path", {
-	d: "M5 12h14",
-	key: "1ays0h"
-}], ["path", {
-	d: "m12 5 7 7-7 7",
-	key: "xquz4c"
-}]]);
+import { _ as require_react, a as registerParticipant, c as EVENT_CONFIG, d as RefreshCw, f as Lock, g as require_client, h as createLucideIcon, i as fetchRegistrationSummary, l as X, m as CircleCheck, n as checkNipEligibility, o as CompanyLogo, p as Download, r as fetchCompanyLogoDataUrl, s as require_jsx_runtime, t as PanitiaApp, u as TriangleAlert, v as __commonJSMin, y as __toESM } from "./src-D_s2PE_1.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -46,6 +33,30 @@ var Calendar = createLucideIcon("calendar", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChartColumn = createLucideIcon("chart-column", [
+	["path", {
+		d: "M3 3v16a2 2 0 0 0 2 2h16",
+		key: "c24i48"
+	}],
+	["path", {
+		d: "M18 17V9",
+		key: "2bz60n"
+	}],
+	["path", {
+		d: "M13 17V5",
+		key: "1frdt8"
+	}],
+	["path", {
+		d: "M8 17v-3",
+		key: "17ska0"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Megaphone = createLucideIcon("megaphone", [
 	["path", {
 		d: "M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z",
@@ -60,6 +71,44 @@ var Megaphone = createLucideIcon("megaphone", [
 		key: "15ugcq"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Moon = createLucideIcon("moon", [["path", {
+	d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
+	key: "kfwtm"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Plus = createLucideIcon("plus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Search = createLucideIcon("search", [["path", {
+	d: "m21 21-4.34-4.34",
+	key: "14j7rj"
+}], ["circle", {
+	cx: "11",
+	cy: "11",
+	r: "8",
+	key: "4ej97u"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -86,38 +135,6 @@ var Sparkles = createLucideIcon("sparkles", [
 		key: "6kqj1y"
 	}]
 ]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var UserPlus = createLucideIcon("user-plus", [
-	["path", {
-		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
-		key: "1yyitq"
-	}],
-	["circle", {
-		cx: "9",
-		cy: "7",
-		r: "4",
-		key: "nufk8"
-	}],
-	["line", {
-		x1: "19",
-		x2: "19",
-		y1: "8",
-		y2: "14",
-		key: "1bvyxn"
-	}],
-	["line", {
-		x1: "22",
-		x2: "16",
-		y1: "11",
-		y2: "11",
-		key: "1shjgl"
-	}]
-]);
 // src/components/QuotaModal.tsx
 var import_react = require_react();
 var import_client = require_client();
@@ -135,7 +152,7 @@ function QuotaModal({ open, onClose, summary, loading }) {
 		"aria-modal": "true",
 		"aria-labelledby": "quota-modal-title",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: `rounded-3xl p-6 md:p-8 max-w-md w-full text-center space-y-5 relative overflow-hidden border shadow-[0_25px_60px_rgba(0,0,0,0.65)] backdrop-blur-2xl ${isClosed ? "border-rose-400/50 bg-[linear-gradient(145deg,rgba(76,5,25,0.88),rgba(2,44,34,0.95))]" : "border-amber-400/45 bg-[linear-gradient(145deg,rgba(6,78,59,0.88),rgba(2,44,34,0.94))]"}`,
+			className: `rounded-3xl p-6 md:p-8 max-w-md w-full text-center space-y-5 relative overflow-hidden ${isClosed ? "glass-modal-closed" : "glass-modal"}`,
 			children: [
 				isClosed ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-extrabold uppercase tracking-wider",
@@ -2688,7 +2705,7 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }) {
 		const canvas = qrCanvasRef.current;
 		if (!canvas || !bibValue || bibValue === "-") return;
 		import_browser.default.toCanvas(canvas, bibValue, {
-			width: 196,
+			width: 190,
 			margin: 1,
 			color: {
 				dark: "#022c22",
@@ -2701,16 +2718,14 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }) {
 	}, [bibValue]);
 	const handleDownloadPng = async () => {
 		const canvas = document.createElement("canvas");
-		canvas.width = 480;
-		canvas.height = 640;
+		canvas.width = 440;
+		canvas.height = 590;
 		const ctx = canvas.getContext("2d");
 		if (!ctx) return;
 		ctx.fillStyle = "#022c22";
 		ctx.fillRect(0, 0, canvas.width, canvas.height);
-		ctx.fillStyle = "#fbbf24";
-		ctx.fillRect(0, 0, canvas.width, 6);
 		ctx.fillStyle = "#ffffff";
-		drawRoundedRect(ctx, 200, 28, 80, 58, 14);
+		drawRoundedRect(ctx, 185, 22, 70, 52, 12);
 		ctx.fill();
 		let logoDrawn = false;
 		if (logoDataUrl) try {
@@ -2720,41 +2735,41 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }) {
 				el.onerror = reject;
 				el.src = logoDataUrl;
 			});
-			ctx.drawImage(img, 208, 34, 64, 46);
+			ctx.drawImage(img, 191, 26, 58, 44);
 			logoDrawn = true;
 		} catch {
 			logoDrawn = false;
 		}
-		if (!logoDrawn) drawFallbackLogo(ctx, 208, 34, 64, 46);
+		if (!logoDrawn) drawFallbackLogo(ctx, 191, 26, 58, 44);
 		ctx.fillStyle = "#fbbf24";
-		ctx.font = "bold 20px \"Plus Jakarta Sans\", sans-serif";
+		ctx.font = "bold 17px sans-serif";
 		ctx.textAlign = "center";
-		ctx.fillText("FUN RUN RAMADHAN 2027", 240, 118);
+		ctx.fillText("FUN RUN RAMADHAN 2027", 220, 98);
 		ctx.fillStyle = "#a7f3d0";
-		ctx.font = "11px \"Plus Jakarta Sans\", sans-serif";
-		ctx.fillText(EVENT_CONFIG.theme.toUpperCase(), 240, 138);
+		ctx.font = "10px sans-serif";
+		ctx.fillText(EVENT_CONFIG.theme.toUpperCase(), 220, 116);
 		ctx.fillStyle = "#ffffff";
-		drawRoundedRect(ctx, 100, 162, 280, 280, 22);
+		drawRoundedRect(ctx, 85, 134, 270, 270, 20);
 		ctx.fill();
 		const qrSource = qrCanvasRef.current;
-		if (qrSource && !qrFailed) ctx.drawImage(qrSource, 132, 194, 216, 216);
+		if (qrSource && !qrFailed) ctx.drawImage(qrSource, 125, 174, 190, 190);
 		else {
 			ctx.fillStyle = "#022c22";
-			ctx.font = "bold 30px monospace";
-			ctx.fillText(bibValue, 240, 312);
+			ctx.font = "bold 24px monospace";
+			ctx.fillText(bibValue, 220, 275);
 		}
 		ctx.fillStyle = "#fbbf24";
-		ctx.font = "bold 42px \"JetBrains Mono\", monospace";
-		ctx.fillText(bibValue, 240, 494);
+		ctx.font = "bold 36px sans-serif";
+		ctx.fillText(bibValue, 220, 452);
 		ctx.fillStyle = "#ffffff";
-		ctx.font = "bold 20px \"Plus Jakarta Sans\", sans-serif";
-		ctx.fillText(String(ticket.nama || "").toUpperCase(), 240, 530);
+		ctx.font = "bold 18px sans-serif";
+		ctx.fillText(String(ticket.nama || "").toUpperCase(), 220, 486);
 		ctx.fillStyle = "#6ee7b7";
-		ctx.font = "600 13px \"Plus Jakarta Sans\", sans-serif";
-		ctx.fillText(`NIP: ${ticket.nip || "-"}  ·  BIB: ${ticket.namaBib || "-"}`, 240, 558);
-		ctx.fillStyle = "#cbd5e1";
-		ctx.font = "12px \"Plus Jakarta Sans\", sans-serif";
-		ctx.fillText("Tunjukkan E-Ticket ini saat pengambilan Race Pack", 240, 594);
+		ctx.font = "bold 13px sans-serif";
+		ctx.fillText(`NIP: ${ticket.nip || "-"}`, 220, 512);
+		ctx.fillStyle = "#d1fae5";
+		ctx.font = "14px sans-serif";
+		ctx.fillText("FUN RUN RAMADHAN 2027", 220, 538);
 		const link = document.createElement("a");
 		const safeName = String(ticket.nama || "peserta").replace(/\s+/g, "_").replace(/[^a-zA-Z0-9_-]/g, "");
 		link.download = `ETicket_${bibValue}_${safeName}.png`;
@@ -2762,101 +2777,112 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }) {
 		link.click();
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-		className: "max-w-xl mx-auto rounded-2xl bg-[#042b22]/90 border border-amber-400/35 p-6 sm:p-8 text-center space-y-6",
+		className: "glass-gold rounded-3xl p-6 md:p-10 text-center max-w-xl mx-auto",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "space-y-2",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "inline-flex items-center gap-2 text-emerald-300 text-xs font-semibold",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: ticket.duplicatePrevented ? "Data sudah terdaftar sebelumnya" : "Pendaftaran berhasil disimpan ke Spreadsheet" })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "text-2xl font-bold text-white tracking-tight",
-						children: "E-Ticket & QR Code Registrasi"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-emerald-100/75 max-w-md mx-auto",
-						children: "Simpan atau unduh E-Ticket ini untuk dipindai panitia saat pengambilan Race Pack."
-					})
-				]
+				className: "inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold mb-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
+					className: "w-3.5 h-3.5",
+					"aria-hidden": "true"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: ticket.duplicatePrevented ? "PESERTA SUDAH TERDAFTAR SEBELUMNYA" : "PENDAFTARAN BERHASIL TERDAFTAR" })]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+				className: "text-2xl font-extrabold text-white",
+				children: "E-Ticket & QR Code Registrasi"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+				className: "text-xs text-emerald-100/80 mt-1",
+				children: "Simpan atau unduh E-Ticket ini untuk dipindai panitia saat pengambilan Race Pack."
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "mx-auto w-full max-w-xs rounded-2xl bg-white text-slate-900 p-6 shadow-2xl space-y-4",
+				className: "my-6 p-6 rounded-3xl bg-white text-slate-900 shadow-2xl inline-block w-full max-w-xs",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center justify-center gap-3 pb-3 border-b border-slate-200",
+						className: "flex items-center justify-center gap-2.5 pb-3 mb-4 border-b border-slate-200",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(CompanyLogo, {
 							logoDataUrl,
-							sizeClass: "w-11 h-11",
-							alt: "Logo E-Ticket"
+							sizeClass: "w-10 h-10",
+							variant: "ticket",
+							alt: "Logo Perusahaan"
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "text-left",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-[11px] font-bold text-emerald-800 leading-tight",
-								children: "Official E-Ticket"
+								className: "text-[10px] font-extrabold tracking-widest text-emerald-800 uppercase leading-none",
+								children: "OFFICIAL E-TICKET"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs font-extrabold text-slate-900 leading-tight",
-								children: "Fun Run Ramadhan 2027"
+								className: "text-xs font-black text-slate-900 mt-0.5",
+								children: "FUN RUN RAMADHAN 2027"
 							})]
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "flex items-center justify-center py-1",
+						className: "flex justify-center",
 						children: !qrFailed ? /* @__PURE__ */ import_jsx_runtime.jsx("canvas", {
 							ref: qrCanvasRef,
-							className: "w-48 h-48 rounded-lg"
+							className: "w-[190px] h-[190px]"
 						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "w-48 h-48 rounded-xl border-2 border-emerald-950 flex flex-col items-center justify-center p-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs font-semibold text-emerald-800",
-								children: "Kode BIB"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "font-mono font-extrabold text-2xl text-emerald-950 mt-1",
-								children: bibValue
-							})]
+							className: "p-4 rounded-2xl border-2 border-emerald-950 bg-white text-center w-48",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-[10px] font-extrabold tracking-widest text-emerald-800 uppercase mb-1",
+									children: "QR CODE BIB"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "px-2 py-3 rounded-xl bg-emerald-950 text-amber-300 font-mono font-black text-lg tracking-wider",
+									children: bibValue
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-[10px] text-slate-500 mt-1.5",
+									children: "Tunjukkan kode ini saat Check-In"
+								})
+							]
 						})
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "pt-3 border-t border-slate-200 space-y-1",
+						className: "mt-4 pt-3 border-t border-slate-200",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-[11px] font-semibold text-emerald-800",
-								children: "Nomor BIB Peserta"
+								className: "text-[10px] font-bold uppercase tracking-widest text-emerald-700",
+								children: "NOMOR BIB PESERTA"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-3xl font-extrabold font-mono tabular-nums text-slate-900 tracking-tight",
+								className: "text-3xl font-black text-slate-900 tracking-tight tabular-nums",
 								children: bibValue
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm font-bold text-slate-900",
+								className: "text-sm font-bold text-slate-800 mt-1",
 								children: String(ticket.nama || "").toUpperCase()
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-slate-600 tabular-nums",
-								children: [
-									"NIP ",
-									ticket.nip || "-",
-									" · Nama BIB: ",
-									ticket.namaBib || "-"
-								]
+								className: "text-[11px] font-semibold text-emerald-700 mt-0.5",
+								children: ["NIP Karyawan: ", ticket.nip || "-"]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs text-slate-500 mt-1",
+								children: "Fun Run Ramadhan 2027"
 							})
 						]
 					})
 				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-col sm:flex-row gap-3 justify-center pt-1",
+				className: "flex flex-col sm:flex-row gap-3 justify-center",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
-					onClick: handleDownloadPng,
-					className: "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm transition-colors cursor-pointer whitespace-nowrap",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-4 h-4" }), "Unduh E-Ticket (PNG)"]
+					onClick: () => void handleDownloadPng(),
+					className: "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shadow-lg transition cursor-pointer touch-manipulation",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, {
+						className: "w-4 h-4",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Unduh E-Ticket (PNG)" })]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: onRegisterAnother,
-					className: "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-emerald-400/25 hover:bg-white/5 text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserPlus, { className: "w-4 h-4" }), "Daftarkan Peserta Lain"]
+					className: "inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, {
+						className: "w-4 h-4",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Daftarkan Peserta Lain (Maks. 2/NIP)" })]
 				})]
 			})
 		]
@@ -2885,7 +2911,7 @@ function computeAge(dobStr) {
 	if (monthDiff < 0 || monthDiff === 0 && today.getDate() < dob.getDate()) age -= 1;
 	return age >= 0 ? String(age) : "0";
 }
-function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUrl, onNotify }) {
+function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuotaModal, logoDataUrl, onNotify, toast, toastClasses, onCloseToast }) {
 	const [nipInput, setNipInput] = import_react.useState("");
 	const [checkingNip, setCheckingNip] = import_react.useState(false);
 	const [nipResult, setNipResult] = import_react.useState(null);
@@ -2943,14 +2969,14 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 		if (!namaBib.trim()) missing.push("Nama di BIB");
 		if (!gender.trim()) missing.push("Jenis Kelamin");
 		if (!tglLahir.trim()) missing.push("Tanggal Lahir");
-		if (!calculatedAge) missing.push("Usia");
+		if (!calculatedAge) missing.push("Usia (pilih tanggal lahir valid)");
 		if (!wa.trim()) missing.push("Nomor WhatsApp");
 		if (!email.trim()) missing.push("Alamat Email");
 		if (!darurat.trim()) missing.push("Kontak Darurat");
 		if (!medis.trim()) missing.push("Riwayat Medis");
-		if (!agreement) missing.push("Persetujuan pernyataan");
+		if (!agreement) missing.push("Centang Persetujuan Pernyataan");
 		if (missing.length > 0) {
-			onNotify(`Lengkapi kolom wajib berikut: ${missing.join(", ")}.`, "error");
+			onNotify(`Lengkapi kolom wajib berikut sebelum mendaftar: ${missing.join(", ")}.`, "error");
 			return;
 		}
 		setSubmitting(true);
@@ -2973,9 +2999,9 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 				setTicket(res);
 				onRefreshSummary();
 				onNotify(res.duplicatePrevented ? `Data atas nama ${res.nama} sudah terdaftar (BIB ${res.bib}).` : `Pendaftaran berhasil! Nomor BIB Anda: ${res.bib}.`, "success");
-			} else onNotify(res?.message || "Gagal menyimpan data pendaftaran ke Spreadsheet.", "error");
+			} else onNotify(res?.message || "Terjadi kesalahan saat menyimpan ke Spreadsheet.", "error");
 		} catch (err) {
-			onNotify(`Gagal menyimpan pendaftaran: ${err instanceof Error ? err.message : "Gangguan koneksi."}`, "error");
+			onNotify(`Gagal menyimpan data: ${err instanceof Error ? err.message : "Gangguan jaringan."}`, "error");
 		} finally {
 			setSubmitting(false);
 		}
@@ -3011,104 +3037,101 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 	const remainingQuota = summary?.remainingQuota ?? maxTotal;
 	const deadline = summary?.deadline || EVENT_CONFIG.registrationDeadline;
 	const isQuotaClosed = Boolean(summary?.isClosed || summary && remainingQuota <= 0);
-	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "max-w-4xl mx-auto space-y-8",
-		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-			className: "rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-6 sm:p-8",
-			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx(CompanyLogo, {
-					logoDataUrl,
-					sizeClass: "w-20 h-20"
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx("header", {
+			className: "glass rounded-3xl p-6 md:p-8",
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-col md:flex-row items-center gap-6",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "shrink-0 flex flex-col items-center",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(CompanyLogo, {
+						logoDataUrl,
+						sizeClass: "w-20 h-20 md:w-24 md:h-24"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-[10px] font-bold tracking-widest uppercase text-amber-300 mt-2",
+						children: "OFFICIAL EVENT"
+					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex-1 space-y-2.5",
+					className: "text-center md:text-left flex-1",
 					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs font-medium text-amber-300",
-							children: "Portal Pendaftaran Karyawan & Keluarga · 2027"
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Moon, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "PORTAL PENDAFTARAN KARYAWAN & KELUARGA • 2027" })]
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-							className: "text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight text-balance",
-							children: "Berlari Menjemput Berkah, Melangkah Menuju Ramadhan"
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "text-sm text-emerald-100/75",
+						/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
+							className: "text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight",
 							children: [
-								"Maksimal ",
-								EVENT_CONFIG.maxQuotaPerNip,
-								" peserta per NIP · Batas akhir ",
-								deadline,
-								" · Nomor BIB otomatis mulai ",
-								EVENT_CONFIG.bibStartNumber
+								"BERLARI MENJEMPUT BERKAH,",
+								/* @__PURE__ */ import_jsx_runtime.jsx("br", { className: "hidden md:inline" }),
+								" ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-300",
+									children: "MELANGKAH MENUJU RAMADHAN"
+								})
 							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center justify-center md:justify-start gap-2 mt-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "text-xs text-emerald-100/80",
+								children: [
+									"Maksimal ",
+									/* @__PURE__ */ import_jsx_runtime.jsxs("strong", { children: [EVENT_CONFIG.maxQuotaPerNip, " Peserta per NIP"] }),
+									" • Batas Akhir:",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-amber-300",
+										children: deadline
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: onOpenQuotaModal,
+								className: `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-bold transition cursor-pointer touch-manipulation tabular-nums ${isQuotaClosed ? "bg-rose-500/20 hover:bg-rose-500/30 border-rose-400/45 text-rose-200" : "bg-amber-400/20 hover:bg-amber-400/30 border-amber-400/40 text-amber-300"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ChartColumn, {
+									className: "w-3 h-3",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isQuotaClosed ? `Kuota Penuh (${maxTotal}/${maxTotal})` : `Cek Sisa Kuota (${summaryLoading && !summary ? "..." : remainingQuota}/${maxTotal})` })]
+							})]
 						})
 					]
 				})]
-			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 mt-6 border-t border-emerald-500/15",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs text-emerald-200/70",
-						children: "Total Kuota"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-2xl font-bold text-white font-mono tabular-nums mt-0.5",
-						children: maxTotal
-					})] }),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs text-emerald-200/70",
-						children: "Sudah Daftar"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-2xl font-bold text-emerald-300 font-mono tabular-nums mt-0.5",
-						children: summaryLoading ? "—" : totalRegistered
-					})] }),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs text-emerald-200/70",
-						children: "Sisa Slot"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: `text-2xl font-bold font-mono tabular-nums mt-0.5 ${isQuotaClosed ? "text-rose-300" : "text-amber-300"}`,
-						children: summaryLoading ? "—" : remainingQuota
-					})] }),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col justify-between items-start",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-emerald-200/70",
-							children: "Batas Akhir"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2 mt-0.5",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm font-bold text-white",
-								children: deadline
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								onClick: onRefreshSummary,
-								"aria-label": "Segarkan kuota",
-								className: "text-emerald-200/70 hover:text-amber-300 transition-colors cursor-pointer",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-3.5 h-3.5 ${summaryLoading ? "animate-spin" : ""}` })
-							})]
-						})]
-					})
-				]
+			})
+		}),
+		toast && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			role: "status",
+			className: `p-4 rounded-2xl border text-xs font-semibold flex items-center justify-between gap-3 ${toastClasses[toast.type]}`,
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: toast.message }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+				type: "button",
+				onClick: onCloseToast,
+				"aria-label": "Tutup notifikasi",
+				className: "text-white/70 hover:text-white px-2 cursor-pointer shrink-0",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
 			})]
-		}), ticket ? /* @__PURE__ */ import_jsx_runtime.jsx(ETicketCard, {
+		}),
+		ticket ? /* @__PURE__ */ import_jsx_runtime.jsx(ETicketCard, {
 			ticket,
 			logoDataUrl,
 			onRegisterAnother: resetForAnotherParticipant
 		}) : isQuotaClosed ? /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-			className: "rounded-2xl bg-[linear-gradient(145deg,rgba(76,5,25,0.45),rgba(4,43,34,0.85))] border border-rose-400/40 p-8 sm:p-10 text-center space-y-4",
+			className: "glass-modal-closed rounded-3xl p-8 md:p-10 text-center space-y-5",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/45 flex items-center justify-center mx-auto text-rose-300",
+					className: "w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-400/50 flex items-center justify-center mx-auto text-rose-300",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(Lock, {
-						className: "w-6 h-6",
+						className: "w-7 h-7",
 						"aria-hidden": "true"
 					})
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "space-y-2 max-w-md mx-auto",
 					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs font-bold uppercase tracking-wider text-rose-300",
-							children: "Pendaftaran Ditutup"
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "inline-flex items-center px-3.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-extrabold uppercase tracking-wider",
+							children: "PENDAFTARAN DITUTUP"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
 							className: "text-2xl font-extrabold text-white",
@@ -3130,46 +3153,41 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 						})
 					]
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "pt-2",
-					children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: onRefreshSummary,
-						disabled: summaryLoading,
-						className: "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-emerald-400/25 hover:bg-white/5 text-emerald-100 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, {
-							className: `w-3.5 h-3.5 ${summaryLoading ? "animate-spin" : ""}`,
-							"aria-hidden": "true"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: summaryLoading ? "Memeriksa..." : "Cek Ulang Status Kuota" })]
-					})
+				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: onRefreshSummary,
+					disabled: summaryLoading,
+					className: "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition cursor-pointer disabled:opacity-50",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, {
+						className: `w-3.5 h-3.5 ${summaryLoading ? "animate-spin" : ""}`,
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: summaryLoading ? "Memeriksa..." : "Cek Ulang Status Kuota" })]
 				})
 			]
 		}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-6 sm:p-8 space-y-8",
-			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "space-y-4",
+			className: "glass rounded-3xl p-6 md:p-10 space-y-6",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "p-5 md:p-6 rounded-2xl bg-emerald-950/75 border border-amber-400/40 space-y-4",
 				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "space-y-1",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs font-semibold text-amber-300",
-								children: "01. Verifikasi Karyawan"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "text-xl font-bold text-white",
-								children: "Cek NIP & Kuota Tersedia"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-sm text-emerald-100/75",
-								children: [
-									"Masukkan NIP karyawan untuk memvalidasi database Daftar Karyawan (maksimal ",
-									EVENT_CONFIG.maxQuotaPerNip,
-									" peserta per NIP)."
-								]
-							})
-						]
-					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "inline-block px-2.5 py-0.5 rounded-md bg-amber-400 text-emerald-950 text-[11px] font-extrabold uppercase",
+							children: "Langkah 1 • Wajib"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "text-lg font-bold text-white mt-1",
+							children: "Verifikasi NIP Karyawan"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							className: "text-xs text-emerald-200/75",
+							children: [
+								"Masukkan NIP Karyawan untuk mengecek status kepesertaan & sisa kuota (Maks.",
+								" ",
+								/* @__PURE__ */ import_jsx_runtime.jsxs("strong", { children: [EVENT_CONFIG.maxQuotaPerNip, " orang/NIP"] }),
+								")."
+							]
+						})
+					] }),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex flex-col sm:flex-row gap-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -3182,99 +3200,153 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 									handleCheckNip();
 								}
 							},
-							placeholder: "Masukkan NIP (contoh: EMP001 atau 9299)",
+							placeholder: "Masukkan NIP Karyawan (Contoh: EMP001 atau 9299)",
 							"aria-label": "NIP Karyawan",
-							className: "flex-1 px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm font-mono font-semibold uppercase tracking-wide focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-colors"
+							className: "w-full px-4 py-3.5 rounded-xl input-glass text-sm uppercase font-bold tracking-wider"
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => void handleCheckNip(),
 							disabled: checkingNip,
-							className: "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4" }), checkingNip ? "Memeriksa..." : "Cek NIP & Kuota"]
+							className: "px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm shrink-0 shadow-lg transition cursor-pointer touch-manipulation inline-flex items-center justify-center gap-2 disabled:opacity-60",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
+								className: "w-4 h-4",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: checkingNip ? "Memeriksa NIP..." : "Cek NIP & Kuota" })]
 						})]
 					}),
-					nipResult && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `rounded-xl border p-4 space-y-3 text-sm ${!nipResult.valid || !nipResult.registered ? "bg-rose-950/50 border-rose-400/40 text-rose-100" : nipResult.isQuotaFull ? "bg-amber-950/45 border-amber-400/45 text-amber-100" : "bg-emerald-950/60 border-emerald-400/40 text-emerald-50"}`,
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2",
-							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-start gap-2.5",
-								children: [!nipResult.valid || !nipResult.registered || nipResult.isQuotaFull ? /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-4 h-4 mt-0.5 shrink-0 text-amber-300" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 mt-0.5 shrink-0 text-emerald-300" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "font-bold",
-									children: !nipResult.valid || !nipResult.registered ? "Akses registrasi ditolak" : nipResult.isQuotaFull ? `Kuota NIP penuh (${nipResult.usedQuota}/${nipResult.maxQuota})` : `${nipResult.namaKaryawan || "Karyawan Terdaftar"}`
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs opacity-85 mt-0.5",
-									children: nipResult.valid && nipResult.registered ? `NIP ${nipResult.nip} · ${nipResult.divisi || "Karyawan"} · Sisa kuota ${nipResult.remainingQuota} dari ${nipResult.maxQuota}` : nipResult.message
-								})] })]
-							})
-						}), nipResult.registeredList && nipResult.registeredList.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "pt-3 border-t border-white/10 space-y-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs font-semibold text-amber-300",
-								children: [
-									"Peserta terdaftar pada NIP ",
-									nipResult.nip,
-									":"
-								]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "divide-y divide-white/10",
-								children: nipResult.registeredList.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "py-1.5 flex items-center justify-between text-xs gap-4",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "font-semibold text-white",
+					nipResult && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "pt-2",
+						children: !nipResult.valid || !nipResult.registered ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "p-4 rounded-2xl bg-rose-500/20 border border-rose-400/50 text-rose-100 space-y-1.5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2 font-extrabold text-rose-300 text-sm",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
+										className: "w-4 h-4 shrink-0",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "AKSES REGISTRASI DITOLAK" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs leading-relaxed",
+									children: nipResult.message || "NIP tidak valid atau gagal terhubung ke database."
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] text-rose-200/75",
+									children: "Pastikan NIP yang dimasukkan benar atau hubungi bagian HR / Panitia jika NIP Anda belum tercantum."
+								})
+							]
+						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: `p-4 rounded-2xl border space-y-2 ${nipResult.isQuotaFull ? "bg-amber-500/20 border-amber-400/60 text-amber-100" : "bg-emerald-500/15 border-emerald-400/40 text-emerald-100"}`,
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-center justify-between gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: `text-xs font-extrabold uppercase inline-flex items-center gap-1.5 ${nipResult.isQuotaFull ? "text-amber-300" : "text-emerald-300"}`,
+										children: [nipResult.isQuotaFull ? /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
+											className: "w-3.5 h-3.5",
+											"aria-hidden": "true"
+										}) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
+											className: "w-3.5 h-3.5",
+											"aria-hidden": "true"
+										}), nipResult.isQuotaFull ? `KUOTA NIP SUDAH PENUH (${nipResult.usedQuota}/${nipResult.maxQuota})` : "NIP TERVERIFIKASI"]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-sm font-bold text-white mt-0.5",
 										children: [
-											idx + 1,
-											". ",
-											item.nama
+											nipResult.namaKaryawan,
+											" ",
+											/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "text-xs font-normal text-emerald-200/75",
+												children: ["• ", nipResult.isQuotaFull ? nipResult.nip : nipResult.divisi || "Karyawan"]
+											})
 										]
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "font-mono tabular-nums text-emerald-200/85",
-										children: ["BIB ", item.bib]
+									})] }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: `px-3 py-1 rounded-full text-xs font-extrabold ${nipResult.isQuotaFull ? "bg-rose-500/30 border border-rose-400/50 text-rose-200" : "bg-amber-400 text-emerald-950"}`,
+										children: nipResult.isQuotaFull ? "Sisa Kuota: 0" : `Sisa Kuota: ${nipResult.remainingQuota} dari ${nipResult.maxQuota}`
 									})]
-								}, `${item.bib}-${idx}`))
-							})]
-						})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] opacity-85 leading-relaxed",
+									children: nipResult.isQuotaFull ? nipResult.message : `Maksimal kuota pendaftaran adalah ${EVENT_CONFIG.maxQuotaPerNip} peserta per NIP. Nomor BIB diberikan otomatis berurutan mulai dari ${EVENT_CONFIG.bibStartNumber}.`
+								}),
+								nipResult.registeredList && nipResult.registeredList.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "mt-3 pt-3 border-t border-white/10",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2",
+										children: [
+											"Daftar Peserta Terdaftar pada NIP ",
+											nipResult.nip,
+											" (",
+											nipResult.usedQuota,
+											"/",
+											nipResult.maxQuota,
+											"):"
+										]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "space-y-1.5",
+										children: nipResult.registeredList.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center justify-between px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex items-center gap-2",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "w-5 h-5 rounded-full bg-amber-400/20 text-amber-300 font-bold flex items-center justify-center text-[11px]",
+													children: idx + 1
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "font-bold text-white",
+													children: item.nama
+												})]
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "text-[11px] text-emerald-200/80 font-mono",
+												children: ["BIB: ", item.bib]
+											})]
+										}, `${item.bib}-${idx}`))
+									})]
+								}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "mt-3 pt-3 border-t border-white/10 text-xs text-emerald-200/75",
+									children: [
+										"Belum ada peserta yang didaftarkan menggunakan NIP ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: nipResult.nip }),
+										"."
+									]
+								})
+							]
+						})
 					})
 				]
-			}), isNipVerified && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
-				onSubmit: (e) => void handleSubmit(e),
-				noValidate: true,
-				className: "pt-8 border-t border-emerald-500/20 space-y-6",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "space-y-1",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs font-semibold text-emerald-300",
-								children: "02. Biodata Peserta"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "text-xl font-bold text-white",
-								children: "Lengkapi Data Peserta"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-sm text-emerald-100/75",
-								children: [
-									"Seluruh kolom bertanda bintang (",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-300",
-										children: "*"
-									}),
-									") wajib diisi."
-								]
-							})
-						]
+			}), isNipVerified && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "space-y-6 pt-2 border-t border-white/10",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "inline-block px-2.5 py-0.5 rounded-md bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase",
+						children: "Langkah 2 • Semua Kolom Wajib Diisi"
 					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "grid grid-cols-1 md:grid-cols-2 gap-5",
+					/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+						className: "text-xl font-bold text-white mt-1",
+						children: "Biodata Peserta"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+						className: "text-xs text-emerald-200/70 mt-0.5",
 						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+							"Seluruh kolom di bawah ini bersifat wajib (",
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-amber-400",
+								children: "*"
+							}),
+							")."
+						]
+					})
+				] }), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+					onSubmit: (e) => void handleSubmit(e),
+					noValidate: true,
+					className: "space-y-6",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 md:grid-cols-2 gap-5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 									htmlFor: "regNama",
-									className: "block text-xs font-semibold text-emerald-100",
-									children: ["Nama Lengkap (Sesuai KTP) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-300",
+									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+									children: ["Nama Lengkap Peserta (Sesuai KTP) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-amber-400",
 										children: "*"
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -3282,23 +3354,20 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 									type: "text",
 									value: nama,
 									onChange: (e) => setNama(e.target.value),
-									placeholder: "Contoh: Novia Hendri",
-									className: "w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between",
+									placeholder: "Contoh: NOVIA HENDRI",
+									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex justify-between items-center mb-1.5",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 										htmlFor: "regNamaBib",
-										className: "text-xs font-semibold text-emerald-100",
+										className: "block text-xs font-semibold text-emerald-200",
 										children: ["Nama di BIB (Maks. 12 Karakter) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-amber-300",
+											className: "text-amber-400",
 											children: "*"
 										})]
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "text-xs font-mono tabular-nums text-amber-300",
+										className: "text-[11px] text-amber-300 font-mono tabular-nums",
 										children: [namaBib.length, "/12"]
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -3308,27 +3377,24 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 									value: namaBib,
 									onChange: (e) => setNamaBib(e.target.value.toUpperCase()),
 									placeholder: "Contoh: HENDRI",
-									className: "w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm font-mono font-bold uppercase tracking-wider focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "w-full px-4 py-3 rounded-xl input-glass text-sm uppercase font-bold tracking-wider"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 									htmlFor: "regGender",
-									className: "block text-xs font-semibold text-emerald-100",
+									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
 									children: ["Jenis Kelamin ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-300",
+										className: "text-amber-400",
 										children: "*"
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
 									id: "regGender",
 									value: gender,
 									onChange: (e) => setGender(e.target.value),
-									className: "w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20",
+									className: "w-full px-4 py-3 rounded-xl input-glass text-sm",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx("option", {
 											value: "",
-											children: "Pilih jenis kelamin"
+											children: "-- Pilih Jenis Kelamin --"
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("option", {
 											value: "Laki-laki",
@@ -3339,49 +3405,41 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 											children: "Perempuan"
 										})
 									]
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "grid grid-cols-3 gap-3",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "col-span-2 space-y-1.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-										htmlFor: "regTglLahir",
-										className: "block text-xs font-semibold text-emerald-100",
-										children: ["Tanggal Lahir ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-amber-300",
-											children: "*"
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										id: "regTglLahir",
-										type: "date",
-										value: tglLahir,
-										onChange: (e) => handleDobChange(e.target.value),
-										className: "w-full px-3.5 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									htmlFor: "regTglLahir",
+									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+									children: ["Tanggal Lahir ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-amber-400",
+										children: "*"
 									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "space-y-1.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-										htmlFor: "regUsia",
-										className: "block text-xs font-semibold text-emerald-100",
-										children: "Usia"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										id: "regUsia",
-										type: "text",
-										readOnly: true,
-										value: usia ? `${usia} thn` : "",
-										placeholder: "Auto",
-										className: "w-full px-3 py-3 rounded-xl bg-white/5 border border-emerald-400/15 text-amber-300 font-mono font-bold tabular-nums text-sm text-center cursor-not-allowed"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									id: "regTglLahir",
+									type: "date",
+									value: tglLahir,
+									onChange: (e) => handleDobChange(e.target.value),
+									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									htmlFor: "regUsia",
+									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+									children: ["Usia (Otomatis) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-amber-400",
+										children: "*"
 									})]
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									id: "regUsia",
+									type: "number",
+									readOnly: true,
+									value: usia,
+									placeholder: "Terisi otomatis dari tanggal lahir",
+									className: "w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-amber-300 font-bold text-sm cursor-not-allowed tabular-nums"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 									htmlFor: "regWa",
-									className: "block text-xs font-semibold text-emerald-100",
+									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
 									children: ["Nomor WhatsApp Aktif ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-300",
+										className: "text-amber-400",
 										children: "*"
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -3390,16 +3448,13 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 									value: wa,
 									onChange: (e) => setWa(e.target.value),
 									placeholder: "Contoh: 081234567890",
-									className: "w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm font-mono focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 									htmlFor: "regEmail",
-									className: "block text-xs font-semibold text-emerald-100",
+									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
 									children: ["Alamat Email Aktif ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-300",
+										className: "text-amber-400",
 										children: "*"
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -3408,16 +3463,13 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 									value: email,
 									onChange: (e) => setEmail(e.target.value),
 									placeholder: "nama@perusahaan.co.id",
-									className: "w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 									htmlFor: "regDarurat",
-									className: "block text-xs font-semibold text-emerald-100",
+									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
 									children: ["Kontak Darurat (Nama & No. HP) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-300",
+										className: "text-amber-400",
 										children: "*"
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -3425,60 +3477,64 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, logoDataUr
 									type: "text",
 									value: darurat,
 									onChange: (e) => setDarurat(e.target.value),
-									placeholder: "Contoh: Arsy (081298765432)",
-									className: "w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									htmlFor: "regMedis",
-									className: "block text-xs font-semibold text-emerald-100",
-									children: ["Riwayat Medis / Kondisi Kesehatan ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-300",
-										children: "*"
+									placeholder: "Contoh: ARSY (081298765432)",
+									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "md:col-span-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+										htmlFor: "regMedis",
+										className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+										children: ["Riwayat Medis / Kondisi Kesehatan ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-amber-400",
+											children: "*"
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										id: "regMedis",
+										type: "text",
+										value: medis,
+										onChange: (e) => setMedis(e.target.value),
+										placeholder: "Wajib diisi (Contoh: Tidak ada / Asma ringan / Alergi obat)",
+										className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
 									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "regMedis",
-									type: "text",
-									value: medis,
-									onChange: (e) => setMedis(e.target.value),
-									placeholder: "Contoh: Tidak ada / Asma ringan / Alergi obat",
-									className: "w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-								})]
-							})
-						]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-						className: "flex items-start gap-3 cursor-pointer select-none pt-1",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-							type: "checkbox",
-							checked: agreement,
-							onChange: (e) => setAgreement(e.target.checked),
-							className: "mt-1 w-4 h-4 rounded accent-amber-400 shrink-0"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "text-xs text-emerald-100/80 leading-relaxed",
-							children: [
-								"Saya menyatakan data yang diisi benar, peserta merupakan karyawan atau keluarga inti karyawan terkait, dan dalam kondisi sehat jasmani untuk mengikuti ",
-								/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Fun Run Ramadhan 2027" }),
-								". ",
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-amber-300",
-									children: "*"
 								})
 							]
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "submit",
-						disabled: submitting,
-						className: "w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm transition-colors cursor-pointer disabled:opacity-60",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: submitting ? "Menyimpan ke Spreadsheet..." : "Daftar & Buat QR Code E-Ticket" }), !submitting && /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-4 h-4" })]
-					})
-				]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+							className: "flex items-start gap-3 cursor-pointer select-none",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "checkbox",
+								checked: agreement,
+								onChange: (e) => setAgreement(e.target.checked),
+								className: "mt-1 w-4 h-4 rounded accent-amber-400 shrink-0"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "text-xs text-emerald-100/80 leading-relaxed",
+								children: [
+									"Saya menyatakan bahwa data yang diinput benar, peserta merupakan karyawan atau keluarga inti karyawan bersangkutan, dan dalam kondisi sehat jasmani untuk mengikuti",
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Fun Run Ramadhan 2027" }),
+									". ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-amber-400",
+										children: "*"
+									})
+								]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "submit",
+							disabled: submitting,
+							className: "w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-emerald-950 font-extrabold text-base shadow-xl shadow-amber-500/20 transition transform active:scale-[0.99] touch-manipulation cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-60",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: submitting ? "Menyimpan ke Spreadsheet..." : "Daftar Sekarang & Dapatkan QR Code E-Ticket" }), !submitting && /* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, {
+								className: "w-4 h-4",
+								"aria-hidden": "true"
+							})]
+						})
+					]
+				})]
 			})]
-		})]
-	});
+		})
+	] });
 }
 // src/PesertaApp.tsx
 function PesertaApp() {
@@ -3518,58 +3574,34 @@ function PesertaApp() {
 		refreshSummary();
 		loadLogo();
 	}, [refreshSummary, loadLogo]);
-	const remainingQuota = summary?.remainingQuota ?? EVENT_CONFIG.maxTotalQuota;
-	const maxTotalQuota = summary?.maxTotalQuota ?? EVENT_CONFIG.maxTotalQuota;
-	const isClosed = Boolean(summary?.isClosed || summary && remainingQuota <= 0);
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "min-h-screen flex flex-col",
+		className: "min-h-screen selection:bg-amber-400 selection:text-emerald-950 relative",
 		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsx("header", {
-				className: "border-b border-emerald-500/20 bg-[#021c16]/85 backdrop-blur-md sticky top-0 z-30",
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "text-base sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0",
-						children: "Fun Run Ramadhan 2027"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-						type: "button",
-						onClick: () => {
-							setQuotaModalOpen(true);
-							refreshSummary();
-						},
-						className: `px-4 py-2 rounded-lg font-bold text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums focus-visible:outline-none focus-visible:ring-2 ${isClosed ? "bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-200 focus-visible:ring-rose-300" : "bg-amber-400 hover:bg-amber-300 text-emerald-950 focus-visible:ring-amber-300"}`,
-						children: isClosed ? `Kuota Penuh (${maxTotalQuota}/${maxTotalQuota})` : `Sisa Kuota ${remainingQuota}/${maxTotalQuota}`
-					})]
-				})
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "fixed inset-0 pointer-events-none overflow-hidden z-0",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl" }), /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl" })]
 			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("main", {
-				className: "flex-1 w-full px-4 sm:px-6 py-8 sm:py-10 space-y-6",
-				children: [toast && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					role: "status",
-					className: `max-w-4xl mx-auto rounded-xl border px-4 py-3 text-xs font-medium flex items-center justify-between gap-3 ${{
-						success: "bg-emerald-950/90 border-emerald-400/50 text-emerald-100",
-						info: "bg-emerald-950/90 border-emerald-400/35 text-emerald-100",
-						warning: "bg-amber-950/90 border-amber-400/50 text-amber-100",
-						error: "bg-rose-950/90 border-rose-400/50 text-rose-100"
-					}[toast.type]}`,
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: toast.message }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-						type: "button",
-						onClick: () => setToast(null),
-						"aria-label": "Tutup notifikasi",
-						className: "text-white/70 hover:text-white cursor-pointer shrink-0",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" })
-					})]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx(ParticipantPage, {
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "relative z-10 max-w-4xl mx-auto px-4 py-6 md:py-10 space-y-6",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ParticipantPage, {
 					summary,
 					summaryLoading,
 					onRefreshSummary: () => void refreshSummary(),
+					onOpenQuotaModal: () => {
+						setQuotaModalOpen(true);
+						refreshSummary();
+					},
 					logoDataUrl,
-					onNotify: notify
-				})]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("footer", {
-				className: "border-t border-emerald-500/15 py-6 px-4 sm:px-6 text-center text-xs text-emerald-200/55",
-				children: /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Fun Run Ramadhan 2027 · Portal Pendaftaran Resmi Peserta" })
+					onNotify: notify,
+					toast,
+					toastClasses: {
+						success: "bg-emerald-500/20 border-emerald-400/50 text-emerald-200",
+						info: "bg-emerald-500/20 border-emerald-400/50 text-emerald-200",
+						warning: "bg-amber-500/20 border-amber-400/50 text-amber-200",
+						error: "bg-rose-500/20 border-rose-400/50 text-rose-200"
+					},
+					onCloseToast: () => setToast(null)
+				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(QuotaModal, {
 				open: quotaModalOpen,

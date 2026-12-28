@@ -5,12 +5,14 @@ interface CompanyLogoProps {
   logoDataUrl?: string | null;
   sizeClass?: string;
   alt?: string;
+  variant?: 'header' | 'ticket';
 }
 
 export function CompanyLogo({
   logoDataUrl,
-  sizeClass = 'w-16 h-16',
+  sizeClass = 'w-20 h-20 md:w-24 md:h-24',
   alt = 'Logo Perusahaan Fun Run Ramadhan 2027',
+  variant = 'header',
 }: CompanyLogoProps) {
   const [attempt, setAttempt] = useState(0);
   const [useFallbackSvg, setUseFallbackSvg] = useState(false);
@@ -29,10 +31,13 @@ export function CompanyLogo({
     }
   };
 
+  const containerClass =
+    variant === 'ticket'
+      ? `${sizeClass} shrink-0 rounded-lg bg-emerald-950 flex items-center justify-center p-1 overflow-hidden`
+      : `${sizeClass} shrink-0 rounded-2xl bg-white/95 p-2 shadow-xl border-2 border-amber-400/60 flex items-center justify-center overflow-hidden`;
+
   return (
-    <div
-      className={`${sizeClass} shrink-0 rounded-2xl bg-white p-2 border border-amber-400/40 flex items-center justify-center overflow-hidden shadow-lg shadow-black/25`}
-    >
+    <div className={containerClass}>
       {!useFallbackSvg && src ? (
         <img
           src={src}
@@ -59,10 +64,10 @@ export function CompanyLogo({
             fill="#ffffff"
             fontFamily="Plus Jakarta Sans, sans-serif"
             fontWeight="800"
-            fontSize="12"
-            letterSpacing="1.2"
+            fontSize="13"
+            letterSpacing="1.5"
           >
-            FRR 2027
+            CORPORATE
           </text>
         </svg>
       )}

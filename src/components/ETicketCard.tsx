@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
-import { Download, UserPlus, CheckCircle2 } from 'lucide-react';
+import { Download, Plus, CheckCircle2 } from 'lucide-react';
 import { CompanyLogo } from './CompanyLogo';
 import { EVENT_CONFIG } from '../config';
 import type { RegisterResponse } from '../types';
@@ -63,7 +63,7 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }: ETicketC
       canvas,
       bibValue,
       {
-        width: 196,
+        width: 190,
         margin: 1,
         color: {
           dark: '#022c22',
@@ -79,21 +79,16 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }: ETicketC
 
   const handleDownloadPng = async () => {
     const canvas = document.createElement('canvas');
-    canvas.width = 480;
-    canvas.height = 640;
+    canvas.width = 440;
+    canvas.height = 590;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     ctx.fillStyle = '#022c22';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle top border accent
-    ctx.fillStyle = '#fbbf24';
-    ctx.fillRect(0, 0, canvas.width, 6);
-
-    // Logo frame
     ctx.fillStyle = '#ffffff';
-    drawRoundedRect(ctx, 200, 28, 80, 58, 14);
+    drawRoundedRect(ctx, 185, 22, 70, 52, 12);
     ctx.fill();
 
     let logoDrawn = false;
@@ -105,54 +100,53 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }: ETicketC
           el.onerror = reject;
           el.src = logoDataUrl;
         });
-        ctx.drawImage(img, 208, 34, 64, 46);
+        ctx.drawImage(img, 191, 26, 58, 44);
         logoDrawn = true;
       } catch {
         logoDrawn = false;
       }
     }
     if (!logoDrawn) {
-      drawFallbackLogo(ctx, 208, 34, 64, 46);
+      drawFallbackLogo(ctx, 191, 26, 58, 44);
     }
 
     ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
+    ctx.font = 'bold 17px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('FUN RUN RAMADHAN 2027', 240, 118);
+    ctx.fillText('FUN RUN RAMADHAN 2027', 220, 98);
 
     ctx.fillStyle = '#a7f3d0';
-    ctx.font = '11px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(EVENT_CONFIG.theme.toUpperCase(), 240, 138);
+    ctx.font = '10px sans-serif';
+    ctx.fillText(EVENT_CONFIG.theme.toUpperCase(), 220, 116);
 
-    // White QR container
     ctx.fillStyle = '#ffffff';
-    drawRoundedRect(ctx, 100, 162, 280, 280, 22);
+    drawRoundedRect(ctx, 85, 134, 270, 270, 20);
     ctx.fill();
 
     const qrSource = qrCanvasRef.current;
     if (qrSource && !qrFailed) {
-      ctx.drawImage(qrSource, 132, 194, 216, 216);
+      ctx.drawImage(qrSource, 125, 174, 190, 190);
     } else {
       ctx.fillStyle = '#022c22';
-      ctx.font = 'bold 30px monospace';
-      ctx.fillText(bibValue, 240, 312);
+      ctx.font = 'bold 24px monospace';
+      ctx.fillText(bibValue, 220, 275);
     }
 
     ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 42px "JetBrains Mono", monospace';
-    ctx.fillText(bibValue, 240, 494);
+    ctx.font = 'bold 36px sans-serif';
+    ctx.fillText(bibValue, 220, 452);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(String(ticket.nama || '').toUpperCase(), 240, 530);
+    ctx.font = 'bold 18px sans-serif';
+    ctx.fillText(String(ticket.nama || '').toUpperCase(), 220, 486);
 
     ctx.fillStyle = '#6ee7b7';
-    ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(`NIP: ${ticket.nip || '-'}  ·  BIB: ${ticket.namaBib || '-'}`, 240, 558);
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(`NIP: ${ticket.nip || '-'}`, 220, 512);
 
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '12px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('Tunjukkan E-Ticket ini saat pengambilan Race Pack', 240, 594);
+    ctx.fillStyle = '#d1fae5';
+    ctx.font = '14px sans-serif';
+    ctx.fillText('FUN RUN RAMADHAN 2027', 220, 538);
 
     const link = document.createElement('a');
     const safeName = String(ticket.nama || 'peserta').replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_-]/g, '');
@@ -162,71 +156,77 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }: ETicketC
   };
 
   return (
-    <section className="max-w-xl mx-auto rounded-2xl bg-[#042b22]/90 border border-amber-400/35 p-6 sm:p-8 text-center space-y-6">
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 text-emerald-300 text-xs font-semibold">
-          <CheckCircle2 className="w-4 h-4" />
-          <span>
-            {ticket.duplicatePrevented
-              ? 'Data sudah terdaftar sebelumnya'
-              : 'Pendaftaran berhasil disimpan ke Spreadsheet'}
-          </span>
-        </div>
-        <h2 className="text-2xl font-bold text-white tracking-tight">E-Ticket &amp; QR Code Registrasi</h2>
-        <p className="text-sm text-emerald-100/75 max-w-md mx-auto">
-          Simpan atau unduh E-Ticket ini untuk dipindai panitia saat pengambilan Race Pack.
-        </p>
+    <section className="glass-gold rounded-3xl p-6 md:p-10 text-center max-w-xl mx-auto">
+      <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold mb-4">
+        <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+        <span>
+          {ticket.duplicatePrevented
+            ? 'PESERTA SUDAH TERDAFTAR SEBELUMNYA'
+            : 'PENDAFTARAN BERHASIL TERDAFTAR'}
+        </span>
       </div>
 
-      {/* Physical-style white ticket block */}
-      <div className="mx-auto w-full max-w-xs rounded-2xl bg-white text-slate-900 p-6 shadow-2xl space-y-4">
-        <div className="flex items-center justify-center gap-3 pb-3 border-b border-slate-200">
-          <CompanyLogo logoDataUrl={logoDataUrl} sizeClass="w-11 h-11" alt="Logo E-Ticket" />
+      <h3 className="text-2xl font-extrabold text-white">E-Ticket &amp; QR Code Registrasi</h3>
+      <p className="text-xs text-emerald-100/80 mt-1">
+        Simpan atau unduh E-Ticket ini untuk dipindai panitia saat pengambilan Race Pack.
+      </p>
+
+      <div className="my-6 p-6 rounded-3xl bg-white text-slate-900 shadow-2xl inline-block w-full max-w-xs">
+        <div className="flex items-center justify-center gap-2.5 pb-3 mb-4 border-b border-slate-200">
+          <CompanyLogo logoDataUrl={logoDataUrl} sizeClass="w-10 h-10" variant="ticket" alt="Logo Perusahaan" />
           <div className="text-left">
-            <p className="text-[11px] font-bold text-emerald-800 leading-tight">Official E-Ticket</p>
-            <p className="text-xs font-extrabold text-slate-900 leading-tight">Fun Run Ramadhan 2027</p>
+            <p className="text-[10px] font-extrabold tracking-widest text-emerald-800 uppercase leading-none">
+              OFFICIAL E-TICKET
+            </p>
+            <p className="text-xs font-black text-slate-900 mt-0.5">FUN RUN RAMADHAN 2027</p>
           </div>
         </div>
 
-        <div className="flex items-center justify-center py-1">
+        <div className="flex justify-center">
           {!qrFailed ? (
-            <canvas ref={qrCanvasRef} className="w-48 h-48 rounded-lg" />
+            <canvas ref={qrCanvasRef} className="w-[190px] h-[190px]" />
           ) : (
-            <div className="w-48 h-48 rounded-xl border-2 border-emerald-950 flex flex-col items-center justify-center p-4">
-              <p className="text-xs font-semibold text-emerald-800">Kode BIB</p>
-              <p className="font-mono font-extrabold text-2xl text-emerald-950 mt-1">{bibValue}</p>
+            <div className="p-4 rounded-2xl border-2 border-emerald-950 bg-white text-center w-48">
+              <div className="text-[10px] font-extrabold tracking-widest text-emerald-800 uppercase mb-1">
+                QR CODE BIB
+              </div>
+              <div className="px-2 py-3 rounded-xl bg-emerald-950 text-amber-300 font-mono font-black text-lg tracking-wider">
+                {bibValue}
+              </div>
+              <div className="text-[10px] text-slate-500 mt-1.5">Tunjukkan kode ini saat Check-In</div>
             </div>
           )}
         </div>
 
-        <div className="pt-3 border-t border-slate-200 space-y-1">
-          <p className="text-[11px] font-semibold text-emerald-800">Nomor BIB Peserta</p>
-          <p className="text-3xl font-extrabold font-mono tabular-nums text-slate-900 tracking-tight">
-            {bibValue}
+        <div className="mt-4 pt-3 border-t border-slate-200">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-700">
+            NOMOR BIB PESERTA
           </p>
-          <p className="text-sm font-bold text-slate-900">{String(ticket.nama || '').toUpperCase()}</p>
-          <p className="text-xs text-slate-600 tabular-nums">
-            NIP {ticket.nip || '-'} · Nama BIB: {ticket.namaBib || '-'}
+          <p className="text-3xl font-black text-slate-900 tracking-tight tabular-nums">{bibValue}</p>
+          <p className="text-sm font-bold text-slate-800 mt-1">{String(ticket.nama || '').toUpperCase()}</p>
+          <p className="text-[11px] font-semibold text-emerald-700 mt-0.5">
+            NIP Karyawan: {ticket.nip || '-'}
           </p>
+          <p className="text-xs text-slate-500 mt-1">Fun Run Ramadhan 2027</p>
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
+      <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <button
           type="button"
-          onClick={handleDownloadPng}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm transition-colors cursor-pointer whitespace-nowrap"
+          onClick={() => void handleDownloadPng()}
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shadow-lg transition cursor-pointer touch-manipulation"
         >
-          <Download className="w-4 h-4" />
-          Unduh E-Ticket (PNG)
+          <Download className="w-4 h-4" aria-hidden="true" />
+          <span>Unduh E-Ticket (PNG)</span>
         </button>
         <button
           type="button"
           onClick={onRegisterAnother}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-emerald-400/25 hover:bg-white/5 text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation"
         >
-          <UserPlus className="w-4 h-4" />
-          Daftarkan Peserta Lain
+          <Plus className="w-4 h-4" aria-hidden="true" />
+          <span>Daftarkan Peserta Lain (Maks. 2/NIP)</span>
         </button>
       </div>
     </section>

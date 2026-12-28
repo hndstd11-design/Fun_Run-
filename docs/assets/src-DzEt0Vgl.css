@@ -415,11 +415,9 @@
 
   body {
     font-family: var(--font-sans);
-    color: #f1f5f9;
+    color: #f8fafc;
     -webkit-font-smoothing: antialiased;
-    background-color: #021c16;
-    background-image: radial-gradient(80% 50% at 85% -10%, #10b98129, #0000 60%), radial-gradient(60% 45% at 10% 10%, #f59e0b14, #0000 55%), linear-gradient(#03261e 0%, #021c16 48%, #01130f 100%);
-    background-attachment: fixed;
+    background: radial-gradient(circle at 100% 0, #064e3b, #022c22 50%, #011812 100%) fixed;
     min-height: 100vh;
   }
 
@@ -661,6 +659,10 @@
     display: table;
   }
 
+  .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+
   .h-3\.5 {
     height: calc(var(--spacing) * 3.5);
   }
@@ -675,6 +677,10 @@
 
   .h-6 {
     height: calc(var(--spacing) * 6);
+  }
+
+  .h-7 {
+    height: calc(var(--spacing) * 7);
   }
 
   .h-10 {
@@ -709,12 +715,20 @@
     height: calc(var(--spacing) * 96);
   }
 
+  .h-\[190px\] {
+    height: 190px;
+  }
+
   .h-full {
     height: 100%;
   }
 
   .min-h-screen {
     min-height: 100vh;
+  }
+
+  .w-3 {
+    width: calc(var(--spacing) * 3);
   }
 
   .w-3\.5 {
@@ -731,6 +745,10 @@
 
   .w-6 {
     width: calc(var(--spacing) * 6);
+  }
+
+  .w-7 {
+    width: calc(var(--spacing) * 7);
   }
 
   .w-10 {
@@ -763,6 +781,10 @@
 
   .w-96 {
     width: calc(var(--spacing) * 96);
+  }
+
+  .w-\[190px\] {
+    width: 190px;
   }
 
   .w-full {
@@ -1534,6 +1556,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-emerald-950\/60 {
       background-color: color-mix(in oklab, var(--color-emerald-950) 60%, transparent);
+    }
+  }
+
+  .bg-emerald-950\/70 {
+    background-color: #002c22b3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-emerald-950\/70 {
+      background-color: color-mix(in oklab, var(--color-emerald-950) 70%, transparent);
     }
   }
 
@@ -2818,6 +2850,51 @@
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
   }
+}
+
+.glass {
+  -webkit-backdrop-filter: blur(18px);
+  background: #ffffff0f;
+  border: 1px solid #ffffff24;
+  box-shadow: 0 20px 50px #00000059;
+}
+
+.glass-modal {
+  -webkit-backdrop-filter: blur(24px);
+  background: linear-gradient(145deg, #064e3bd9, #022c22eb);
+  border: 1px solid #fbbf2473;
+  box-shadow: 0 25px 60px #000000a6;
+}
+
+.glass-modal-closed {
+  -webkit-backdrop-filter: blur(24px);
+  background: linear-gradient(145deg, #4c0519e0, #022c22f0);
+  border: 1px solid #fb718580;
+  box-shadow: 0 25px 60px #000000a6;
+}
+
+.glass-gold {
+  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(135deg, #f59e0b2e, #10b9811f);
+  border: 1px solid #fbbf2459;
+  box-shadow: 0 20px 50px #00000059;
+}
+
+.input-glass {
+  color: #fff;
+  background: #022c22a6;
+  border: 1px solid #ffffff2e;
+  transition: all .2s;
+}
+
+.input-glass:focus {
+  border-color: #fbbf24;
+  outline: none;
+  box-shadow: 0 0 0 3px #fbbf2433;
+}
+
+.input-glass::placeholder {
+  color: #cbd5e173;
 }
 
 #liveQrReader video {

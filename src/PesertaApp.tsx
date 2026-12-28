@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { X } from 'lucide-react';
 import { QuotaModal } from './components/QuotaModal';
 import { ParticipantPage } from './components/ParticipantPage';
 import { EVENT_CONFIG } from './config';
@@ -51,72 +50,37 @@ export default function PesertaApp() {
     void loadLogo();
   }, [refreshSummary, loadLogo]);
 
-  const remainingQuota = summary?.remainingQuota ?? EVENT_CONFIG.maxTotalQuota;
-  const maxTotalQuota = summary?.maxTotalQuota ?? EVENT_CONFIG.maxTotalQuota;
-  const isClosed = Boolean(summary?.isClosed || (summary && remainingQuota <= 0));
-
   const toastClasses: Record<ToastType, string> = {
-    success: 'bg-emerald-950/90 border-emerald-400/50 text-emerald-100',
-    info: 'bg-emerald-950/90 border-emerald-400/35 text-emerald-100',
-    warning: 'bg-amber-950/90 border-amber-400/50 text-amber-100',
-    error: 'bg-rose-950/90 border-rose-400/50 text-rose-100',
+    success: 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200',
+    info: 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200',
+    warning: 'bg-amber-500/20 border-amber-400/50 text-amber-200',
+    error: 'bg-rose-500/20 border-rose-400/50 text-rose-200',
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="border-b border-emerald-500/20 bg-[#021c16]/85 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
-          <span className="text-base sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0">
-            Fun Run Ramadhan 2027
-          </span>
+    <div className="min-h-screen selection:bg-amber-400 selection:text-emerald-950 relative">
+      {/* Ambient Glowing Orbs (matching Apps Script Peserta.html) */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl" />
+        <div className="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl" />
+      </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setQuotaModalOpen(true);
-              void refreshSummary();
-            }}
-            className={`px-4 py-2 rounded-lg font-bold text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums focus-visible:outline-none focus-visible:ring-2 ${
-              isClosed
-                ? 'bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-200 focus-visible:ring-rose-300'
-                : 'bg-amber-400 hover:bg-amber-300 text-emerald-950 focus-visible:ring-amber-300'
-            }`}
-          >
-            {isClosed ? `Kuota Penuh (${maxTotalQuota}/${maxTotalQuota})` : `Sisa Kuota ${remainingQuota}/${maxTotalQuota}`}
-          </button>
-        </div>
-      </header>
-
-      <main className="flex-1 w-full px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-        {toast && (
-          <div
-            role="status"
-            className={`max-w-4xl mx-auto rounded-xl border px-4 py-3 text-xs font-medium flex items-center justify-between gap-3 ${toastClasses[toast.type]}`}
-          >
-            <span>{toast.message}</span>
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              aria-label="Tutup notifikasi"
-              className="text-white/70 hover:text-white cursor-pointer shrink-0"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
-
+      <div className="relative z-10 max-w-4xl mx-auto px-4 py-6 md:py-10 space-y-6">
         <ParticipantPage
           summary={summary}
           summaryLoading={summaryLoading}
           onRefreshSummary={() => void refreshSummary()}
+          onOpenQuotaModal={() => {
+            setQuotaModalOpen(true);
+            void refreshSummary();
+          }}
           logoDataUrl={logoDataUrl}
           onNotify={notify}
+          toast={toast}
+          toastClasses={toastClasses}
+          onCloseToast={() => setToast(null)}
         />
-      </main>
-
-      <footer className="border-t border-emerald-500/15 py-6 px-4 sm:px-6 text-center text-xs text-emerald-200/55">
-        <p>Fun Run Ramadhan 2027 · Portal Pendaftaran Resmi Peserta</p>
-      </footer>
+      </div>
 
       <QuotaModal
         open={quotaModalOpen}

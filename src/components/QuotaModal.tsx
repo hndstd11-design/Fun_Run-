@@ -27,10 +27,8 @@ export function QuotaModal({ open, onClose, summary, loading }: QuotaModalProps)
       aria-labelledby="quota-modal-title"
     >
       <div
-        className={`rounded-3xl p-6 md:p-8 max-w-md w-full text-center space-y-5 relative overflow-hidden border shadow-[0_25px_60px_rgba(0,0,0,0.65)] backdrop-blur-2xl ${
-          isClosed
-            ? 'border-rose-400/50 bg-[linear-gradient(145deg,rgba(76,5,25,0.88),rgba(2,44,34,0.95))]'
-            : 'border-amber-400/45 bg-[linear-gradient(145deg,rgba(6,78,59,0.88),rgba(2,44,34,0.94))]'
+        className={`rounded-3xl p-6 md:p-8 max-w-md w-full text-center space-y-5 relative overflow-hidden ${
+          isClosed ? 'glass-modal-closed' : 'glass-modal'
         }`}
       >
         {isClosed ? (

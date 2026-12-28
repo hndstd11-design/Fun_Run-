@@ -1,5 +1,15 @@
 import { useState, type FormEvent } from 'react';
-import { Search, AlertTriangle, CheckCircle2, ArrowRight, RefreshCw, Lock } from 'lucide-react';
+import {
+  Search,
+  AlertTriangle,
+  CheckCircle2,
+  BarChart3,
+  Lock,
+  RefreshCw,
+  Sparkles,
+  Moon,
+  X,
+} from 'lucide-react';
 import { CompanyLogo } from './CompanyLogo';
 import { ETicketCard } from './ETicketCard';
 import { EVENT_CONFIG } from '../config';
@@ -8,6 +18,7 @@ import type {
   NipEligibilityResponse,
   RegisterResponse,
   RegistrationSummary,
+  ToastMessage,
   ToastType,
 } from '../types';
 
@@ -15,8 +26,12 @@ interface ParticipantPageProps {
   summary: RegistrationSummary | null;
   summaryLoading: boolean;
   onRefreshSummary: () => void;
+  onOpenQuotaModal: () => void;
   logoDataUrl?: string | null;
   onNotify: (message: string, type: ToastType) => void;
+  toast: ToastMessage | null;
+  toastClasses: Record<ToastType, string>;
+  onCloseToast: () => void;
 }
 
 function parseDobDate(rawVal: string): Date | null {
@@ -50,8 +65,12 @@ export function ParticipantPage({
   summary,
   summaryLoading,
   onRefreshSummary,
+  onOpenQuotaModal,
   logoDataUrl,
   onNotify,
+  toast,
+  toastClasses,
+  onCloseToast,
 }: ParticipantPageProps) {
   const [nipInput, setNipInput] = useState('');
   const [checkingNip, setCheckingNip] = useState(false);
@@ -130,15 +149,15 @@ export function ParticipantPage({
     if (!namaBib.trim()) missing.push('Nama di BIB');
     if (!gender.trim()) missing.push('Jenis Kelamin');
     if (!tglLahir.trim()) missing.push('Tanggal Lahir');
-    if (!calculatedAge) missing.push('Usia');
+    if (!calculatedAge) missing.push('Usia (pilih tanggal lahir valid)');
     if (!wa.trim()) missing.push('Nomor WhatsApp');
     if (!email.trim()) missing.push('Alamat Email');
     if (!darurat.trim()) missing.push('Kontak Darurat');
     if (!medis.trim()) missing.push('Riwayat Medis');
-    if (!agreement) missing.push('Persetujuan pernyataan');
+    if (!agreement) missing.push('Centang Persetujuan Pernyataan');
 
     if (missing.length > 0) {
-      onNotify(`Lengkapi kolom wajib berikut: ${missing.join(', ')}.`, 'error');
+      onNotify(`Lengkapi kolom wajib berikut sebelum mendaftar: ${missing.join(', ')}.`, 'error');
       return;
     }
 
@@ -169,11 +188,11 @@ export function ParticipantPage({
           'success',
         );
       } else {
-        onNotify(res?.message || 'Gagal menyimpan data pendaftaran ke Spreadsheet.', 'error');
+        onNotify(res?.message || 'Terjadi kesalahan saat menyimpan ke Spreadsheet.', 'error');
       }
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Gangguan koneksi.';
-      onNotify(`Gagal menyimpan pendaftaran: ${message}`, 'error');
+      const message = err instanceof Error ? err.message : 'Gangguan jaringan.';
+      onNotify(`Gagal menyimpan data: ${message}`, 'error');
     } finally {
       setSubmitting(false);
     }
@@ -215,62 +234,72 @@ export function ParticipantPage({
   const isQuotaClosed = Boolean(summary?.isClosed || (summary && remainingQuota <= 0));
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
-      {/* Hero section */}
-      <section className="rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-6 sm:p-8">
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-          <CompanyLogo logoDataUrl={logoDataUrl} sizeClass="w-20 h-20" />
-          <div className="flex-1 space-y-2.5">
-            <p className="text-xs font-medium text-amber-300">
-              Portal Pendaftaran Karyawan &amp; Keluarga · 2027
-            </p>
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight text-balance">
-              Berlari Menjemput Berkah, Melangkah Menuju Ramadhan
-            </h1>
-            <p className="text-sm text-emerald-100/75">
-              Maksimal {EVENT_CONFIG.maxQuotaPerNip} peserta per NIP · Batas akhir {deadline} · Nomor BIB otomatis mulai {EVENT_CONFIG.bibStartNumber}
-            </p>
+    <>
+      {/* Header Banner Khusus Peserta + Logo Perusahaan (exact match Peserta.html) */}
+      <header className="glass rounded-3xl p-6 md:p-8">
+        <div className="flex flex-col md:flex-row items-center gap-6">
+          <div className="shrink-0 flex flex-col items-center">
+            <CompanyLogo logoDataUrl={logoDataUrl} sizeClass="w-20 h-20 md:w-24 md:h-24" />
+            <span className="text-[10px] font-bold tracking-widest uppercase text-amber-300 mt-2">
+              OFFICIAL EVENT
+            </span>
           </div>
-        </div>
 
-        {/* Clean hairline quota metrics strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 mt-6 border-t border-emerald-500/15">
-          <div>
-            <p className="text-xs text-emerald-200/70">Total Kuota</p>
-            <p className="text-2xl font-bold text-white font-mono tabular-nums mt-0.5">{maxTotal}</p>
-          </div>
-          <div>
-            <p className="text-xs text-emerald-200/70">Sudah Daftar</p>
-            <p className="text-2xl font-bold text-emerald-300 font-mono tabular-nums mt-0.5">
-              {summaryLoading ? '—' : totalRegistered}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-emerald-200/70">Sisa Slot</p>
-            <p
-              className={`text-2xl font-bold font-mono tabular-nums mt-0.5 ${
-                isQuotaClosed ? 'text-rose-300' : 'text-amber-300'
-              }`}
-            >
-              {summaryLoading ? '—' : remainingQuota}
-            </p>
-          </div>
-          <div className="flex flex-col justify-between items-start">
-            <p className="text-xs text-emerald-200/70">Batas Akhir</p>
-            <div className="flex items-center gap-2 mt-0.5">
-              <p className="text-sm font-bold text-white">{deadline}</p>
+          <div className="text-center md:text-left flex-1">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-3">
+              <Moon className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>PORTAL PENDAFTARAN KARYAWAN &amp; KELUARGA • 2027</span>
+            </div>
+            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              BERLARI MENJEMPUT BERKAH,
+              <br className="hidden md:inline" />{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-300">
+                MELANGKAH MENUJU RAMADHAN
+              </span>
+            </h1>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-3">
+              <span className="text-xs text-emerald-100/80">
+                Maksimal <strong>{EVENT_CONFIG.maxQuotaPerNip} Peserta per NIP</strong> • Batas Akhir:{' '}
+                <strong className="text-amber-300">{deadline}</strong>
+              </span>
               <button
                 type="button"
-                onClick={onRefreshSummary}
-                aria-label="Segarkan kuota"
-                className="text-emerald-200/70 hover:text-amber-300 transition-colors cursor-pointer"
+                onClick={onOpenQuotaModal}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-bold transition cursor-pointer touch-manipulation tabular-nums ${
+                  isQuotaClosed
+                    ? 'bg-rose-500/20 hover:bg-rose-500/30 border-rose-400/45 text-rose-200'
+                    : 'bg-amber-400/20 hover:bg-amber-400/30 border-amber-400/40 text-amber-300'
+                }`}
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${summaryLoading ? 'animate-spin' : ''}`} />
+                <BarChart3 className="w-3 h-3" aria-hidden="true" />
+                <span>
+                  {isQuotaClosed
+                    ? `Kuota Penuh (${maxTotal}/${maxTotal})`
+                    : `Cek Sisa Kuota (${summaryLoading && !summary ? '...' : remainingQuota}/${maxTotal})`}
+                </span>
               </button>
             </div>
           </div>
         </div>
-      </section>
+      </header>
+
+      {/* Notifikasi Inline Global */}
+      {toast && (
+        <div
+          role="status"
+          className={`p-4 rounded-2xl border text-xs font-semibold flex items-center justify-between gap-3 ${toastClasses[toast.type]}`}
+        >
+          <span>{toast.message}</span>
+          <button
+            type="button"
+            onClick={onCloseToast}
+            aria-label="Tutup notifikasi"
+            className="text-white/70 hover:text-white px-2 cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {ticket ? (
         <ETicketCard
@@ -279,14 +308,14 @@ export function ParticipantPage({
           onRegisterAnother={resetForAnotherParticipant}
         />
       ) : isQuotaClosed ? (
-        <section className="rounded-2xl bg-[linear-gradient(145deg,rgba(76,5,25,0.45),rgba(4,43,34,0.85))] border border-rose-400/40 p-8 sm:p-10 text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/45 flex items-center justify-center mx-auto text-rose-300">
-            <Lock className="w-6 h-6" aria-hidden="true" />
+        <section className="glass-modal-closed rounded-3xl p-8 md:p-10 text-center space-y-5">
+          <div className="w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-400/50 flex items-center justify-center mx-auto text-rose-300">
+            <Lock className="w-7 h-7" aria-hidden="true" />
           </div>
           <div className="space-y-2 max-w-md mx-auto">
-            <p className="text-xs font-bold uppercase tracking-wider text-rose-300">
-              Pendaftaran Ditutup
-            </p>
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-extrabold uppercase tracking-wider">
+              PENDAFTARAN DITUTUP
+            </span>
             <h2 className="text-2xl font-extrabold text-white">
               Kuota {maxTotal} Peserta Sudah Terpenuhi
             </h2>
@@ -294,27 +323,28 @@ export function ParticipantPage({
               Terima kasih atas antusiasme Anda. Seluruh slot Fun Run Ramadhan 2027 ({totalRegistered}/{maxTotal}) telah terisi sehingga formulir pendaftaran dikunci otomatis.
             </p>
           </div>
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={onRefreshSummary}
-              disabled={summaryLoading}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-emerald-400/25 hover:bg-white/5 text-emerald-100 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${summaryLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
-              <span>{summaryLoading ? 'Memeriksa...' : 'Cek Ulang Status Kuota'}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onRefreshSummary}
+            disabled={summaryLoading}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition cursor-pointer disabled:opacity-50"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${summaryLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <span>{summaryLoading ? 'Memeriksa...' : 'Cek Ulang Status Kuota'}</span>
+          </button>
         </section>
       ) : (
-        <div className="rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-6 sm:p-8 space-y-8">
-          {/* Step 1: Verifikasi NIP */}
-          <section className="space-y-4">
-            <div className="space-y-1">
-              <p className="text-xs font-semibold text-amber-300">01. Verifikasi Karyawan</p>
-              <h2 className="text-xl font-bold text-white">Cek NIP &amp; Kuota Tersedia</h2>
-              <p className="text-sm text-emerald-100/75">
-                Masukkan NIP karyawan untuk memvalidasi database Daftar Karyawan (maksimal {EVENT_CONFIG.maxQuotaPerNip} peserta per NIP).
+        <div className="glass rounded-3xl p-6 md:p-10 space-y-6">
+          {/* LANGKAH 1: VERIFIKASI NIP KARYAWAN */}
+          <div className="p-5 md:p-6 rounded-2xl bg-emerald-950/75 border border-amber-400/40 space-y-4">
+            <div>
+              <span className="inline-block px-2.5 py-0.5 rounded-md bg-amber-400 text-emerald-950 text-[11px] font-extrabold uppercase">
+                Langkah 1 • Wajib
+              </span>
+              <h2 className="text-lg font-bold text-white mt-1">Verifikasi NIP Karyawan</h2>
+              <p className="text-xs text-emerald-200/75">
+                Masukkan NIP Karyawan untuk mengecek status kepesertaan &amp; sisa kuota (Maks.{' '}
+                <strong>{EVENT_CONFIG.maxQuotaPerNip} orang/NIP</strong>).
               </p>
             </div>
 
@@ -329,248 +359,302 @@ export function ParticipantPage({
                     void handleCheckNip();
                   }
                 }}
-                placeholder="Masukkan NIP (contoh: EMP001 atau 9299)"
+                placeholder="Masukkan NIP Karyawan (Contoh: EMP001 atau 9299)"
                 aria-label="NIP Karyawan"
-                className="flex-1 px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm font-mono font-semibold uppercase tracking-wide focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-colors"
+                className="w-full px-4 py-3.5 rounded-xl input-glass text-sm uppercase font-bold tracking-wider"
               />
               <button
                 type="button"
                 onClick={() => void handleCheckNip()}
                 disabled={checkingNip}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
+                className="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm shrink-0 shadow-lg transition cursor-pointer touch-manipulation inline-flex items-center justify-center gap-2 disabled:opacity-60"
               >
-                <Search className="w-4 h-4" />
-                {checkingNip ? 'Memeriksa...' : 'Cek NIP & Kuota'}
+                <Search className="w-4 h-4" aria-hidden="true" />
+                <span>{checkingNip ? 'Memeriksa NIP...' : 'Cek NIP & Kuota'}</span>
               </button>
             </div>
 
-            {/* NIP Status Result */}
+            {/* NIP Verification Status Panel */}
             {nipResult && (
-              <div
-                className={`rounded-xl border p-4 space-y-3 text-sm ${
-                  !nipResult.valid || !nipResult.registered
-                    ? 'bg-rose-950/50 border-rose-400/40 text-rose-100'
-                    : nipResult.isQuotaFull
-                      ? 'bg-amber-950/45 border-amber-400/45 text-amber-100'
-                      : 'bg-emerald-950/60 border-emerald-400/40 text-emerald-50'
-                }`}
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="flex items-start gap-2.5">
-                    {!nipResult.valid || !nipResult.registered || nipResult.isQuotaFull ? (
-                      <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-300" />
-                    ) : (
-                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-emerald-300" />
-                    )}
-                    <div>
-                      <p className="font-bold">
-                        {!nipResult.valid || !nipResult.registered
-                          ? 'Akses registrasi ditolak'
-                          : nipResult.isQuotaFull
-                            ? `Kuota NIP penuh (${nipResult.usedQuota}/${nipResult.maxQuota})`
-                            : `${nipResult.namaKaryawan || 'Karyawan Terdaftar'}`}
-                      </p>
-                      <p className="text-xs opacity-85 mt-0.5">
-                        {nipResult.valid && nipResult.registered
-                          ? `NIP ${nipResult.nip} · ${nipResult.divisi || 'Karyawan'} · Sisa kuota ${nipResult.remainingQuota} dari ${nipResult.maxQuota}`
-                          : nipResult.message}
-                      </p>
+              <div className="pt-2">
+                {!nipResult.valid || !nipResult.registered ? (
+                  <div className="p-4 rounded-2xl bg-rose-500/20 border border-rose-400/50 text-rose-100 space-y-1.5">
+                    <div className="flex items-center gap-2 font-extrabold text-rose-300 text-sm">
+                      <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>AKSES REGISTRASI DITOLAK</span>
                     </div>
-                  </div>
-                </div>
-
-                {nipResult.registeredList && nipResult.registeredList.length > 0 && (
-                  <div className="pt-3 border-t border-white/10 space-y-2">
-                    <p className="text-xs font-semibold text-amber-300">
-                      Peserta terdaftar pada NIP {nipResult.nip}:
+                    <p className="text-xs leading-relaxed">
+                      {nipResult.message || 'NIP tidak valid atau gagal terhubung ke database.'}
                     </p>
-                    <div className="divide-y divide-white/10">
-                      {nipResult.registeredList.map((item, idx) => (
-                        <div key={`${item.bib}-${idx}`} className="py-1.5 flex items-center justify-between text-xs gap-4">
-                          <span className="font-semibold text-white">
-                            {idx + 1}. {item.nama}
+                    <p className="text-[11px] text-rose-200/75">
+                      Pastikan NIP yang dimasukkan benar atau hubungi bagian HR / Panitia jika NIP Anda belum tercantum.
+                    </p>
+                  </div>
+                ) : (
+                  <div
+                    className={`p-4 rounded-2xl border space-y-2 ${
+                      nipResult.isQuotaFull
+                        ? 'bg-amber-500/20 border-amber-400/60 text-amber-100'
+                        : 'bg-emerald-500/15 border-emerald-400/40 text-emerald-100'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span
+                          className={`text-xs font-extrabold uppercase inline-flex items-center gap-1.5 ${
+                            nipResult.isQuotaFull ? 'text-amber-300' : 'text-emerald-300'
+                          }`}
+                        >
+                          {nipResult.isQuotaFull ? (
+                            <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
+                          ) : (
+                            <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          )}
+                          {nipResult.isQuotaFull
+                            ? `KUOTA NIP SUDAH PENUH (${nipResult.usedQuota}/${nipResult.maxQuota})`
+                            : 'NIP TERVERIFIKASI'}
+                        </span>
+                        <p className="text-sm font-bold text-white mt-0.5">
+                          {nipResult.namaKaryawan}{' '}
+                          <span className="text-xs font-normal text-emerald-200/75">
+                            • {nipResult.isQuotaFull ? nipResult.nip : nipResult.divisi || 'Karyawan'}
                           </span>
-                          <span className="font-mono tabular-nums text-emerald-200/85">
-                            BIB {item.bib}
-                          </span>
-                        </div>
-                      ))}
+                        </p>
+                      </div>
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-extrabold ${
+                          nipResult.isQuotaFull
+                            ? 'bg-rose-500/30 border border-rose-400/50 text-rose-200'
+                            : 'bg-amber-400 text-emerald-950'
+                        }`}
+                      >
+                        {nipResult.isQuotaFull
+                          ? 'Sisa Kuota: 0'
+                          : `Sisa Kuota: ${nipResult.remainingQuota} dari ${nipResult.maxQuota}`}
+                      </span>
                     </div>
+
+                    <p className="text-[11px] opacity-85 leading-relaxed">
+                      {nipResult.isQuotaFull
+                        ? nipResult.message
+                        : `Maksimal kuota pendaftaran adalah ${EVENT_CONFIG.maxQuotaPerNip} peserta per NIP. Nomor BIB diberikan otomatis berurutan mulai dari ${EVENT_CONFIG.bibStartNumber}.`}
+                    </p>
+
+                    {nipResult.registeredList && nipResult.registeredList.length > 0 ? (
+                      <div className="mt-3 pt-3 border-t border-white/10">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">
+                          Daftar Peserta Terdaftar pada NIP {nipResult.nip} ({nipResult.usedQuota}/
+                          {nipResult.maxQuota}):
+                        </p>
+                        <div className="space-y-1.5">
+                          {nipResult.registeredList.map((item, idx) => (
+                            <div
+                              key={`${item.bib}-${idx}`}
+                              className="flex items-center justify-between px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs"
+                            >
+                              <div className="flex items-center gap-2">
+                                <span className="w-5 h-5 rounded-full bg-amber-400/20 text-amber-300 font-bold flex items-center justify-center text-[11px]">
+                                  {idx + 1}
+                                </span>
+                                <span className="font-bold text-white">{item.nama}</span>
+                              </div>
+                              <span className="text-[11px] text-emerald-200/80 font-mono">
+                                BIB: {item.bib}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="mt-3 pt-3 border-t border-white/10 text-xs text-emerald-200/75">
+                        Belum ada peserta yang didaftarkan menggunakan NIP <strong>{nipResult.nip}</strong>.
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
             )}
-          </section>
+          </div>
 
-          {/* Step 2: Biodata Form */}
+          {/* LANGKAH 2: BIODATA PESERTA */}
           {isNipVerified && (
-            <form onSubmit={(e) => void handleSubmit(e)} noValidate className="pt-8 border-t border-emerald-500/20 space-y-6">
-              <div className="space-y-1">
-                <p className="text-xs font-semibold text-emerald-300">02. Biodata Peserta</p>
-                <h2 className="text-xl font-bold text-white">Lengkapi Data Peserta</h2>
-                <p className="text-sm text-emerald-100/75">
-                  Seluruh kolom bertanda bintang (<span className="text-amber-300">*</span>) wajib diisi.
+            <div className="space-y-6 pt-2 border-t border-white/10">
+              <div>
+                <span className="inline-block px-2.5 py-0.5 rounded-md bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase">
+                  Langkah 2 • Semua Kolom Wajib Diisi
+                </span>
+                <h2 className="text-xl font-bold text-white mt-1">Biodata Peserta</h2>
+                <p className="text-xs text-emerald-200/70 mt-0.5">
+                  Seluruh kolom di bawah ini bersifat wajib (<span className="text-amber-400">*</span>).
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div className="space-y-1.5">
-                  <label htmlFor="regNama" className="block text-xs font-semibold text-emerald-100">
-                    Nama Lengkap (Sesuai KTP) <span className="text-amber-300">*</span>
-                  </label>
-                  <input
-                    id="regNama"
-                    type="text"
-                    value={nama}
-                    onChange={(e) => setNama(e.target.value)}
-                    placeholder="Contoh: Novia Hendri"
-                    className="w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <label htmlFor="regNamaBib" className="text-xs font-semibold text-emerald-100">
-                      Nama di BIB (Maks. 12 Karakter) <span className="text-amber-300">*</span>
+              <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="regNama" className="block text-xs font-semibold text-emerald-200 mb-1.5">
+                      Nama Lengkap Peserta (Sesuai KTP) <span className="text-amber-400">*</span>
                     </label>
-                    <span className="text-xs font-mono tabular-nums text-amber-300">{namaBib.length}/12</span>
+                    <input
+                      id="regNama"
+                      type="text"
+                      value={nama}
+                      onChange={(e) => setNama(e.target.value)}
+                      placeholder="Contoh: NOVIA HENDRI"
+                      className="w-full px-4 py-3 rounded-xl input-glass text-sm"
+                    />
                   </div>
-                  <input
-                    id="regNamaBib"
-                    type="text"
-                    maxLength={12}
-                    value={namaBib}
-                    onChange={(e) => setNamaBib(e.target.value.toUpperCase())}
-                    placeholder="Contoh: HENDRI"
-                    className="w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm font-mono font-bold uppercase tracking-wider focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-                  />
-                </div>
 
-                <div className="space-y-1.5">
-                  <label htmlFor="regGender" className="block text-xs font-semibold text-emerald-100">
-                    Jenis Kelamin <span className="text-amber-300">*</span>
-                  </label>
-                  <select
-                    id="regGender"
-                    value={gender}
-                    onChange={(e) => setGender(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-                  >
-                    <option value="">Pilih jenis kelamin</option>
-                    <option value="Laki-laki">Laki-laki</option>
-                    <option value="Perempuan">Perempuan</option>
-                  </select>
-                </div>
+                  <div>
+                    <div className="flex justify-between items-center mb-1.5">
+                      <label htmlFor="regNamaBib" className="block text-xs font-semibold text-emerald-200">
+                        Nama di BIB (Maks. 12 Karakter) <span className="text-amber-400">*</span>
+                      </label>
+                      <span className="text-[11px] text-amber-300 font-mono tabular-nums">
+                        {namaBib.length}/12
+                      </span>
+                    </div>
+                    <input
+                      id="regNamaBib"
+                      type="text"
+                      maxLength={12}
+                      value={namaBib}
+                      onChange={(e) => setNamaBib(e.target.value.toUpperCase())}
+                      placeholder="Contoh: HENDRI"
+                      className="w-full px-4 py-3 rounded-xl input-glass text-sm uppercase font-bold tracking-wider"
+                    />
+                  </div>
 
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="col-span-2 space-y-1.5">
-                    <label htmlFor="regTglLahir" className="block text-xs font-semibold text-emerald-100">
-                      Tanggal Lahir <span className="text-amber-300">*</span>
+                  <div>
+                    <label htmlFor="regGender" className="block text-xs font-semibold text-emerald-200 mb-1.5">
+                      Jenis Kelamin <span className="text-amber-400">*</span>
+                    </label>
+                    <select
+                      id="regGender"
+                      value={gender}
+                      onChange={(e) => setGender(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl input-glass text-sm"
+                    >
+                      <option value="">-- Pilih Jenis Kelamin --</option>
+                      <option value="Laki-laki">Laki-laki</option>
+                      <option value="Perempuan">Perempuan</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="regTglLahir" className="block text-xs font-semibold text-emerald-200 mb-1.5">
+                      Tanggal Lahir <span className="text-amber-400">*</span>
                     </label>
                     <input
                       id="regTglLahir"
                       type="date"
                       value={tglLahir}
                       onChange={(e) => handleDobChange(e.target.value)}
-                      className="w-full px-3.5 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
+                      className="w-full px-4 py-3 rounded-xl input-glass text-sm"
                     />
                   </div>
-                  <div className="space-y-1.5">
-                    <label htmlFor="regUsia" className="block text-xs font-semibold text-emerald-100">
-                      Usia
+
+                  <div>
+                    <label htmlFor="regUsia" className="block text-xs font-semibold text-emerald-200 mb-1.5">
+                      Usia (Otomatis) <span className="text-amber-400">*</span>
                     </label>
                     <input
                       id="regUsia"
-                      type="text"
+                      type="number"
                       readOnly
-                      value={usia ? `${usia} thn` : ''}
-                      placeholder="Auto"
-                      className="w-full px-3 py-3 rounded-xl bg-white/5 border border-emerald-400/15 text-amber-300 font-mono font-bold tabular-nums text-sm text-center cursor-not-allowed"
+                      value={usia}
+                      placeholder="Terisi otomatis dari tanggal lahir"
+                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-amber-300 font-bold text-sm cursor-not-allowed tabular-nums"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="regWa" className="block text-xs font-semibold text-emerald-200 mb-1.5">
+                      Nomor WhatsApp Aktif <span className="text-amber-400">*</span>
+                    </label>
+                    <input
+                      id="regWa"
+                      type="tel"
+                      value={wa}
+                      onChange={(e) => setWa(e.target.value)}
+                      placeholder="Contoh: 081234567890"
+                      className="w-full px-4 py-3 rounded-xl input-glass text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="regEmail" className="block text-xs font-semibold text-emerald-200 mb-1.5">
+                      Alamat Email Aktif <span className="text-amber-400">*</span>
+                    </label>
+                    <input
+                      id="regEmail"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="nama@perusahaan.co.id"
+                      className="w-full px-4 py-3 rounded-xl input-glass text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="regDarurat" className="block text-xs font-semibold text-emerald-200 mb-1.5">
+                      Kontak Darurat (Nama &amp; No. HP) <span className="text-amber-400">*</span>
+                    </label>
+                    <input
+                      id="regDarurat"
+                      type="text"
+                      value={darurat}
+                      onChange={(e) => setDarurat(e.target.value)}
+                      placeholder="Contoh: ARSY (081298765432)"
+                      className="w-full px-4 py-3 rounded-xl input-glass text-sm"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label htmlFor="regMedis" className="block text-xs font-semibold text-emerald-200 mb-1.5">
+                      Riwayat Medis / Kondisi Kesehatan <span className="text-amber-400">*</span>
+                    </label>
+                    <input
+                      id="regMedis"
+                      type="text"
+                      value={medis}
+                      onChange={(e) => setMedis(e.target.value)}
+                      placeholder="Wajib diisi (Contoh: Tidak ada / Asma ringan / Alergi obat)"
+                      className="w-full px-4 py-3 rounded-xl input-glass text-sm"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label htmlFor="regWa" className="block text-xs font-semibold text-emerald-100">
-                    Nomor WhatsApp Aktif <span className="text-amber-300">*</span>
-                  </label>
+                <label className="flex items-start gap-3 cursor-pointer select-none">
                   <input
-                    id="regWa"
-                    type="tel"
-                    value={wa}
-                    onChange={(e) => setWa(e.target.value)}
-                    placeholder="Contoh: 081234567890"
-                    className="w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm font-mono focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
+                    type="checkbox"
+                    checked={agreement}
+                    onChange={(e) => setAgreement(e.target.checked)}
+                    className="mt-1 w-4 h-4 rounded accent-amber-400 shrink-0"
                   />
-                </div>
+                  <span className="text-xs text-emerald-100/80 leading-relaxed">
+                    Saya menyatakan bahwa data yang diinput benar, peserta merupakan karyawan atau keluarga inti karyawan bersangkutan, dan dalam kondisi sehat jasmani untuk mengikuti{' '}
+                    <strong>Fun Run Ramadhan 2027</strong>. <span className="text-amber-400">*</span>
+                  </span>
+                </label>
 
-                <div className="space-y-1.5">
-                  <label htmlFor="regEmail" className="block text-xs font-semibold text-emerald-100">
-                    Alamat Email Aktif <span className="text-amber-300">*</span>
-                  </label>
-                  <input
-                    id="regEmail"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="nama@perusahaan.co.id"
-                    className="w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="regDarurat" className="block text-xs font-semibold text-emerald-100">
-                    Kontak Darurat (Nama &amp; No. HP) <span className="text-amber-300">*</span>
-                  </label>
-                  <input
-                    id="regDarurat"
-                    type="text"
-                    value={darurat}
-                    onChange={(e) => setDarurat(e.target.value)}
-                    placeholder="Contoh: Arsy (081298765432)"
-                    className="w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="regMedis" className="block text-xs font-semibold text-emerald-100">
-                    Riwayat Medis / Kondisi Kesehatan <span className="text-amber-300">*</span>
-                  </label>
-                  <input
-                    id="regMedis"
-                    type="text"
-                    value={medis}
-                    onChange={(e) => setMedis(e.target.value)}
-                    placeholder="Contoh: Tidak ada / Asma ringan / Alergi obat"
-                    className="w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-                  />
-                </div>
-              </div>
-
-              <label className="flex items-start gap-3 cursor-pointer select-none pt-1">
-                <input
-                  type="checkbox"
-                  checked={agreement}
-                  onChange={(e) => setAgreement(e.target.checked)}
-                  className="mt-1 w-4 h-4 rounded accent-amber-400 shrink-0"
-                />
-                <span className="text-xs text-emerald-100/80 leading-relaxed">
-                  Saya menyatakan data yang diisi benar, peserta merupakan karyawan atau keluarga inti karyawan terkait, dan dalam kondisi sehat jasmani untuk mengikuti <strong>Fun Run Ramadhan 2027</strong>. <span className="text-amber-300">*</span>
-                </span>
-              </label>
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm transition-colors cursor-pointer disabled:opacity-60"
-              >
-                <span>{submitting ? 'Menyimpan ke Spreadsheet...' : 'Daftar & Buat QR Code E-Ticket'}</span>
-                {!submitting && <ArrowRight className="w-4 h-4" />}
-              </button>
-            </form>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-emerald-950 font-extrabold text-base shadow-xl shadow-amber-500/20 transition transform active:scale-[0.99] touch-manipulation cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  <span>
+                    {submitting
+                      ? 'Menyimpan ke Spreadsheet...'
+                      : 'Daftar Sekarang & Dapatkan QR Code E-Ticket'}
+                  </span>
+                  {!submitting && <Sparkles className="w-4 h-4" aria-hidden="true" />}
+                </button>
+              </form>
+            </div>
           )}
         </div>
       )}
-    </div>
+    </>
   );
 }

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Copy, X } from 'lucide-react';
 import { PanitiaPage } from './components/PanitiaPage';
-import { EVENT_CONFIG, getPesertaPageUrl } from './config';
+import { EVENT_CONFIG } from './config';
 import { fetchCompanyLogoDataUrl } from './services/gasApi';
 import type { ToastMessage, ToastType } from './types';
 
@@ -32,66 +31,22 @@ export default function PanitiaApp() {
     })();
   }, []);
 
-  const handleCopyPesertaLink = async () => {
-    const url = getPesertaPageUrl();
-    try {
-      await navigator.clipboard.writeText(url);
-      notify(`Link pendaftaran peserta disalin: ${url}`, 'info');
-    } catch {
-      notify(`Salin manual link pendaftaran: ${url}`, 'info');
-    }
-  };
-
-  const toastClasses: Record<ToastType, string> = {
-    success: 'bg-emerald-950/90 border-emerald-400/50 text-emerald-100',
-    info: 'bg-emerald-950/90 border-emerald-400/35 text-emerald-100',
-    warning: 'bg-amber-950/90 border-amber-400/50 text-amber-100',
-    error: 'bg-rose-950/90 border-rose-400/50 text-rose-100',
-  };
-
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="border-b border-emerald-500/20 bg-[#021c16]/85 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
-          <span className="text-base sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0">
-            Dashboard Panitia
-          </span>
+    <div className="min-h-screen selection:bg-amber-400 selection:text-emerald-950 relative">
+      {/* Ambient Glowing Orbs (matching Apps Script Panitia.html) */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl" />
+        <div className="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl" />
+      </div>
 
-          <button
-            type="button"
-            onClick={() => void handleCopyPesertaLink()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-emerald-400/25 hover:bg-white/5 text-amber-300 font-semibold text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer"
-          >
-            <Copy className="w-3.5 h-3.5" />
-            Salin Link Peserta
-          </button>
-        </div>
-      </header>
-
-      <main className="flex-1 w-full px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-        {toast && (
-          <div
-            role="status"
-            className={`max-w-6xl mx-auto rounded-xl border px-4 py-3 text-xs font-medium flex items-center justify-between gap-3 ${toastClasses[toast.type]}`}
-          >
-            <span>{toast.message}</span>
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              aria-label="Tutup notifikasi"
-              className="text-white/70 hover:text-white cursor-pointer shrink-0"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
-
-        <PanitiaPage logoDataUrl={logoDataUrl} onNotify={notify} />
-      </main>
-
-      <footer className="border-t border-emerald-500/15 py-6 px-4 sm:px-6 text-center text-xs text-emerald-200/55">
-        <p>Fun Run Ramadhan 2027 · Panel Khusus Panitia Check-In QR</p>
-      </footer>
+      <div className="relative z-10 max-w-6xl mx-auto px-4 py-6 md:py-10">
+        <PanitiaPage
+          logoDataUrl={logoDataUrl}
+          onNotify={notify}
+          toast={toast}
+          onCloseToast={() => setToast(null)}
+        />
+      </div>
     </div>
   );
 }

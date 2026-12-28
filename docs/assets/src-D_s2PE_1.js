@@ -11319,24 +11319,6 @@ var CircleX = createLucideIcon("circle-x", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Copy = createLucideIcon("copy", [["rect", {
-	width: "14",
-	height: "14",
-	x: "8",
-	y: "8",
-	rx: "2",
-	ry: "2",
-	key: "17jyea"
-}], ["path", {
-	d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",
-	key: "zix9uf"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Download = createLucideIcon("download", [
 	["path", {
 		d: "M12 15V3",
@@ -11357,46 +11339,51 @@ var Download = createLucideIcon("download", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Keyboard = createLucideIcon("keyboard", [
+var ImagePlus = createLucideIcon("image-plus", [
 	["path", {
-		d: "M10 8h.01",
-		key: "1r9ogq"
+		d: "M16 5h6",
+		key: "1vod17"
 	}],
 	["path", {
-		d: "M12 12h.01",
-		key: "1mp3jc"
+		d: "M19 2v6",
+		key: "4bpg5p"
 	}],
 	["path", {
-		d: "M14 8h.01",
-		key: "1primd"
+		d: "M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5",
+		key: "1ue2ih"
 	}],
 	["path", {
-		d: "M16 12h.01",
-		key: "1l6xoz"
+		d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
+		key: "1xmnt7"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "9",
+		r: "2",
+		key: "af1f0g"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Link2 = createLucideIcon("link-2", [
+	["path", {
+		d: "M9 17H7A5 5 0 0 1 7 7h2",
+		key: "8i5ue5"
 	}],
 	["path", {
-		d: "M18 8h.01",
-		key: "emo2bl"
+		d: "M15 7h2a5 5 0 1 1 0 10h-2",
+		key: "1b9ql8"
 	}],
-	["path", {
-		d: "M6 8h.01",
-		key: "x9i8wu"
-	}],
-	["path", {
-		d: "M7 16h10",
-		key: "wp8him"
-	}],
-	["path", {
-		d: "M8 12h.01",
-		key: "czm47f"
-	}],
-	["rect", {
-		width: "20",
-		height: "16",
-		x: "2",
-		y: "4",
-		rx: "2",
-		key: "18n3k1"
+	["line", {
+		x1: "8",
+		x2: "16",
+		y1: "12",
+		y2: "12",
+		key: "1jonct"
 	}]
 ]);
 /**
@@ -11447,14 +11434,12 @@ var RefreshCw = createLucideIcon("refresh-cw", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Search = createLucideIcon("search", [["path", {
-	d: "m21 21-4.34-4.34",
-	key: "14j7rj"
-}], ["circle", {
-	cx: "11",
-	cy: "11",
-	r: "8",
-	key: "4ej97u"
+var ShieldCheck = createLucideIcon("shield-check", [["path", {
+	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+	key: "oel41y"
+}], ["path", {
+	d: "m9 12 2 2 4-4",
+	key: "dzmm74"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -11496,32 +11481,22 @@ var TriangleAlert = createLucideIcon("triangle-alert", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Upload = createLucideIcon("upload", [
-	["path", {
-		d: "M12 3v12",
-		key: "1x0j5s"
-	}],
-	["path", {
-		d: "m17 8-5-5-5 5",
-		key: "7q97r8"
-	}],
-	["path", {
-		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
-		key: "ih7n3h"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var X = createLucideIcon("x", [["path", {
 	d: "M18 6 6 18",
 	key: "1bl5f8"
 }], ["path", {
 	d: "m6 6 12 12",
 	key: "d8bk6v"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Zap = createLucideIcon("zap", [["path", {
+	d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
+	key: "1xq2db"
 }]]);
 // src/config.ts
 var EVENT_CONFIG = {
@@ -11598,7 +11573,7 @@ var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // src/components/CompanyLogo.tsx
 var import_jsx_runtime = require_jsx_runtime();
-function CompanyLogo({ logoDataUrl, sizeClass = "w-16 h-16", alt = "Logo Perusahaan Fun Run Ramadhan 2027" }) {
+function CompanyLogo({ logoDataUrl, sizeClass = "w-20 h-20 md:w-24 md:h-24", alt = "Logo Perusahaan Fun Run Ramadhan 2027", variant = "header" }) {
 	const [attempt, setAttempt] = import_react.useState(0);
 	const [useFallbackSvg, setUseFallbackSvg] = import_react.useState(false);
 	const src = logoDataUrl || LOGO_CANDIDATE_URLS[attempt] || "";
@@ -11610,8 +11585,9 @@ function CompanyLogo({ logoDataUrl, sizeClass = "w-16 h-16", alt = "Logo Perusah
 		if (attempt + 1 < LOGO_CANDIDATE_URLS.length) setAttempt((prev) => prev + 1);
 		else setUseFallbackSvg(true);
 	};
+	const containerClass = variant === "ticket" ? `${sizeClass} shrink-0 rounded-lg bg-emerald-950 flex items-center justify-center p-1 overflow-hidden` : `${sizeClass} shrink-0 rounded-2xl bg-white/95 p-2 shadow-xl border-2 border-amber-400/60 flex items-center justify-center overflow-hidden`;
 	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: `${sizeClass} shrink-0 rounded-2xl bg-white p-2 border border-amber-400/40 flex items-center justify-center overflow-hidden shadow-lg shadow-black/25`,
+		className: containerClass,
 		children: !useFallbackSvg && src ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 			src,
 			alt,
@@ -11664,9 +11640,9 @@ function CompanyLogo({ logoDataUrl, sizeClass = "w-16 h-16", alt = "Logo Perusah
 					fill: "#ffffff",
 					fontFamily: "Plus Jakarta Sans, sans-serif",
 					fontWeight: "800",
-					fontSize: "12",
-					letterSpacing: "1.2",
-					children: "FRR 2027"
+					fontSize: "13",
+					letterSpacing: "1.5",
+					children: "CORPORATE"
 				})
 			]
 		})
@@ -51329,7 +51305,7 @@ function playBeep(success) {
 		const gain = ctx.createGain();
 		osc.type = "sine";
 		osc.frequency.setValueAtTime(success ? 880 : 320, ctx.currentTime);
-		gain.gain.setValueAtTime(.14, ctx.currentTime);
+		gain.gain.setValueAtTime(.15, ctx.currentTime);
 		osc.connect(gain);
 		gain.connect(ctx.destination);
 		osc.start();
@@ -51387,7 +51363,7 @@ function QrScannerPanel({ onScanCode, checkingIn, onNotify }) {
 	}, []);
 	const startLiveScanner = async () => {
 		if (isLiveScanning) return;
-		setLiveStatus("Mengaktifkan kamera belakang...");
+		setLiveStatus("Mengaktifkan kamera untuk auto-scan QR...");
 		setIsLiveScanning(true);
 		await new Promise((resolve) => window.setTimeout(resolve, 60));
 		try {
@@ -51409,15 +51385,15 @@ function QrScannerPanel({ onScanCode, checkingIn, onNotify }) {
 					at: now
 				};
 				setManualBib(cleanCode);
-				setLiveStatus(`QR terdeteksi: ${cleanCode}`);
+				setLiveStatus(`QR Terdeteksi (${cleanCode}) — Memproses Check-In otomatis...`);
 				playBeep(true);
 				onScanCode(cleanCode, true);
 			}, () => {});
-			setLiveStatus("Kamera aktif. Arahkan QR Code peserta ke kotak pemindai.");
+			setLiveStatus("Kamera aktif! Arahkan QR Code peserta ke kotak pemindai untuk check-in otomatis.");
 		} catch {
 			setIsLiveScanning(false);
-			setLiveStatus("Izin kamera dibatasi browser atau iframe. Gunakan opsi Foto QR atau input manual.");
-			onNotify("Kamera live tidak dapat diakses di lingkungan ini. Gunakan tombol \"Foto QR Langsung\" atau input BIB manual.", "warning");
+			setLiveStatus("Izin kamera live dibatasi browser/iframe. Gunakan tombol \"Buka Kamera Foto\" di bawah.");
+			onNotify("Kamera live tidak dapat dibuka langsung. Gunakan tombol \"Buka Kamera Foto\" untuk langsung memotret & auto check-in.", "warning");
 		}
 	};
 	const stopLiveScanner = async () => {
@@ -51430,7 +51406,7 @@ function QrScannerPanel({ onScanCode, checkingIn, onNotify }) {
 	const handlePhotoCapture = async (e) => {
 		const file = e.target.files?.[0];
 		if (!file) return;
-		setPhotoStatus("Memindai QR dari foto...");
+		setPhotoStatus("Memindai QR & memproses check-in otomatis...");
 		const reader = new FileReader();
 		reader.onload = async (ev) => {
 			const dataUrl = String(ev.target?.result ?? "");
@@ -51492,11 +51468,11 @@ function QrScannerPanel({ onScanCode, checkingIn, onNotify }) {
 			if (decodedText) {
 				const clean = decodedText.trim().toUpperCase();
 				setManualBib(clean);
-				setPhotoStatus(`QR terbaca: ${clean}`);
+				setPhotoStatus(`QR Terbaca (${clean}) — Auto Check-In!`);
 				playBeep(true);
 				onScanCode(clean, true);
 			} else {
-				setPhotoStatus("QR tidak terdeteksi. Foto ulang lebih dekat dan pastikan pencahayaan cukup.");
+				setPhotoStatus("QR tidak terdeteksi pada foto. Silakan foto ulang lebih dekat & fokus.");
 				playBeep(false);
 			}
 			e.target.value = "";
@@ -51512,26 +51488,29 @@ function QrScannerPanel({ onScanCode, checkingIn, onNotify }) {
 		onScanCode(clean, false);
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "space-y-5",
+		className: "space-y-4",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "space-y-3",
+				className: "p-4 rounded-2xl bg-emerald-950/85 border border-emerald-400/45 space-y-3",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center justify-between gap-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-							className: "text-sm font-bold text-white",
-							children: "Live Auto-Scan QR"
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
+							className: "text-xs font-extrabold text-emerald-300 uppercase tracking-wide inline-flex items-center gap-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Zap, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Live Auto-Scan QR (Otomatis Check-In)" })]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-emerald-100/70",
-							children: "Arahkan QR E-Ticket ke kamera untuk check-in otomatis."
-						})] }), isLiveScanning && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "text-xs font-mono font-semibold text-emerald-300",
-							children: "Aktif"
+							className: "text-[11px] text-emerald-200/75 mt-0.5",
+							children: "Arahkan QR E-Ticket ke kamera, sistem langsung check-in otomatis."
+						})] }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: `px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${isLiveScanning ? "bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-extrabold animate-pulse" : "bg-white/10 text-slate-300"}`,
+							children: isLiveScanning ? "LIVE AUTO" : "OFF"
 						})]
 					}),
 					isLiveScanning && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "rounded-xl overflow-hidden border border-amber-400/40 bg-black/60 p-1",
+						className: "overflow-hidden rounded-xl border border-amber-400/50 bg-black/50 p-1",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							id: "liveQrReader",
 							className: "w-full"
@@ -51542,37 +51521,43 @@ function QrScannerPanel({ onScanCode, checkingIn, onNotify }) {
 						children: !isLiveScanning ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => void startLiveScanner(),
-							className: "flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-bold text-xs transition-colors cursor-pointer whitespace-nowrap",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Camera, { className: "w-4 h-4" }), "Aktifkan Kamera Scanner"]
+							className: "flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-emerald-950 font-extrabold text-xs shadow-lg flex items-center justify-center gap-2 transition touch-manipulation cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Camera, {
+								className: "w-4 h-4",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Aktifkan Live Auto-Scan" })]
 						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => void stopLiveScanner(),
-							className: "flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition-colors cursor-pointer whitespace-nowrap",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Square, { className: "w-3.5 h-3.5" }), "Hentikan Kamera"]
+							className: "flex-1 py-3 px-4 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-white font-bold text-xs transition touch-manipulation cursor-pointer flex items-center justify-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Square, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Stop" })]
 						})
 					}),
 					liveStatus && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs text-amber-300",
+						className: "text-[11px] font-semibold text-amber-300",
 						children: liveStatus
 					})
 				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "pt-4 border-t border-emerald-500/20 space-y-3",
+				className: "p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center justify-between gap-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs font-semibold text-white",
-							children: "Alternatif: Foto / Unggah QR"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-[11px] text-emerald-100/65",
-							children: "Gunakan kamera bawaan ponsel atau unggah gambar E-Ticket."
-						})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-[11px] font-bold text-amber-300 inline-flex items-center gap-1.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ImagePlus, {
+								className: "w-3.5 h-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Alternatif: Foto QR Code Langsung" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => fileInputRef.current?.click(),
-							className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-amber-400/40 hover:bg-amber-400/10 text-amber-300 font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "w-3.5 h-3.5" }), "Foto QR"]
+							className: "px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-[11px] transition touch-manipulation cursor-pointer whitespace-nowrap",
+							children: "Buka Kamera Foto"
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -51584,24 +51569,24 @@ function QrScannerPanel({ onScanCode, checkingIn, onNotify }) {
 						className: "hidden"
 					}),
 					photoPreview && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-3 pt-1",
+						className: "pt-2 border-t border-white/10 flex items-center gap-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
 							src: photoPreview,
-							alt: "Pratinjau foto QR",
-							className: "w-12 h-12 rounded-lg object-cover bg-white p-0.5 border border-emerald-400/30 shrink-0"
+							alt: "Hasil Tangkap Kamera",
+							className: "h-12 w-12 rounded-lg object-cover bg-white p-0.5 border border-amber-400/50 shrink-0"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-emerald-100/85",
+							className: "text-[11px] font-bold text-amber-300 min-w-0 flex-1",
 							children: photoStatus
 						})]
 					})
 				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "pt-4 border-t border-emerald-500/20 space-y-2",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+				className: "pt-2 border-t border-white/10",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 					htmlFor: "manualBibInput",
-					className: "flex items-center gap-1.5 text-xs font-semibold text-emerald-100",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Keyboard, { className: "w-3.5 h-3.5 text-amber-300" }), "Input Manual BIB / Barcode Gun"]
+					className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+					children: "Input Manual Nomor BIB / Barcode Gun"
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex gap-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
@@ -51615,13 +51600,13 @@ function QrScannerPanel({ onScanCode, checkingIn, onNotify }) {
 								handleManualSubmit();
 							}
 						},
-						placeholder: "Contoh: 10001",
-						className: "flex-1 px-3.5 py-2.5 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm font-mono font-bold uppercase focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
+						placeholder: "Contoh: 10001 atau 10002",
+						className: "w-full px-3.5 py-2.5 rounded-xl input-glass text-sm uppercase font-bold"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: handleManualSubmit,
 						disabled: checkingIn,
-						className: "px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0",
+						className: "px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs shrink-0 touch-manipulation cursor-pointer disabled:opacity-60",
 						children: checkingIn ? "Proses..." : "Check-In"
 					})]
 				})]
@@ -51646,7 +51631,7 @@ function csvEscape(value) {
 	if (/[",\n\r]/.test(str)) return `"${str.replace(/"/g, "\"\"")}"`;
 	return str;
 }
-function PanitiaPage({ logoDataUrl, onNotify }) {
+function PanitiaPage({ logoDataUrl, onNotify, toast, onCloseToast }) {
 	const [unlocked, setUnlocked] = import_react.useState(false);
 	const [pinInput, setPinInput] = import_react.useState("");
 	const [pinError, setPinError] = import_react.useState("");
@@ -51668,7 +51653,7 @@ function PanitiaPage({ logoDataUrl, onNotify }) {
 		} catch (err) {
 			const msg = err instanceof Error ? err.message : "Gagal mengambil data dari Spreadsheet.";
 			setLoadError(msg);
-			onNotify(msg, "error");
+			onNotify(`Gagal membaca data dari Google Sheets: ${msg}`, "error");
 		} finally {
 			setLoading(false);
 		}
@@ -51679,7 +51664,7 @@ function PanitiaPage({ logoDataUrl, onNotify }) {
 	const handleVerifyPin = async (e) => {
 		e.preventDefault();
 		if (!pinInput.trim()) {
-			setPinError("Masukkan PIN Panitia terlebih dahulu.");
+			setPinError("PIN Panitia salah! Silakan masukkan PIN yang benar (1234).");
 			return;
 		}
 		setVerifyingPin(true);
@@ -51689,7 +51674,7 @@ function PanitiaPage({ logoDataUrl, onNotify }) {
 			if (res.success) {
 				setUnlocked(true);
 				setPinInput("");
-			} else setPinError(res.message || "PIN Panitia salah.");
+			} else setPinError(res.message || "PIN Panitia salah! Silakan masukkan PIN yang benar (1234).");
 		} finally {
 			setVerifyingPin(false);
 		}
@@ -51703,11 +51688,11 @@ function PanitiaPage({ logoDataUrl, onNotify }) {
 			const res = await checkInParticipant(clean);
 			setScanResult(res);
 			if (res.success && res.participant) {
-				onNotify(res.alreadyCheckedIn ? `${res.participant.nama} (BIB ${res.participant.bib}) sudah check-in sebelumnya.` : `Check-in berhasil: ${res.participant.nama} (BIB ${res.participant.bib}).`, res.alreadyCheckedIn ? "warning" : "success");
+				onNotify(res.alreadyCheckedIn ? `${res.participant.nama} (BIB: ${res.participant.bib}) sudah check-in sebelumnya.` : fromAutoScan ? `Auto Check-In Berhasil: ${res.participant.nama} (BIB: ${res.participant.bib})` : `Check-In Berhasil: ${res.participant.nama} (BIB: ${res.participant.bib})`, res.alreadyCheckedIn ? "warning" : "success");
 				loadParticipants();
 			} else onNotify(res.message || "Nomor BIB tidak ditemukan.", "error");
 		} catch (err) {
-			const msg = err instanceof Error ? err.message : "Gagal memproses check-in.";
+			const msg = err instanceof Error ? err.message : "Gagal terhubung ke server.";
 			setScanResult({
 				success: false,
 				message: msg
@@ -51721,9 +51706,9 @@ function PanitiaPage({ logoDataUrl, onNotify }) {
 		const url = getPesertaPageUrl();
 		try {
 			await navigator.clipboard.writeText(url);
-			onNotify(`Link form peserta disalin: ${url}`, "info");
+			onNotify(`Link Form Peserta berhasil disalin ke clipboard: ${url}`, "info");
 		} catch {
-			onNotify(`Salin manual link form peserta: ${url}`, "info");
+			onNotify(`Link Form Peserta: ${url}`, "info");
 		}
 	};
 	const handleExportCsv = () => {
@@ -51791,457 +51776,492 @@ function PanitiaPage({ logoDataUrl, onNotify }) {
 		searchQuery,
 		statusFilter
 	]);
-	if (!unlocked) return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-		className: "max-w-md mx-auto mt-8 rounded-2xl bg-[#042b22]/85 border border-emerald-500/25 p-8 text-center space-y-5",
-		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center mx-auto text-amber-300",
-				children: /* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "w-5 h-5" })
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "space-y-1.5",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsxs("header", {
+			className: "glass rounded-3xl p-6 md:p-8 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(CompanyLogo, {
+					logoDataUrl,
+					sizeClass: "w-16 h-16 md:w-20 md:h-20"
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold tracking-wider uppercase mb-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
+							className: "w-3.5 h-3.5",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "PANEL KHUSUS PANITIA • FUN RUN RAMADHAN 2027" })]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+						className: "text-2xl md:text-3xl font-extrabold tracking-tight text-white",
+						children: "Dashboard Rekap & Auto-Scanner QR Check-In"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-emerald-100/70 text-xs md:text-sm mt-1",
+						children: EVENT_CONFIG.theme.toUpperCase()
+					})
+				] })]
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex flex-wrap items-center justify-center md:justify-end gap-2",
+				children: [unlocked && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: handleExportCsv,
+					className: "px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-emerald-200 transition cursor-pointer touch-manipulation inline-flex items-center gap-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, {
+						className: "w-3.5 h-3.5",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Ekspor CSV" })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+					type: "button",
+					onClick: () => void handleCopyParticipantLink(),
+					className: "px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-amber-300 transition cursor-pointer touch-manipulation inline-flex items-center gap-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Link2, {
+						className: "w-3.5 h-3.5",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Salin Link Form Peserta" })]
+				})]
+			})]
+		}),
+		toast && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			role: "status",
+			className: `mb-6 p-4 rounded-2xl border text-xs font-semibold flex items-center justify-between gap-3 ${{
+				success: "bg-emerald-500/20 border-emerald-400/50 text-emerald-200",
+				info: "bg-emerald-500/20 border-emerald-400/50 text-emerald-200",
+				error: "bg-rose-500/20 border-rose-400/50 text-rose-200",
+				warning: "bg-amber-500/20 border-amber-400/50 text-amber-200"
+			}[toast.type]}`,
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: toast.message }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+				type: "button",
+				onClick: onCloseToast,
+				"aria-label": "Tutup notifikasi",
+				className: "text-white/70 hover:text-white px-2 cursor-pointer shrink-0",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
+			})]
+		}),
+		!unlocked ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "glass rounded-3xl p-8 max-w-md mx-auto text-center",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300 mx-auto mb-4",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Lock, {
+						className: "w-6 h-6",
+						"aria-hidden": "true"
+					})
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 					className: "text-xl font-bold text-white",
-					children: "Akses Dashboard Panitia"
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-					className: "text-xs text-emerald-100/75 leading-relaxed",
+					children: "Verifikasi Akses Panitia"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+					className: "text-xs text-emerald-200/75 mt-1 mb-5",
 					children: [
-						"Masukkan PIN Panitia untuk membuka Scanner QR Check-In dan rekap data peserta dari Google Sheets (default: ",
-						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "font-mono font-bold text-amber-300",
-							children: "1234"
-						}),
+						"Masukkan PIN Panitia untuk membuka Scanner QR & Data Peserta (Default:",
+						" ",
+						/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "1234" }),
 						")."
 					]
-				})]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
-				onSubmit: (e) => void handleVerifyPin(e),
-				className: "space-y-3",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+					onSubmit: (e) => void handleVerifyPin(e),
+					className: "flex gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "password",
 						inputMode: "numeric",
-						maxLength: 8,
+						maxLength: 6,
 						value: pinInput,
 						onChange: (e) => {
 							setPinInput(e.target.value);
 							if (pinError) setPinError("");
 						},
-						placeholder: "PIN Panitia",
+						placeholder: "PIN (1234)",
 						"aria-label": "PIN Panitia",
-						className: "w-full px-4 py-3 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white text-center text-lg font-mono font-bold tracking-widest focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-					}),
-					pinError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs font-semibold text-rose-300",
-						children: pinError
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						className: "w-full px-4 py-3 rounded-xl input-glass text-center text-lg font-bold tracking-widest"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "submit",
 						disabled: verifyingPin,
-						className: "w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm transition-colors cursor-pointer disabled:opacity-60",
-						children: verifyingPin ? "Memverifikasi..." : "Buka Dashboard"
-					})
-				]
-			})
-		]
-	});
-	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "max-w-6xl mx-auto space-y-6",
-		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-center gap-4",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(CompanyLogo, {
-						logoDataUrl,
-						sizeClass: "w-14 h-14"
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs font-medium text-amber-300",
-						children: "Panel Panitia · Fun Run Ramadhan 2027"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "text-xl sm:text-2xl font-bold text-white mt-0.5",
-						children: "Rekap Peserta & Scanner QR Check-In"
-					})] })]
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-wrap items-center gap-2 shrink-0",
+						className: "px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shrink-0 cursor-pointer touch-manipulation disabled:opacity-60",
+						children: verifyingPin ? "..." : "Masuk"
+					})]
+				}),
+				pinError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "text-xs text-rose-300 font-semibold mt-3",
+					children: pinError
+				})
+			]
+		}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "space-y-6",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "grid grid-cols-2 lg:grid-cols-4 gap-4",
 					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: () => void handleCopyParticipantLink(),
-							className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-400/25 hover:bg-white/5 text-emerald-100 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5" }), "Salin Link Form"]
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "glass rounded-2xl p-5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-emerald-200/70 font-medium",
+									children: "Total Terdaftar"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-3xl font-extrabold text-white mt-1 tabular-nums",
+									children: stats.total
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-[11px] text-amber-300 mt-1",
+									children: [
+										"Dari Kuota ",
+										EVENT_CONFIG.maxTotalQuota,
+										" Peserta"
+									]
+								})
+							]
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: handleExportCsv,
-							className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-400/25 hover:bg-white/5 text-emerald-100 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-3.5 h-3.5" }), "Ekspor CSV"]
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "glass rounded-2xl p-5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-emerald-200/70 font-medium",
+									children: "Sisa Kuota Global"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-3xl font-extrabold text-amber-300 mt-1 tabular-nums",
+									children: stats.remainingGlobal
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-[11px] text-emerald-200/70 mt-1",
+									children: ["Batas: ", EVENT_CONFIG.registrationDeadline]
+								})
+							]
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: () => void loadParticipants(),
-							disabled: loading,
-							className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `w-3.5 h-3.5 ${loading ? "animate-spin" : ""}` }), loading ? "Memuat..." : "Sinkron Data"]
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "glass rounded-2xl p-5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-emerald-200/70 font-medium",
+									children: "Sudah Check-In"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-3xl font-extrabold text-emerald-400 mt-1 tabular-nums",
+									children: stats.checked
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-[11px] text-emerald-200/70 mt-1 tabular-nums",
+									children: [stats.percent, "% Kehadiran"]
+								})
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "glass rounded-2xl p-5",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-emerald-200/70 font-medium",
+									children: "Belum Check-In"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-3xl font-extrabold text-rose-300 mt-1 tabular-nums",
+									children: stats.pending
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-[11px] text-emerald-200/70 mt-1",
+									children: "Menunggu pengambilan Race Pack"
+								})
+							]
 						})
 					]
-				})]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "grid grid-cols-2 lg:grid-cols-4 gap-4",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-5",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-emerald-200/70",
-								children: "Total Terdaftar"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-3xl font-extrabold text-white font-mono tabular-nums mt-1",
-								children: stats.total
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-emerald-200/60 mt-1",
-								children: ["Dari kuota ", EVENT_CONFIG.maxTotalQuota]
-							})
-						]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-5",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-emerald-200/70",
-								children: "Sisa Kuota Global"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-3xl font-extrabold text-amber-300 font-mono tabular-nums mt-1",
-								children: stats.remainingGlobal
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-emerald-200/60 mt-1",
-								children: ["Batas ", EVENT_CONFIG.registrationDeadline]
-							})
-						]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-5",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-emerald-200/70",
-								children: "Sudah Check-In"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-3xl font-extrabold text-emerald-300 font-mono tabular-nums mt-1",
-								children: stats.checked
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-emerald-200/60 mt-1 font-mono tabular-nums",
-								children: [stats.percent, "% kehadiran"]
-							})
-						]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-5",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-emerald-200/70",
-								children: "Belum Check-In"
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-3xl font-extrabold text-rose-300 font-mono tabular-nums mt-1",
-								children: stats.pending
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-emerald-200/60 mt-1",
-								children: "Menunggu race pack"
-							})
-						]
-					})
-				]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "lg:col-span-5 rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-6",
-					children: /* @__PURE__ */ import_jsx_runtime.jsx(QrScannerPanel, {
-						onScanCode: (code, fromAuto) => void handleProcessCheckIn(code, fromAuto),
-						checkingIn,
-						onNotify
-					})
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "lg:col-span-7 rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-6 flex flex-col",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "text-sm font-bold text-white mb-4",
-						children: "Hasil Verifikasi Check-In"
-					}), !scanResult ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "flex-1 flex flex-col items-center justify-center text-center py-10 px-4 border border-dashed border-emerald-500/25 rounded-xl text-sm text-emerald-100/65",
-						children: "Belum ada QR Code yang dipindai. Aktifkan kamera scanner, unggah foto QR, atau ketik nomor BIB untuk memproses check-in."
-					}) : !scanResult.success || !scanResult.participant ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex-1 rounded-xl bg-rose-950/50 border border-rose-400/40 p-6 flex items-start gap-3 text-rose-100",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "w-5 h-5 shrink-0 text-rose-300 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "font-bold",
-							children: "Check-in gagal"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-sm opacity-90 mt-1",
-							children: scanResult.message || "Data peserta tidak ditemukan."
-						})] })]
-					}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex-1 flex flex-col justify-between space-y-5",
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "grid grid-cols-1 lg:grid-cols-12 gap-6",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "lg:col-span-5 glass rounded-3xl p-6 space-y-4",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "space-y-4",
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
+								className: "text-base font-bold text-white flex items-center gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Camera, {
+									className: "w-4 h-4 text-amber-300",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Auto-Scanner QR Check-In" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => void loadParticipants(),
+								disabled: loading,
+								className: "text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 font-semibold touch-manipulation cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, {
+									className: `w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`,
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: loading ? "Memuat..." : "Sinkron Data" })]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx(QrScannerPanel, {
+							onScanCode: (code, fromAuto) => void handleProcessCheckIn(code, fromAuto),
+							checkingIn,
+							onNotify
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "lg:col-span-7 glass rounded-3xl p-6 flex flex-col justify-between",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+							className: "text-base font-bold text-white mb-4",
+							children: "Hasil Verifikasi Peserta"
+						}), !scanResult ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "p-6 rounded-2xl bg-emerald-950/60 border border-white/10 text-center text-sm text-emerald-200/70",
 							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-start gap-3 pb-4 border-b border-emerald-500/20",
-									children: [scanResult.alreadyCheckedIn ? /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-5 h-5 text-amber-300 shrink-0 mt-0.5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-5 h-5 text-emerald-300 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: `text-xs font-bold ${scanResult.alreadyCheckedIn ? "text-amber-300" : "text-emerald-300"}`,
-											children: scanResult.alreadyCheckedIn ? "Sudah check-in sebelumnya" : lastFromAuto ? "Auto check-in QR berhasil" : "Check-in berhasil"
+								"Belum ada QR Code yang dipindai. Aktifkan ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "\"Live Auto-Scan\"" }),
+								" untuk check-in otomatis saat QR diarahkan ke kamera, atau masukkan Nomor BIB (mis.",
+								" ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "10001" }),
+								" / ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "10002" }),
+								")."
+							]
+						}) : !scanResult.success || !scanResult.participant ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "p-4 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold flex items-center justify-center gap-2 text-sm",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleX, {
+								className: "w-4 h-4 shrink-0",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: scanResult.message || "Data tidak ditemukan." })]
+						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "p-6 rounded-2xl bg-emerald-950/60 border border-white/10 text-left space-y-4",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10",
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold ${scanResult.alreadyCheckedIn ? "bg-amber-400/20 text-amber-300" : "bg-emerald-500/25 text-emerald-300"}`,
+											children: [scanResult.alreadyCheckedIn ? /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
+												className: "w-3.5 h-3.5",
+												"aria-hidden": "true"
+											}) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
+												className: "w-3.5 h-3.5",
+												"aria-hidden": "true"
+											}), scanResult.alreadyCheckedIn ? "SUDAH CHECK-IN SEBELUMNYA" : lastFromAuto ? "AUTO CHECK-IN QR BERHASIL" : "CHECK-IN BERHASIL"]
 										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-											className: "text-2xl font-extrabold text-white mt-1",
+										/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+											className: "text-xl font-extrabold text-white mt-2",
 											children: scanResult.participant.nama
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "text-xs text-emerald-100/75 mt-1 font-mono tabular-nums",
+											className: "text-xs text-emerald-200/75 tabular-nums",
 											children: [
-												"BIB ",
-												scanResult.participant.bib,
+												"BIB: ",
+												/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+													className: "text-amber-300",
+													children: scanResult.participant.bib
+												}),
 												" (",
-												scanResult.participant.namaBib || "-",
-												") · NIP ",
-												scanResult.participant.nip || "-"
+												scanResult.participant.namaBib,
+												") • NIP:",
+												" ",
+												/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: scanResult.participant.nip || "-" }),
+												" •",
+												" ",
+												scanResult.participant.gender,
+												", ",
+												scanResult.participant.usia,
+												" Thn"
 											]
 										})
-									] })]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("dl", {
-									className: "grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("dt", {
-											className: "text-emerald-200/65",
-											children: "Jenis Kelamin / Usia"
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("dd", {
-											className: "text-white font-semibold mt-0.5",
-											children: [
-												scanResult.participant.gender || "-",
-												" · ",
-												scanResult.participant.usia || "-",
-												" thn"
-											]
-										})] }),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("dt", {
-											className: "text-emerald-200/65",
-											children: "Nomor WhatsApp"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("dd", {
-											className: "text-white font-mono font-semibold mt-0.5",
-											children: scanResult.participant.wa || "-"
-										})] }),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("dt", {
-											className: "text-emerald-200/65",
-											children: "Kontak Darurat"
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("dd", {
-											className: "text-white font-semibold mt-0.5",
-											children: scanResult.participant.darurat || "-"
-										})] })
-									]
+									] })
 								}),
 								hasMedicalNote(scanResult.participant.medis) ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "rounded-xl bg-rose-950/60 border border-rose-400/45 p-3.5 text-xs text-rose-100",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-bold text-rose-300",
-										children: "Perhatian medis: "
-									}), scanResult.participant.medis]
-								}) : /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "text-xs text-emerald-200/75",
-									children: ["Riwayat medis: ", /* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-										className: "text-white",
-										children: "Normal / Tidak ada catatan khusus"
-									})]
+									className: "p-3 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-bold",
+									children: [
+										"PERHATIAN MEDIS: ",
+										scanResult.participant.medis,
+										" | Kontak Darurat:",
+										" ",
+										scanResult.participant.darurat
+									]
+								}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "text-xs text-emerald-200/80",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Kontak Darurat:" }),
+										" ",
+										scanResult.participant.darurat,
+										" •",
+										" ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Medis:" }),
+										" Normal"
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex items-center justify-between text-xs pt-2",
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-emerald-200/60 tabular-nums",
+										children: ["Waktu Check-In: ", scanResult.participant.waktuCheckIn || "-"]
+									})
 								})
 							]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "pt-3 border-t border-emerald-500/15 flex items-center justify-between text-xs text-emerald-200/65 font-mono tabular-nums",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Waktu Check-In" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-white",
-								children: scanResult.participant.waktuCheckIn || "-"
-							})]
-						})]
+						})] })
 					})]
-				})]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "rounded-2xl bg-[#042b22]/75 border border-emerald-500/20 p-6 space-y-4",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col md:flex-row md:items-center justify-between gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-4",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-								className: "text-base font-bold text-white whitespace-nowrap",
-								children: "Daftar Peserta"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "flex items-center gap-1 p-1 rounded-lg bg-[#021c16] border border-emerald-500/20",
-								children: [
-									{
-										id: "all",
-										label: `Semua (${stats.total})`
-									},
-									{
-										id: "checked",
-										label: `Check-In (${stats.checked})`
-									},
-									{
-										id: "pending",
-										label: `Menunggu (${stats.pending})`
-									}
-								].map((tab) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => setStatusFilter(tab.id),
-									className: `px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${statusFilter === tab.id ? "bg-amber-400 text-emerald-950 font-bold" : "text-emerald-100/70 hover:text-white"}`,
-									children: tab.label
-								}, tab.id))
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "relative w-full md:w-72",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, { className: "w-4 h-4 text-emerald-200/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "glass rounded-3xl p-6",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+									className: "text-base font-bold text-white",
+									children: "Daftar Peserta Terdaftar"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "inline-flex items-center gap-1 p-1 rounded-xl bg-emerald-950/70 border border-white/10",
+									children: [
+										{
+											id: "all",
+											label: `Semua (${stats.total})`
+										},
+										{
+											id: "checked",
+											label: `Check-In (${stats.checked})`
+										},
+										{
+											id: "pending",
+											label: `Menunggu (${stats.pending})`
+										}
+									].map((tab) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => setStatusFilter(tab.id),
+										className: `px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer tabular-nums whitespace-nowrap ${statusFilter === tab.id ? "bg-amber-400 text-emerald-950 font-bold" : "text-emerald-200/75 hover:text-white"}`,
+										children: tab.label
+									}, tab.id))
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								type: "text",
 								value: searchQuery,
 								onChange: (e) => setSearchQuery(e.target.value),
 								placeholder: "Cari nama, NIP, atau BIB...",
-								className: "w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-xs focus:outline-none focus:border-amber-400"
+								className: "px-4 py-2 rounded-xl input-glass text-xs w-full md:w-72"
 							})]
-						})]
-					}),
-					loadError && !loading && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "rounded-xl bg-rose-950/45 border border-rose-400/35 p-4 text-xs text-rose-100",
-						children: loadError
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "overflow-x-auto",
-						children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
-							className: "w-full text-xs text-left border-collapse",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
-								className: "border-b border-emerald-500/25 text-emerald-200/75",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-										className: "py-3 pr-3 font-semibold",
-										children: "BIB"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-										className: "py-3 px-3 font-semibold",
-										children: "NIP"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-										className: "py-3 px-3 font-semibold",
-										children: "Nama Peserta"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-										className: "py-3 px-3 font-semibold",
-										children: "Gender / Usia"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-										className: "py-3 px-3 font-semibold",
-										children: "Riwayat Medis"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-										className: "py-3 px-3 font-semibold",
-										children: "Status"
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("th", {
-										className: "py-3 pl-3 font-semibold text-right",
-										children: "Aksi"
-									})
-								]
-							}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
-								className: "divide-y divide-emerald-500/15",
-								children: loading && participants.length === 0 ? Array.from({ length: 4 }).map((_, i) => /* @__PURE__ */ import_jsx_runtime.jsx("tr", { children: /* @__PURE__ */ import_jsx_runtime.jsx("td", {
-									colSpan: 7,
-									className: "py-3.5",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-5 rounded bg-emerald-500/10 animate-pulse" })
-								}) }, i)) : filteredParticipants.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("tr", { children: /* @__PURE__ */ import_jsx_runtime.jsx("td", {
-									colSpan: 7,
-									className: "py-10 text-center text-emerald-200/65",
-									children: searchQuery || statusFilter !== "all" ? "Tidak ada peserta yang sesuai dengan filter." : "Belum ada data peserta pada sheet Data_Peserta."
-								}) }) : filteredParticipants.map((p) => {
-									const done = isCheckedIn(p.statusCheckIn);
-									const medisAlert = hasMedicalNote(p.medis);
-									return /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
-										className: "hover:bg-white/[0.03] transition-colors",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-												className: "py-3 pr-3 font-mono font-bold tabular-nums text-amber-300 whitespace-nowrap",
-												children: p.bib
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-												className: "py-3 px-3 font-mono tabular-nums text-emerald-100/85 whitespace-nowrap",
-												children: p.nip || "-"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("td", {
-												className: "py-3 px-3",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-													className: "font-semibold text-white",
-													children: p.nama
-												}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-													className: "text-[11px] text-emerald-200/60 tabular-nums",
+						}),
+						loadError && !loading && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "mb-4 p-3 rounded-xl bg-rose-500/20 border border-rose-400/40 text-xs text-rose-200 font-semibold",
+							children: loadError
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "overflow-x-auto",
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+								className: "w-full text-xs text-left",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", {
+									className: "bg-white/10 text-amber-300 uppercase",
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "px-3 py-3 rounded-l-xl",
+											children: "No. BIB"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "px-3 py-3",
+											children: "NIP"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "px-3 py-3",
+											children: "Nama Lengkap"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "px-3 py-3",
+											children: "Jenis Kelamin"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "px-3 py-3",
+											children: "Riwayat Medis"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "px-3 py-3",
+											children: "Status"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "px-3 py-3 rounded-r-xl text-right",
+											children: "Aksi"
+										})
+									] })
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+									className: "divide-y divide-white/10",
+									children: loading && participants.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("tr", { children: /* @__PURE__ */ import_jsx_runtime.jsx("td", {
+										colSpan: 7,
+										className: "px-4 py-8 text-center text-emerald-200/70",
+										children: "Memuat data peserta dari Google Sheets..."
+									}) }) : filteredParticipants.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("tr", { children: /* @__PURE__ */ import_jsx_runtime.jsx("td", {
+										colSpan: 7,
+										className: "px-4 py-8 text-center text-emerald-200/70",
+										children: searchQuery || statusFilter !== "all" ? `Tidak ada peserta yang cocok dengan filter.` : "Belum ada data peserta di sheet Data_Peserta."
+									}) }) : filteredParticipants.map((p) => {
+										const isDone = isCheckedIn(p.statusCheckIn);
+										const hasMedis = hasMedicalNote(p.medis);
+										return /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+											className: "hover:bg-white/5 transition",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "px-3 py-3 font-extrabold text-amber-300 tabular-nums whitespace-nowrap",
+													children: p.bib
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "px-3 py-3 font-mono text-xs text-emerald-200 tabular-nums whitespace-nowrap",
+													children: p.nip || "-"
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsxs("td", {
+													className: "px-3 py-3",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+														className: "font-bold text-white",
+														children: p.nama
+													}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+														className: "text-[11px] text-emerald-200/60 tabular-nums",
+														children: [
+															"BIB: ",
+															p.namaBib || "-",
+															" • ",
+															p.wa || "-"
+														]
+													})]
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsxs("td", {
+													className: "px-3 py-3 text-emerald-100 whitespace-nowrap",
 													children: [
-														"BIB: ",
-														p.namaBib || "-",
-														" · ",
-														p.wa || "-"
+														p.gender || "-",
+														" (",
+														p.usia || "-",
+														" Thn)"
 													]
-												})]
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("td", {
-												className: "py-3 px-3 text-emerald-100/85 whitespace-nowrap",
-												children: [
-													p.gender || "-",
-													" · ",
-													p.usia || "-",
-													" thn"
-												]
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-												className: "py-3 px-3",
-												children: medisAlert ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "text-rose-300 font-semibold",
-													children: p.medis
-												}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "text-emerald-200/55",
-													children: "Normal"
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "px-3 py-3",
+													children: hasMedis ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 font-semibold",
+														children: p.medis
+													}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "text-emerald-200/50",
+														children: "Normal"
+													})
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "px-3 py-3 whitespace-nowrap",
+													children: isDone ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold",
+														children: "Check-In"
+													}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-semibold",
+														children: "Menunggu"
+													})
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "px-3 py-3 text-right whitespace-nowrap",
+													children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+														type: "button",
+														onClick: () => void handleProcessCheckIn(p.bib, false),
+														disabled: checkingIn,
+														className: `px-3 py-1.5 rounded-lg touch-manipulation cursor-pointer disabled:opacity-50 ${isDone ? "bg-white/10 text-slate-300" : "bg-emerald-500 text-emerald-950 font-bold"}`,
+														children: isDone ? "Detail" : "Check-In"
+													})
 												})
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-												className: "py-3 px-3 whitespace-nowrap",
-												children: done ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "text-emerald-300 font-semibold",
-													children: "Sudah Check-In"
-												}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "text-amber-300/90 font-medium",
-													children: "Menunggu"
-												})
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
-												className: "py-3 pl-3 text-right whitespace-nowrap",
-												children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-													type: "button",
-													onClick: () => void handleProcessCheckIn(p.bib, false),
-													disabled: checkingIn,
-													className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 ${done ? "border border-emerald-400/20 text-emerald-100/80 hover:bg-white/5" : "bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-bold"}`,
-													children: done ? "Detail" : "Check-In"
-												})
-											})
-										]
-									}, `${p.bib}-${p.nip}-${p.nama}`);
-								})
-							})]
+											]
+										}, `${p.bib}-${p.nip}-${p.nama}`);
+									})
+								})]
+							})
 						})
-					})
-				]
-			})
-		]
-	});
+					]
+				})
+			]
+		})
+	] });
 }
 // src/PanitiaApp.tsx
 function PanitiaApp() {
@@ -52267,60 +52287,20 @@ function PanitiaApp() {
 			} catch {}
 		})();
 	}, []);
-	const handleCopyPesertaLink = async () => {
-		const url = getPesertaPageUrl();
-		try {
-			await navigator.clipboard.writeText(url);
-			notify(`Link pendaftaran peserta disalin: ${url}`, "info");
-		} catch {
-			notify(`Salin manual link pendaftaran: ${url}`, "info");
-		}
-	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "min-h-screen flex flex-col",
-		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsx("header", {
-				className: "border-b border-emerald-500/20 bg-[#021c16]/85 backdrop-blur-md sticky top-0 z-30",
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "text-base sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0",
-						children: "Dashboard Panitia"
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => void handleCopyPesertaLink(),
-						className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-emerald-400/25 hover:bg-white/5 text-amber-300 font-semibold text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5" }), "Salin Link Peserta"]
-					})]
-				})
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("main", {
-				className: "flex-1 w-full px-4 sm:px-6 py-8 sm:py-10 space-y-6",
-				children: [toast && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					role: "status",
-					className: `max-w-6xl mx-auto rounded-xl border px-4 py-3 text-xs font-medium flex items-center justify-between gap-3 ${{
-						success: "bg-emerald-950/90 border-emerald-400/50 text-emerald-100",
-						info: "bg-emerald-950/90 border-emerald-400/35 text-emerald-100",
-						warning: "bg-amber-950/90 border-amber-400/50 text-amber-100",
-						error: "bg-rose-950/90 border-rose-400/50 text-rose-100"
-					}[toast.type]}`,
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: toast.message }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-						type: "button",
-						onClick: () => setToast(null),
-						"aria-label": "Tutup notifikasi",
-						className: "text-white/70 hover:text-white cursor-pointer shrink-0",
-						children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-3.5 h-3.5" })
-					})]
-				}), /* @__PURE__ */ import_jsx_runtime.jsx(PanitiaPage, {
-					logoDataUrl,
-					onNotify: notify
-				})]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("footer", {
-				className: "border-t border-emerald-500/15 py-6 px-4 sm:px-6 text-center text-xs text-emerald-200/55",
-				children: /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Fun Run Ramadhan 2027 · Panel Khusus Panitia Check-In QR" })
+		className: "min-h-screen selection:bg-amber-400 selection:text-emerald-950 relative",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "fixed inset-0 pointer-events-none overflow-hidden z-0",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl" }), /* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl" })]
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "relative z-10 max-w-6xl mx-auto px-4 py-6 md:py-10",
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(PanitiaPage, {
+				logoDataUrl,
+				onNotify: notify,
+				toast,
+				onCloseToast: () => setToast(null)
 			})
-		]
+		})]
 	});
 }
-export { require_client as _, registerParticipant as a, __toESM as b, EVENT_CONFIG as c, Search as d, RefreshCw as f, createLucideIcon as g, CircleCheck as h, fetchRegistrationSummary as i, X as l, Download as m, checkNipEligibility as n, CompanyLogo as o, Lock as p, fetchCompanyLogoDataUrl as r, require_jsx_runtime as s, PanitiaApp as t, TriangleAlert as u, require_react as v, __commonJSMin as y };
+export { require_react as _, registerParticipant as a, EVENT_CONFIG as c, RefreshCw as d, Lock as f, require_client as g, createLucideIcon as h, fetchRegistrationSummary as i, X as l, CircleCheck as m, checkNipEligibility as n, CompanyLogo as o, Download as p, fetchCompanyLogoDataUrl as r, require_jsx_runtime as s, PanitiaApp as t, TriangleAlert as u, __commonJSMin as v, __toESM as y };

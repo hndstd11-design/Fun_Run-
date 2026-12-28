@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Html5Qrcode } from 'html5-qrcode';
 import jsQR from 'jsqr';
-import { Camera, Square, Upload, Keyboard } from 'lucide-react';
+import { Camera, Square, Zap, ImagePlus } from 'lucide-react';
 
 interface QrScannerPanelProps {
   onScanCode: (code: string, fromAutoScan: boolean) => void;
@@ -18,7 +18,7 @@ function playBeep(success: boolean) {
     const gain = ctx.createGain();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(success ? 880 : 320, ctx.currentTime);
-    gain.gain.setValueAtTime(0.14, ctx.currentTime);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start();
@@ -96,10 +96,9 @@ export function QrScannerPanel({ onScanCode, checkingIn, onNotify }: QrScannerPa
 
   const startLiveScanner = async () => {
     if (isLiveScanning) return;
-    setLiveStatus('Mengaktifkan kamera belakang...');
+    setLiveStatus('Mengaktifkan kamera untuk auto-scan QR...');
     setIsLiveScanning(true);
 
-    // Tunggu DOM #liveQrReader muncul
     await new Promise((resolve) => window.setTimeout(resolve, 60));
 
     try {
@@ -125,21 +124,19 @@ export function QrScannerPanel({ onScanCode, checkingIn, onNotify }: QrScannerPa
           lastScanRef.current = { code: cleanCode, at: now };
 
           setManualBib(cleanCode);
-          setLiveStatus(`QR terdeteksi: ${cleanCode}`);
+          setLiveStatus(`QR Terdeteksi (${cleanCode}) — Memproses Check-In otomatis...`);
           playBeep(true);
           onScanCode(cleanCode, true);
         },
-        () => {
-          // Abaikan frame tanpa QR
-        },
+        () => {},
       );
 
-      setLiveStatus('Kamera aktif. Arahkan QR Code peserta ke kotak pemindai.');
+      setLiveStatus('Kamera aktif! Arahkan QR Code peserta ke kotak pemindai untuk check-in otomatis.');
     } catch {
       setIsLiveScanning(false);
-      setLiveStatus('Izin kamera dibatasi browser atau iframe. Gunakan opsi Foto QR atau input manual.');
+      setLiveStatus('Izin kamera live dibatasi browser/iframe. Gunakan tombol "Buka Kamera Foto" di bawah.');
       onNotify(
-        'Kamera live tidak dapat diakses di lingkungan ini. Gunakan tombol "Foto QR Langsung" atau input BIB manual.',
+        'Kamera live tidak dapat dibuka langsung. Gunakan tombol "Buka Kamera Foto" untuk langsung memotret & auto check-in.',
         'warning',
       );
     }
@@ -161,7 +158,7 @@ export function QrScannerPanel({ onScanCode, checkingIn, onNotify }: QrScannerPa
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setPhotoStatus('Memindai QR dari foto...');
+    setPhotoStatus('Memindai QR & memproses check-in otomatis...');
     const reader = new FileReader();
     reader.onload = async (ev) => {
       const dataUrl = String(ev.target?.result ?? '');
@@ -177,7 +174,7 @@ export function QrScannerPanel({ onScanCode, checkingIn, onNotify }: QrScannerPa
           decodedText = result.trim();
         }
       } catch {
-        // Fallback ke jsQR multi-contrast
+        // Fallback ke jsQR
       }
 
       if (!decodedText && dataUrl) {
@@ -212,11 +209,11 @@ export function QrScannerPanel({ onScanCode, checkingIn, onNotify }: QrScannerPa
       if (decodedText) {
         const clean = decodedText.trim().toUpperCase();
         setManualBib(clean);
-        setPhotoStatus(`QR terbaca: ${clean}`);
+        setPhotoStatus(`QR Terbaca (${clean}) — Auto Check-In!`);
         playBeep(true);
         onScanCode(clean, true);
       } else {
-        setPhotoStatus('QR tidak terdeteksi. Foto ulang lebih dekat dan pastikan pencahayaan cukup.');
+        setPhotoStatus('QR tidak terdeteksi pada foto. Silakan foto ulang lebih dekat & fokus.');
         playBeep(false);
       }
 
@@ -235,21 +232,32 @@ export function QrScannerPanel({ onScanCode, checkingIn, onNotify }: QrScannerPa
   };
 
   return (
-    <div className="space-y-5">
-      {/* Live Camera Auto-Scanner */}
-      <div className="space-y-3">
+    <div className="space-y-4">
+      {/* 1. LIVE AUTO-SCANNER QR */}
+      <div className="p-4 rounded-2xl bg-emerald-950/85 border border-emerald-400/45 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-white">Live Auto-Scan QR</h3>
-            <p className="text-xs text-emerald-100/70">Arahkan QR E-Ticket ke kamera untuk check-in otomatis.</p>
+            <h4 className="text-xs font-extrabold text-emerald-300 uppercase tracking-wide inline-flex items-center gap-1">
+              <Zap className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Live Auto-Scan QR (Otomatis Check-In)</span>
+            </h4>
+            <p className="text-[11px] text-emerald-200/75 mt-0.5">
+              Arahkan QR E-Ticket ke kamera, sistem langsung check-in otomatis.
+            </p>
           </div>
-          {isLiveScanning && (
-            <span className="text-xs font-mono font-semibold text-emerald-300">Aktif</span>
-          )}
+          <span
+            className={`px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${
+              isLiveScanning
+                ? 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-extrabold animate-pulse'
+                : 'bg-white/10 text-slate-300'
+            }`}
+          >
+            {isLiveScanning ? 'LIVE AUTO' : 'OFF'}
+          </span>
         </div>
 
         {isLiveScanning && (
-          <div className="rounded-xl overflow-hidden border border-amber-400/40 bg-black/60 p-1">
+          <div className="overflow-hidden rounded-xl border border-amber-400/50 bg-black/50 p-1">
             <div id="liveQrReader" className="w-full" />
           </div>
         )}
@@ -259,42 +267,41 @@ export function QrScannerPanel({ onScanCode, checkingIn, onNotify }: QrScannerPa
             <button
               type="button"
               onClick={() => void startLiveScanner()}
-              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-bold text-xs transition-colors cursor-pointer whitespace-nowrap"
+              className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-emerald-950 font-extrabold text-xs shadow-lg flex items-center justify-center gap-2 transition touch-manipulation cursor-pointer"
             >
-              <Camera className="w-4 h-4" />
-              Aktifkan Kamera Scanner
+              <Camera className="w-4 h-4" aria-hidden="true" />
+              <span>Aktifkan Live Auto-Scan</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={() => void stopLiveScanner()}
-              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition-colors cursor-pointer whitespace-nowrap"
+              className="flex-1 py-3 px-4 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-white font-bold text-xs transition touch-manipulation cursor-pointer flex items-center justify-center gap-2"
             >
-              <Square className="w-3.5 h-3.5" />
-              Hentikan Kamera
+              <Square className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Stop</span>
             </button>
           )}
         </div>
 
         {liveStatus && (
-          <p className="text-xs text-amber-300">{liveStatus}</p>
+          <p className="text-[11px] font-semibold text-amber-300">{liveStatus}</p>
         )}
       </div>
 
-      {/* Photo QR Fallback */}
-      <div className="pt-4 border-t border-emerald-500/20 space-y-3">
+      {/* 2. ALTERNATIF: FOTO QR VIA KAMERA BAWAAN HP */}
+      <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <div>
-            <p className="text-xs font-semibold text-white">Alternatif: Foto / Unggah QR</p>
-            <p className="text-[11px] text-emerald-100/65">Gunakan kamera bawaan ponsel atau unggah gambar E-Ticket.</p>
-          </div>
+          <span className="text-[11px] font-bold text-amber-300 inline-flex items-center gap-1.5">
+            <ImagePlus className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Alternatif: Foto QR Code Langsung</span>
+          </span>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-amber-400/40 hover:bg-amber-400/10 text-amber-300 font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-[11px] transition touch-manipulation cursor-pointer whitespace-nowrap"
           >
-            <Upload className="w-3.5 h-3.5" />
-            Foto QR
+            Buka Kamera Foto
           </button>
         </div>
 
@@ -308,22 +315,21 @@ export function QrScannerPanel({ onScanCode, checkingIn, onNotify }: QrScannerPa
         />
 
         {photoPreview && (
-          <div className="flex items-center gap-3 pt-1">
+          <div className="pt-2 border-t border-white/10 flex items-center gap-3">
             <img
               src={photoPreview}
-              alt="Pratinjau foto QR"
-              className="w-12 h-12 rounded-lg object-cover bg-white p-0.5 border border-emerald-400/30 shrink-0"
+              alt="Hasil Tangkap Kamera"
+              className="h-12 w-12 rounded-lg object-cover bg-white p-0.5 border border-amber-400/50 shrink-0"
             />
-            <p className="text-xs text-emerald-100/85">{photoStatus}</p>
+            <p className="text-[11px] font-bold text-amber-300 min-w-0 flex-1">{photoStatus}</p>
           </div>
         )}
       </div>
 
-      {/* Manual BIB / Barcode Scanner Gun */}
-      <div className="pt-4 border-t border-emerald-500/20 space-y-2">
-        <label htmlFor="manualBibInput" className="flex items-center gap-1.5 text-xs font-semibold text-emerald-100">
-          <Keyboard className="w-3.5 h-3.5 text-amber-300" />
-          Input Manual BIB / Barcode Gun
+      {/* 3. INPUT MANUAL NOMOR BIB / BARCODE SCANNER GUN */}
+      <div className="pt-2 border-t border-white/10">
+        <label htmlFor="manualBibInput" className="block text-xs font-semibold text-emerald-200 mb-1.5">
+          Input Manual Nomor BIB / Barcode Gun
         </label>
         <div className="flex gap-2">
           <input
@@ -337,14 +343,14 @@ export function QrScannerPanel({ onScanCode, checkingIn, onNotify }: QrScannerPa
                 handleManualSubmit();
               }
             }}
-            placeholder="Contoh: 10001"
-            className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#021c16] border border-emerald-400/25 text-white placeholder:text-emerald-100/35 text-sm font-mono font-bold uppercase focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
+            placeholder="Contoh: 10001 atau 10002"
+            className="w-full px-3.5 py-2.5 rounded-xl input-glass text-sm uppercase font-bold"
           />
           <button
             type="button"
             onClick={handleManualSubmit}
             disabled={checkingIn}
-            className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
+            className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs shrink-0 touch-manipulation cursor-pointer disabled:opacity-60"
           >
             {checkingIn ? 'Proses...' : 'Check-In'}
           </button>

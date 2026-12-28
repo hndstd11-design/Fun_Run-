@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Pendaftaran Peserta — Fun Run Ramadhan 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top right, #064e3b, #022c22 50%, #011812 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .glass-modal {
+      background: linear-gradient(145deg, rgba(6, 78, 59, 0.85), rgba(2, 44, 34, 0.92));
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+    .glass-gold {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(16, 185, 129, 0.12));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .input-glass {
+      background: rgba(2, 44, 34, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .input-glass:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+    }
+    .input-glass::placeholder {
+      color: rgba(203, 213, 225, 0.45);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-emerald-950">
+
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl"></div>
+  </div>
+
+  <!-- GLASS POP UP SAAT PERTAMA KALI LINK DIBUKA -->
+  <div id="welcomeQuotaModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md transition-opacity duration-300">
+    <div class="glass-modal rounded-3xl p-6 md:p-8 max-w-md w-full text-center space-y-5 relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/45 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+        <span>📢</span> INFORMASI KUOTA PENDAFTARAN
+      </div>
+
+      <h2 class="text-xl md:text-2xl font-extrabold text-white leading-snug">
+        Fun Run Ramadhan 2027
+      </h2>
+
+      <!-- Statistik Kuota Global (200 Peserta) -->
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="p-3 rounded-2xl bg-white/10 border border-white/15">
+          <p class="text-[11px] text-emerald-200/80 font-medium">Total Kuota</p>
+          <p class="text-2xl font-black text-white mt-0.5">200</p>
+          <p class="text-[10px] text-emerald-300">Peserta</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/40">
+          <p class="text-[11px] text-emerald-200 font-medium">Sudah Daftar</p>
+          <p id="modalTotalRegistered" class="text-2xl font-black text-emerald-300 mt-0.5">...</p>
+          <p class="text-[10px] text-emerald-200/80">Peserta</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-amber-400/20 border border-amber-400/45">
+          <p class="text-[11px] text-amber-200 font-medium">Sisa Kuota</p>
+          <p id="modalRemainingQuota" class="text-2xl font-black text-amber-300 mt-0.5">...</p>
+          <p class="text-[10px] text-amber-200/80">Slot Tersedia</p>
+        </div>
+      </div>
+
+      <!-- Informasi Batas Akhir Pendaftaran -->
+      <div class="p-3.5 rounded-2xl bg-black/35 border border-amber-400/35 text-xs space-y-1">
+        <p class="text-emerald-200/80 font-semibold uppercase tracking-wider text-[10px]">Batas Akhir Pendaftaran</p>
+        <p id="modalDeadlineText" class="text-base font-extrabold text-amber-300">🗓️ 02 Januari 2027</p>
+        <p class="text-[11px] text-emerald-100/75 pt-0.5">Kuota maksimal <strong>2 orang per NIP</strong>. Pendaftaran ditutup otomatis jika kuota 200 peserta terpenuhi.</p>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeWelcomeQuotaModal()"
+        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-emerald-950 font-extrabold text-sm shadow-lg transition cursor-pointer touch-manipulation"
+      >
+        Lanjutkan ke Pendaftaran ✨
+      </button>
+    </div>
+  </div>
+
+  <div class="relative z-10 max-w-4xl mx-auto px-4 py-6 md:py-10">
+
+    <!-- Header Banner Khusus Peserta + Logo Perusahaan dari Google Drive -->
+    <header class="glass rounded-3xl p-6 md:p-8 mb-8">
+      <div class="flex flex-col md:flex-row items-center gap-6">
+        <!-- Logo Perusahaan -->
+        <div class="shrink-0 flex flex-col items-center">
+          <div class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-white/95 p-2 shadow-xl border-2 border-amber-400/60 flex items-center justify-center overflow-hidden">
+            <img
+              id="companyLogoHeaderImg"
+              src="https://lh3.googleusercontent.com/d/1VDKMvo8RxAwy2pILzdkZM2s3oIYDXXPp"
+              alt="Logo Perusahaan"
+              class="w-full h-full object-contain"
+              onerror="handleLogoLoadError(this, 'companyLogoHeaderFallback')"
+            />
+            <svg id="companyLogoHeaderFallback" viewBox="0 0 120 120" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="corpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#047857"/>
+                  <stop offset="100%" stop-color="#022c22"/>
+                </linearGradient>
+              </defs>
+              <rect x="6" y="6" width="108" height="108" rx="22" fill="url(#corpGrad)"/>
+              <path d="M34 78 L54 34 L68 62 L80 44 L92 78 Z" fill="#fbbf24"/>
+              <circle cx="80" cy="30" r="8" fill="#34d399"/>
+              <text x="60" y="99" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="13" letter-spacing="1.5">CORPORATE</text>
+            </svg>
+          </div>
+          <span class="text-[10px] font-bold tracking-widest uppercase text-amber-300 mt-2">OFFICIAL EVENT</span>
+        </div>
+
+        <div class="text-center md:text-left flex-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-3">
+            <span>🌙</span> PORTAL PENDAFTARAN KARYAWAN &amp; KELUARGA • 2027
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
+            BERLARI MENJEMPUT BERKAH,<br class="hidden md:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-300">
+              MELANGKAH MENUJU RAMADHAN
+            </span>
+          </h1>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-3">
+            <span class="text-xs text-emerald-100/80">
+              Maksimal <strong>2 Peserta per NIP</strong> • Batas Akhir: <strong class="text-amber-300">02 Januari 2027</strong>
+            </span>
+            <button
+              type="button"
+              onclick="openWelcomeQuotaModal()"
+              class="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-300 text-[11px] font-bold transition cursor-pointer touch-manipulation"
+            >
+              📊 Cek Sisa Kuota (<span id="headerRemainingBadge">200</span>/200)
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Notifikasi Inline Global -->
+    <div id="globalToast" class="hidden mb-6 p-4 rounded-2xl border text-xs font-semibold flex items-center justify-between gap-3"></div>
+
+    <!-- FORMULIR PENDAFTARAN -->
+    <div id="formContainer" class="glass rounded-3xl p-6 md:p-10 space-y-6">
+
+      <!-- LANGKAH 1: VERIFIKASI NIP KARYAWAN -->
+      <div class="p-5 md:p-6 rounded-2xl bg-emerald-950/75 border border-amber-400/40 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-emerald-950 text-[11px] font-extrabold uppercase">Langkah 1 • Wajib</span>
+            <h2 class="text-lg font-bold text-white mt-1">Verifikasi NIP Karyawan</h2>
+            <p class="text-xs text-emerald-200/75">Masukkan NIP Karyawan untuk mengecek status kepesertaan &amp; sisa kuota (Maks. <strong>2 orang/NIP</strong>).</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            id="regNip"
+            placeholder="Masukkan NIP Karyawan (Contoh: EMP001 atau 9299)"
+            class="w-full px-4 py-3.5 rounded-xl input-glass text-sm uppercase font-bold tracking-wider"
+          />
+          <button
+            type="button"
+            id="btnCheckNip"
+            onclick="verifyEmployeeNip()"
+            class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm shrink-0 shadow-lg transition cursor-pointer touch-manipulation"
+          >
+            🔍 Cek NIP &amp; Kuota
+          </button>
+        </div>
+
+        <div id="nipStatusPanel" class="hidden pt-2"></div>
+      </div>
+
+      <!-- LANGKAH 2: BIODATA PESERTA -->
+      <div id="biodataSectionWrapper" class="hidden space-y-6 pt-2 border-t border-white/10">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-md bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase">Langkah 2 • Semua Kolom Wajib Diisi</span>
+          <h2 class="text-xl font-bold text-white mt-1">Biodata Peserta</h2>
+          <p class="text-xs text-emerald-200/70 mt-0.5">Seluruh kolom di bawah ini bersifat wajib (<span class="text-amber-400">*</span>).</p>
+        </div>
+
+        <form id="registrationForm" onsubmit="handleRegister(event)" novalidate class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-semibold text-emerald-200 mb-1.5">Nama Lengkap Peserta (Sesuai KTP) <span class="text-amber-400">*</span></label>
+              <input type="text" id="regNama" placeholder="Contoh: NOVIA HENDRI" class="w-full px-4 py-3 rounded-xl input-glass text-sm" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="block text-xs font-semibold text-emerald-200">Nama di BIB (Maks. 12 Karakter) <span class="text-amber-400">*</span></label>
+                <span id="bibCharCount" class="text-[11px] text-amber-300 font-mono">0/12</span>
+              </div>
+              <input type="text" id="regNamaBib" maxlength="12" placeholder="Contoh: HENDRI" oninput="updateBibCounter(this.value)" class="w-full px-4 py-3 rounded-xl input-glass text-sm uppercase font-bold tracking-wider" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-emerald-200 mb-1.5">Jenis Kelamin <span class="text-amber-400">*</span></label>
+              <select id="regGender" class="w-full px-4 py-3 rounded-xl input-glass text-sm">
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-emerald-200 mb-1.5">Tanggal Lahir <span class="text-amber-400">*</span></label>
+              <input type="date" id="regTglLahir" class="w-full px-4 py-3 rounded-xl input-glass text-sm" onchange="calculateAge()" oninput="calculateAge()" onblur="calculateAge()" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-emerald-200 mb-1.5">Usia (Otomatis) <span class="text-amber-400">*</span></label>
+              <input type="number" id="regUsia" readonly placeholder="Terisi otomatis dari tanggal lahir" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-amber-300 font-bold text-sm cursor-not-allowed" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-emerald-200 mb-1.5">Nomor WhatsApp Aktif <span class="text-amber-400">*</span></label>
+              <input type="tel" id="regWa" placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl input-glass text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-emerald-200 mb-1.5">Alamat Email Aktif <span class="text-amber-400">*</span></label>
+              <input type="email" id="regEmail" placeholder="nama@perusahaan.co.id" class="w-full px-4 py-3 rounded-xl input-glass text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-emerald-200 mb-1.5">Kontak Darurat (Nama &amp; No. HP) <span class="text-amber-400">*</span></label>
+              <input type="text" id="regDarurat" placeholder="Contoh: ARSY (081298765432)" class="w-full px-4 py-3 rounded-xl input-glass text-sm" />
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-emerald-200 mb-1.5">Riwayat Medis / Kondisi Kesehatan <span class="text-amber-400">*</span></label>
+              <input type="text" id="regMedis" placeholder="Wajib diisi (Contoh: Tidak ada / Asma ringan / Alergi obat)" class="w-full px-4 py-3 rounded-xl input-glass text-sm" />
+            </div>
+          </div>
+
+          <label class="flex items-start gap-3 cursor-pointer select-none">
+            <input type="checkbox" id="regAgreement" class="mt-1 w-4 h-4 rounded accent-amber-400" />
+            <span class="text-xs text-emerald-100/80 leading-relaxed">
+              Saya menyatakan bahwa data yang diinput benar, peserta merupakan karyawan atau keluarga inti karyawan bersangkutan, dan dalam kondisi sehat jasmani untuk mengikuti <strong>Fun Run Ramadhan 2027</strong>. <span class="text-amber-400">*</span>
+            </span>
+          </label>
+
+          <button type="button" id="btnSubmitReg" onclick="handleRegister(event)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-emerald-950 font-extrabold text-base shadow-xl shadow-amber-500/20 transition transform active:scale-[0.99] touch-manipulation cursor-pointer">
+            Daftar Sekarang &amp; Dapatkan QR Code E-Ticket ✨
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- E-TICKET & QR CODE RESULT CARD -->
+    <div id="ticketResultCard" class="hidden glass-gold rounded-3xl p-6 md:p-10 text-center max-w-xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold mb-4">
+        ✅ PENDAFTARAN BERHASIL TERDAFTAR
+      </div>
+      <h3 class="text-2xl font-extrabold text-white">E-Ticket &amp; QR Code Registrasi</h3>
+      <p class="text-xs text-emerald-100/80 mt-1">Simpan atau unduh E-Ticket ini untuk dipindai panitia saat pengambilan Race Pack.</p>
+
+      <div class="my-6 p-6 rounded-3xl bg-white text-slate-900 shadow-2xl inline-block w-full max-w-xs">
+        <div class="flex items-center justify-center gap-2.5 pb-3 mb-4 border-b border-slate-200">
+          <div class="w-10 h-10 rounded-lg bg-emerald-950 flex items-center justify-center p-1 overflow-hidden">
+            <img
+              id="companyLogoTicketImg"
+              src="https://lh3.googleusercontent.com/d/1VDKMvo8RxAwy2pILzdkZM2s3oIYDXXPp"
+              alt="Logo Perusahaan"
+              class="w-full h-full object-contain"
+              onerror="handleLogoLoadError(this, 'companyLogoTicketFallback')"
+            />
+            <svg id="companyLogoTicketFallback" viewBox="0 0 120 120" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 84 L50 28 L68 64 L84 40 L98 84 Z" fill="#fbbf24"/>
+              <circle cx="84" cy="24" r="10" fill="#34d399"/>
+            </svg>
+          </div>
+          <div class="text-left">
+            <p class="text-[10px] font-extrabold tracking-widest text-emerald-800 uppercase leading-none">OFFICIAL E-TICKET</p>
+            <p class="text-xs font-black text-slate-900 mt-0.5">FUN RUN RAMADHAN 2027</p>
+          </div>
+        </div>
+
+        <div id="qrcodeContainer" class="flex justify-center"></div>
+
+        <div class="mt-4 pt-3 border-t border-slate-200">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">NOMOR BIB PESERTA</p>
+          <p id="ticketBib" class="text-3xl font-black text-slate-900 tracking-tight">10001</p>
+          <p id="ticketNama" class="text-sm font-bold text-slate-800 mt-1">NAMA PESERTA</p>
+          <p id="ticketNip" class="text-[11px] font-semibold text-emerald-700 mt-0.5">NIP: -</p>
+          <p id="ticketMeta" class="text-xs text-slate-500 mt-1">Fun Run Ramadhan 2027</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button type="button" onclick="downloadTicketPng()" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shadow-lg transition touch-manipulation">
+          📥 Unduh E-Ticket (PNG)
+        </button>
+        <button type="button" onclick="registerAnotherWithSameNip()" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition touch-manipulation">
+          + Daftarkan Peserta Lain (Maks. 2/NIP)
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      const COMPANY_LOGO_FILE_ID = '1VDKMvo8RxAwy2pILzdkZM2s3oIYDXXPp';
+      const logoFallbackUrls = [
+        'https://drive.google.com/uc?export=view&id=' + COMPANY_LOGO_FILE_ID,
+        'https://drive.google.com/thumbnail?id=' + COMPANY_LOGO_FILE_ID + '&sz=w512'
+      ];
+
+      let verifiedNipData = null;
+      let lastTicketInfo = null;
+      let resolvedLogoDataUrl = null;
+      let isCheckingNip = false;
+      let isSubmittingForm = false;
+
+      function hasGasBackend() {
+        return (typeof google !== 'undefined' && google && google.script && typeof google.script.run === 'object');
+      }
+
+      async function postToWebAppFallback(bodyObj) {
+        const baseUrl = String(window.location.href || '').split('?')[0];
+        if (!baseUrl || baseUrl.indexOf('script.google.com') === -1) {
+          throw new Error('URL Web App tidak terdeteksi.');
+        }
+        const resp = await fetch(baseUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(bodyObj)
+        });
+        const text = await resp.text();
+        return JSON.parse(text);
+      }
+
+      window.openWelcomeQuotaModal = function() {
+        const modal = document.getElementById('welcomeQuotaModal');
+        if (modal) modal.classList.remove('hidden');
+        loadGlobalQuotaSummary();
+      };
+
+      window.closeWelcomeQuotaModal = function() {
+        const modal = document.getElementById('welcomeQuotaModal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      function applySummaryToModal(summary) {
+        if (!summary) return;
+        const totalEl = document.getElementById('modalTotalRegistered');
+        const remEl = document.getElementById('modalRemainingQuota');
+        const deadlineEl = document.getElementById('modalDeadlineText');
+        const badgeEl = document.getElementById('headerRemainingBadge');
+
+        const registered = typeof summary.totalRegistered === 'number' ? summary.totalRegistered : 0;
+        const remaining = typeof summary.remainingQuota === 'number' ? summary.remainingQuota : 200;
+
+        if (totalEl) totalEl.textContent = String(registered);
+        if (remEl) remEl.textContent = String(remaining);
+        if (badgeEl) badgeEl.textContent = String(remaining);
+        if (deadlineEl && summary.deadline) {
+          deadlineEl.textContent = '🗓️ ' + summary.deadline;
+        }
+      }
+
+      function loadGlobalQuotaSummary() {
+        if (hasGasBackend() && typeof google.script.run.getRegistrationSummary === 'function') {
+          try {
+            google.script.run
+              .withSuccessHandler(function(res) {
+                applySummaryToModal(res);
+              })
+              .withFailureHandler(function() {
+                postToWebAppFallback({ action: 'getsummary' })
+                  .then(applySummaryToModal)
+                  .catch(function() {});
+              })
+              .getRegistrationSummary();
+            return;
+          } catch (e) {}
+        }
+
+        postToWebAppFallback({ action: 'getsummary' })
+          .then(applySummaryToModal)
+          .catch(function() {});
+      }
+
+      function showToast(message, type) {
+        const toast = document.getElementById('globalToast');
+        if (!toast) return;
+        const styles = {
+          error: 'bg-rose-500/20 border-rose-400/50 text-rose-200',
+          success: 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200',
+          warning: 'bg-amber-500/20 border-amber-400/50 text-amber-200'
+        };
+        toast.className = 'mb-6 p-4 rounded-2xl border text-xs font-semibold flex items-center justify-between gap-3 ' + (styles[type] || styles.error);
+        toast.innerHTML = '<span>' + message + '</span><button type="button" onclick="this.parentElement.classList.add(\'hidden\')" class="text-white/70 hover:text-white px-2">✕</button>';
+        toast.classList.remove('hidden');
+      }
+
+      function hideToast() {
+        const toast = document.getElementById('globalToast');
+        if (toast) toast.classList.add('hidden');
+      }
+
+      function initCompanyLogoFromDrive() {
+        if (!hasGasBackend() || typeof google.script.run.getCompanyLogoDataUrl !== 'function') return;
+        try {
+          google.script.run
+            .withSuccessHandler(function(res) {
+              if (res && res.success && res.dataUrl) {
+                resolvedLogoDataUrl = res.dataUrl;
+                const headerImg = document.getElementById('companyLogoHeaderImg');
+                const ticketImg = document.getElementById('companyLogoTicketImg');
+                const headerFallback = document.getElementById('companyLogoHeaderFallback');
+                const ticketFallback = document.getElementById('companyLogoTicketFallback');
+
+                if (headerImg) {
+                  headerImg.src = res.dataUrl;
+                  headerImg.classList.remove('hidden');
+                }
+                if (ticketImg) {
+                  ticketImg.src = res.dataUrl;
+                  ticketImg.classList.remove('hidden');
+                }
+                if (headerFallback) headerFallback.classList.add('hidden');
+                if (ticketFallback) ticketFallback.classList.add('hidden');
+              }
+            })
+            .getCompanyLogoDataUrl(COMPANY_LOGO_FILE_ID);
+        } catch (e) {}
+      }
+
+      window.handleLogoLoadError = function(imgEl, fallbackSvgId) {
+        if (!imgEl) return;
+        if (resolvedLogoDataUrl && imgEl.src !== resolvedLogoDataUrl) {
+          imgEl.src = resolvedLogoDataUrl;
+          return;
+        }
+        const attempt = Number(imgEl.dataset.retryAttempt || '0');
+        if (attempt < logoFallbackUrls.length) {
+          imgEl.dataset.retryAttempt = String(attempt + 1);
+          imgEl.src = logoFallbackUrls[attempt];
+          return;
+        }
+        imgEl.classList.add('hidden');
+        const fallbackSvg = document.getElementById(fallbackSvgId);
+        if (fallbackSvg) fallbackSvg.classList.remove('hidden');
+      };
+
+      function renderNipResult(res) {
+        const panel = document.getElementById('nipStatusPanel');
+        const biodataWrapper = document.getElementById('biodataSectionWrapper');
+        if (!panel) return;
+
+        panel.classList.remove('hidden');
+
+        if (!res || !res.valid || !res.registered) {
+          verifiedNipData = null;
+          if (biodataWrapper) biodataWrapper.classList.add('hidden');
+          panel.innerHTML =
+            '<div class="p-4 rounded-2xl bg-rose-500/20 border border-rose-400/50 text-rose-100 space-y-1.5">' +
+              '<div class="flex items-center gap-2 font-extrabold text-rose-300 text-sm"><span>⛔</span> AKSES REGISTRASI DITOLAK</div>' +
+              '<p class="text-xs leading-relaxed">' + ((res && res.message) || 'NIP tidak valid atau gagal terhubung ke database.') + '</p>' +
+              '<p class="text-[11px] text-rose-200/75">Pastikan NIP yang dimasukkan benar atau hubungi bagian HR / Panitia jika NIP Anda belum tercantum.</p>' +
+            '</div>';
+          return;
+        }
+
+        const listHtml = (res.registeredList && res.registeredList.length > 0)
+          ? '<div class="mt-3 pt-3 border-t border-white/10">' +
+              '<p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">Daftar Peserta Terdaftar pada NIP ' + res.nip + ' (' + res.usedQuota + '/' + res.maxQuota + '):</p>' +
+              '<div class="space-y-1.5">' +
+                res.registeredList.map(function(item, idx) {
+                  return '<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs">' +
+                    '<div class="flex items-center gap-2">' +
+                      '<span class="w-5 h-5 rounded-full bg-amber-400/20 text-amber-300 font-bold flex items-center justify-center text-[11px]">' + (idx + 1) + '</span>' +
+                      '<span class="font-bold text-white">' + item.nama + '</span>' +
+                    '</div>' +
+                    '<span class="text-[11px] text-emerald-200/80 font-mono">BIB: ' + item.bib + '</span>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          : '<div class="mt-3 pt-3 border-t border-white/10 text-xs text-emerald-200/75">Belum ada peserta yang didaftarkan menggunakan NIP <strong>' + res.nip + '</strong>.</div>';
+
+        if (res.isQuotaFull) {
+          verifiedNipData = null;
+          if (biodataWrapper) biodataWrapper.classList.add('hidden');
+          panel.innerHTML =
+            '<div class="p-4 rounded-2xl bg-amber-500/20 border border-amber-400/60 text-amber-100 space-y-2">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div>' +
+                  '<span class="text-xs font-extrabold text-amber-300 uppercase">⚠️ KUOTA NIP SUDAH PENUH (' + res.usedQuota + '/' + res.maxQuota + ')</span>' +
+                  '<p class="text-sm font-bold text-white mt-0.5">' + res.namaKaryawan + ' (' + res.nip + ')</p>' +
+                '</div>' +
+                '<span class="px-3 py-1 rounded-full bg-rose-500/30 border border-rose-400/50 text-rose-200 text-xs font-extrabold">Sisa Kuota: 0</span>' +
+              '</div>' +
+              '<p class="text-xs leading-relaxed text-amber-100/90">' + res.message + '</p>' +
+              listHtml +
+            '</div>';
+          return;
+        }
+
+        verifiedNipData = res;
+        if (biodataWrapper) biodataWrapper.classList.remove('hidden');
+        panel.innerHTML =
+          '<div class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-100 space-y-2">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div>' +
+                '<span class="text-xs font-extrabold text-emerald-300 uppercase">✅ NIP TERVERIFIKASI</span>' +
+                '<p class="text-sm font-bold text-white mt-0.5">' + res.namaKaryawan + ' <span class="text-xs font-normal text-emerald-200/75">• ' + (res.divisi || 'Karyawan') + '</span></p>' +
+              '</div>' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="px-3 py-1 rounded-full bg-amber-400 text-emerald-950 text-xs font-extrabold">Sisa Kuota: ' + res.remainingQuota + ' dari ' + res.maxQuota + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<p class="text-[11px] text-emerald-200/80">Maksimal kuota pendaftaran adalah <strong>2 peserta per NIP</strong>. Nomor BIB diberikan otomatis berurutan mulai dari <strong>10001</strong>.</p>' +
+            listHtml +
+          '</div>';
+      }
+
+      window.verifyEmployeeNip = function() {
+        if (isCheckingNip) return;
+        hideToast();
+        const nipInputEl = document.getElementById('regNip');
+        const nipInput = String((nipInputEl && nipInputEl.value) || '').trim().toUpperCase();
+        if (!nipInput) {
+          showToast('Silakan masukkan NIP Karyawan terlebih dahulu.', 'warning');
+          if (nipInputEl) nipInputEl.focus();
+          return;
+        }
+
+        isCheckingNip = true;
+        const btn = document.getElementById('btnCheckNip');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Memeriksa NIP... ⏳';
+        }
+
+        const finishCheck = function() {
+          isCheckingNip = false;
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '🔍 Cek NIP & Kuota';
+          }
+        };
+
+        const runPostFallback = function() {
+          postToWebAppFallback({ action: 'checknip', nip: nipInput })
+            .then(function(res) {
+              finishCheck();
+              renderNipResult(res);
+            })
+            .catch(function(err) {
+              finishCheck();
+              const msg = (err && err.message) ? err.message : String(err || 'Gangguan jaringan');
+              showToast('Gagal memverifikasi NIP ke server: ' + msg + '. Pastikan Anda membuka link resmi Web App (/exec) di Chrome/Safari.', 'error');
+            });
+        };
+
+        if (hasGasBackend() && typeof google.script.run.checkNipEligibility === 'function') {
+          try {
+            google.script.run
+              .withSuccessHandler(function(res) {
+                finishCheck();
+                renderNipResult(res);
+              })
+              .withFailureHandler(function() {
+                runPostFallback();
+              })
+              .checkNipEligibility(nipInput);
+          } catch (e) {
+            runPostFallback();
+          }
+        } else {
+          runPostFallback();
+        }
+      };
+
+      window.updateBibCounter = function(val) {
+        const counter = document.getElementById('bibCharCount');
+        if (counter) counter.textContent = String((val || '').length) + '/12';
+      };
+
+      function parseDobDate(rawVal) {
+        const s = String(rawVal || '').trim();
+        if (!s) return null;
+
+        const isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (isoMatch) {
+          const y = parseInt(isoMatch[1], 10);
+          const m = parseInt(isoMatch[2], 10) - 1;
+          const d = parseInt(isoMatch[3], 10);
+          const dt = new Date(y, m, d);
+          if (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) return dt;
+          return null;
+        }
+
+        const dmyMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+        if (dmyMatch) {
+          const d = parseInt(dmyMatch[1], 10);
+          const m = parseInt(dmyMatch[2], 10) - 1;
+          const y = parseInt(dmyMatch[3], 10);
+          const dt = new Date(y, m, d);
+          if (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) return dt;
+          return null;
+        }
+
+        return null;
+      }
+
+      window.calculateAge = function() {
+        const dobEl = document.getElementById('regTglLahir');
+        const usiaEl = document.getElementById('regUsia');
+        if (!dobEl || !usiaEl) return;
+
+        const dob = parseDobDate(dobEl.value);
+        if (!dob) {
+          usiaEl.value = '';
+          return;
+        }
+
+        const today = new Date();
+        let age = today.getFullYear() - dob.getFullYear();
+        const monthDiff = today.getMonth() - dob.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+          age--;
+        }
+
+        const finalAge = age >= 0 ? age : 0;
+        usiaEl.value = String(finalAge);
+      };
+
+      function renderFallbackQrVisual(container, text) {
+        if (!container) return;
+        const cleanText = String(text || 'TICKET');
+        container.innerHTML =
+          '<div class="p-4 rounded-2xl border-2 border-emerald-950 bg-white text-center w-48">' +
+            '<div class="text-[10px] font-extrabold tracking-widest text-emerald-800 uppercase mb-1">QR CODE BIB</div>' +
+            '<div class="px-2 py-3 rounded-xl bg-emerald-950 text-amber-300 font-mono font-black text-lg tracking-wider">' + cleanText + '</div>' +
+            '<div class="text-[10px] text-slate-500 mt-1.5">Tunjukkan kode ini saat Check-In</div>' +
+          '</div>';
+      }
+
+      function showTicketResult(info) {
+        try {
+          lastTicketInfo = info;
+          const formContainer = document.getElementById('formContainer');
+          const ticketCard = document.getElementById('ticketResultCard');
+          if (formContainer) formContainer.classList.add('hidden');
+          if (ticketCard) ticketCard.classList.remove('hidden');
+
+          const bibEl = document.getElementById('ticketBib');
+          const namaEl = document.getElementById('ticketNama');
+          const nipEl = document.getElementById('ticketNip');
+          const metaEl = document.getElementById('ticketMeta');
+
+          if (bibEl) bibEl.textContent = info.bib || '-';
+          if (namaEl) namaEl.textContent = String(info.nama || '').toUpperCase();
+          if (nipEl) nipEl.textContent = 'NIP Karyawan: ' + (info.nip || '-');
+          if (metaEl) metaEl.textContent = 'Fun Run Ramadhan 2027';
+
+          const qrBox = document.getElementById('qrcodeContainer');
+          if (qrBox) {
+            qrBox.innerHTML = '';
+            let qrRendered = false;
+            if (typeof window.QRCode === 'function') {
+              try {
+                new window.QRCode(qrBox, {
+                  text: String(info.bib || ''),
+                  width: 190,
+                  height: 190,
+                  colorDark: '#022c22',
+                  colorLight: '#ffffff',
+                  correctLevel: (window.QRCode.CorrectLevel && window.QRCode.CorrectLevel.H) ? window.QRCode.CorrectLevel.H : 2
+                });
+                qrRendered = Boolean(qrBox.querySelector('canvas') || qrBox.querySelector('img') || qrBox.querySelector('table'));
+              } catch (qrErr) {
+                qrRendered = false;
+              }
+            }
+            if (!qrRendered) {
+              renderFallbackQrVisual(qrBox, info.bib);
+            }
+          }
+
+          loadGlobalQuotaSummary();
+
+          if (ticketCard && typeof ticketCard.scrollIntoView === 'function') {
+            ticketCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } catch (err) {
+          const ticketCard = document.getElementById('ticketResultCard');
+          if (ticketCard) ticketCard.classList.remove('hidden');
+          showToast('E-Ticket berhasil dibuat, namun terjadi kendala tampilan: ' + err.message, 'warning');
+        }
+      }
+
+      window.handleRegister = function(e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        if (isSubmittingForm) return;
+        hideToast();
+
+        if (!verifiedNipData || !verifiedNipData.valid || verifiedNipData.isQuotaFull) {
+          showToast('Silakan verifikasi NIP Karyawan terlebih dahulu dan pastikan kuota masih tersedia.', 'error');
+          return;
+        }
+
+        const getVal = function(id) {
+          const el = document.getElementById(id);
+          return el ? String(el.value || '').trim() : '';
+        };
+        const isChecked = function(id) {
+          const el = document.getElementById(id);
+          return Boolean(el && el.checked);
+        };
+
+        const namaVal = getVal('regNama');
+        const namaBibVal = getVal('regNamaBib');
+        const genderVal = getVal('regGender');
+        const tglLahirVal = getVal('regTglLahir');
+        if (tglLahirVal) {
+          window.calculateAge();
+        }
+        const usiaVal = getVal('regUsia');
+        const waVal = getVal('regWa');
+        const emailVal = getVal('regEmail');
+        const daruratVal = getVal('regDarurat');
+        const medisVal = getVal('regMedis');
+
+        const missingLabels = [];
+        if (!namaVal) missingLabels.push('Nama Lengkap');
+        if (!namaBibVal) missingLabels.push('Nama di BIB');
+        if (!genderVal) missingLabels.push('Jenis Kelamin');
+        if (!tglLahirVal) missingLabels.push('Tanggal Lahir');
+        if (!usiaVal) missingLabels.push('Usia (pilih tanggal lahir valid)');
+        if (!waVal) missingLabels.push('Nomor WhatsApp');
+        if (!emailVal) missingLabels.push('Alamat Email');
+        if (!daruratVal) missingLabels.push('Kontak Darurat');
+        if (!medisVal) missingLabels.push('Riwayat Medis');
+        if (!isChecked('regAgreement')) missingLabels.push('Centang Persetujuan Pernyataan');
+
+        if (missingLabels.length > 0) {
+          showToast('Lengkapi kolom wajib berikut sebelum mendaftar: ' + missingLabels.join(', ') + '.', 'error');
+          const toastEl = document.getElementById('globalToast');
+          if (toastEl && typeof toastEl.scrollIntoView === 'function') {
+            toastEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        isSubmittingForm = true;
+        const btn = document.getElementById('btnSubmitReg');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Menyimpan ke Spreadsheet... ⏳';
+        }
+
+        const payload = {
+          nip: verifiedNipData.nip,
+          nama: namaVal,
+          namaBib: namaBibVal,
+          gender: genderVal,
+          tglLahir: tglLahirVal,
+          usia: usiaVal,
+          wa: waVal,
+          email: emailVal,
+          kategori: 'Fun Run',
+          jersey: '-',
+          darurat: daruratVal,
+          medis: medisVal
+        };
+
+        const finishSubmit = function() {
+          isSubmittingForm = false;
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Daftar Sekarang & Dapatkan QR Code E-Ticket ✨';
+          }
+        };
+
+        const submitViaPostFallback = function(primaryErr) {
+          postToWebAppFallback({ action: 'register', payload: payload })
+            .then(function(res) {
+              finishSubmit();
+              if (res && res.success) {
+                showTicketResult(res);
+              } else {
+                showToast((res && res.message) || 'Terjadi kesalahan saat menyimpan ke Spreadsheet.', 'error');
+              }
+            })
+            .catch(function(fallbackErr) {
+              finishSubmit();
+              const errMsg = (primaryErr && primaryErr.message)
+                ? primaryErr.message
+                : ((fallbackErr && fallbackErr.message) ? fallbackErr.message : 'Gangguan jaringan');
+              showToast('Gagal menyimpan data dari HP: ' + errMsg + '. Coba buka link pendaftaran langsung di browser Chrome/Safari.', 'error');
+            });
+        };
+
+        if (hasGasBackend() && typeof google.script.run.registerParticipant === 'function') {
+          try {
+            google.script.run
+              .withSuccessHandler(function(res) {
+                finishSubmit();
+                if (res && res.success) {
+                  showTicketResult(res);
+                } else {
+                  showToast((res && res.message) || 'Terjadi kesalahan saat menyimpan ke Spreadsheet.', 'error');
+                }
+              })
+              .withFailureHandler(function(err) {
+                submitViaPostFallback(err);
+              })
+              .registerParticipant(payload);
+          } catch (regErr) {
+            submitViaPostFallback(regErr);
+          }
+        } else {
+          submitViaPostFallback(null);
+        }
+      };
+
+      function drawFallbackLogoOnCanvas(ctx, x, y, w, h) {
+        ctx.fillStyle = '#047857';
+        ctx.beginPath();
+        ctx.moveTo(x + w * 0.12, y + h * 0.84);
+        ctx.lineTo(x + w * 0.36, y + h * 0.24);
+        ctx.lineTo(x + w * 0.56, y + h * 0.62);
+        ctx.lineTo(x + w * 0.70, y + h * 0.38);
+        ctx.lineTo(x + w * 0.88, y + h * 0.84);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(x + w * 0.72, y + h * 0.22, w * 0.11, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      window.downloadTicketPng = function() {
+        if (!lastTicketInfo) return;
+        const qrCanvas = document.querySelector('#qrcodeContainer canvas');
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 440;
+        canvas.height = 590;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.fillStyle = '#022c22';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#ffffff';
+        if (typeof ctx.roundRect === 'function') {
+          ctx.beginPath();
+          ctx.roundRect(185, 22, 70, 52, 12);
+          ctx.fill();
+        } else {
+          ctx.fillRect(185, 22, 70, 52);
+        }
+
+        const headerImg = document.getElementById('companyLogoHeaderImg');
+        if (headerImg && headerImg.complete && headerImg.naturalWidth > 0 && !headerImg.classList.contains('hidden')) {
+          try {
+            ctx.drawImage(headerImg, 191, 26, 58, 44);
+          } catch (err) {
+            drawFallbackLogoOnCanvas(ctx, 191, 26, 58, 44);
+          }
+        } else {
+          drawFallbackLogoOnCanvas(ctx, 191, 26, 58, 44);
+        }
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 17px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('FUN RUN RAMADHAN 2027', 220, 98);
+
+        ctx.fillStyle = '#a7f3d0';
+        ctx.font = '10px sans-serif';
+        ctx.fillText('BERLARI MENJEMPUT BERKAH, MELANGKAH MENUJU RAMADHAN', 220, 116);
+
+        ctx.fillStyle = '#ffffff';
+        if (typeof ctx.roundRect === 'function') {
+          ctx.beginPath();
+          ctx.roundRect(85, 134, 270, 270, 20);
+          ctx.fill();
+        } else {
+          ctx.fillRect(85, 134, 270, 270);
+        }
+
+        if (qrCanvas) {
+          ctx.drawImage(qrCanvas, 125, 174, 190, 190);
+        } else {
+          ctx.fillStyle = '#022c22';
+          ctx.font = 'bold 24px monospace';
+          ctx.fillText(String(lastTicketInfo.bib || ''), 220, 275);
+        }
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 36px sans-serif';
+        ctx.fillText(String(lastTicketInfo.bib || ''), 220, 452);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText(String(lastTicketInfo.nama || '').toUpperCase(), 220, 486);
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('NIP: ' + String(lastTicketInfo.nip || ''), 220, 512);
+
+        ctx.fillStyle = '#d1fae5';
+        ctx.font = '14px sans-serif';
+        ctx.fillText('FUN RUN RAMADHAN 2027', 220, 538);
+
+        const link = document.createElement('a');
+        link.download = 'ETicket_' + String(lastTicketInfo.bib || '') + '_' + String(lastTicketInfo.nama || '').replace(/\s+/g, '_') + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+
+      window.registerAnotherWithSameNip = function() {
+        const nipEl = document.getElementById('regNip');
+        const savedNip = nipEl ? String(nipEl.value || '').trim() : '';
+        const formEl = document.getElementById('registrationForm');
+        if (formEl) formEl.reset();
+        window.updateBibCounter('');
+
+        const ticketCard = document.getElementById('ticketResultCard');
+        const formContainer = document.getElementById('formContainer');
+        if (ticketCard) ticketCard.classList.add('hidden');
+        if (formContainer) formContainer.classList.remove('hidden');
+
+        if (savedNip) {
+          if (nipEl) nipEl.value = savedNip;
+          window.verifyEmployeeNip();
+        }
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+        // Munculkan glass pop up kuota & batas akhir pendaftaran saat pertama kali link dibuka
+        window.openWelcomeQuotaModal();
+        initCompanyLogoFromDrive();
+
+        const nipEl = document.getElementById('regNip');
+        if (nipEl) {
+          nipEl.addEventListener('input', function() {
+            const val = String(nipEl.value || '').trim().toUpperCase();
+            if (verifiedNipData && verifiedNipData.nip !== val) {
+              verifiedNipData = null;
+              const bWrap = document.getElementById('biodataSectionWrapper');
+              const sPanel = document.getElementById('nipStatusPanel');
+              if (bWrap) bWrap.classList.add('hidden');
+              if (sPanel) sPanel.classList.add('hidden');
+            }
+          });
+
+          nipEl.addEventListener('keydown', function(ev) {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              window.verifyEmployeeNip();
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

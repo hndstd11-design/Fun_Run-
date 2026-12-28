@@ -1,11 +1,39 @@
-<div align="center">
+# Fun Run Ramadhan 2027
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Portal pendaftaran peserta dan dashboard check-in QR panitia untuk **Fun Run Ramadhan 2027** (*Berlari Menjemput Berkah, Melangkah Menuju Ramadhan*) dengan dua halaman terpisah dan koneksi langsung ke **Google Spreadsheet** via **Google Apps Script (`google-apps-script/Kode.gs`)**.
 
-  <h1>Built with AI Studio</h2>
+## Link Halaman Terpisah
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Halaman Pendaftaran Peserta**: `/` (`index.html`) — tidak memuat menu atau tautan ke Dashboard Panitia.
+- **Halaman Dashboard Panitia**: `/panitia.html` (atau `/?page=panitia`) — dilindungi PIN Panitia (default `1234`, dapat diubah lewat `PANITIA_PIN` di `Kode.gs` atau env `VITE_PANITIA_PIN`).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Struktur Repositori
 
-</div>
+```text
+├── google-apps-script/
+│   └── Kode.gs              # Backend Google Apps Script (JSON + JSONP + POST API)
+├── .github/workflows/
+│   └── deploy.yml           # Auto-deploy ke GitHub Pages saat push ke branch main
+├── index.html               # Entry point khusus Peserta
+├── panitia.html             # Entry point khusus Panitia
+├── src/
+│   ├── PesertaApp.tsx       # Shell halaman Pendaftaran Peserta
+│   ├── PanitiaApp.tsx       # Shell halaman Dashboard Panitia
+│   ├── components/          # Komponen modular Peserta, Panitia, QR Scanner, E-Ticket
+│   ├── services/gasApi.ts   # Klien langsung Google Apps Script (POST + JSONP + GAS Run)
+│   ├── config.ts            # Konfigurasi event & URL Web App Google Apps Script
+│   └── types.ts             # Definisi TypeScript
+├── .env.example             # Template environment variable
+└── README.md
+```
+
+## Deploy ke GitHub Pages (Langsung Terkoneksi Tanpa Atur Koneksi di UI)
+
+1. Buka Google Spreadsheet Anda (`1TFSy5crjYzA2UXdSoB1U1lR-jSCDfPP1eCnJ8R2fBr8`) > **Ekstensi** > **Apps Script**.
+2. Ganti isi `Code.gs` dengan `google-apps-script/Kode.gs`, lalu klik **Deploy** > **New deployment** > **Web app**:
+   - **Execute as**: `Me`
+   - **Who has access**: `Anyone`
+3. Salin Web App URL (`https://script.google.com/macros/s/.../exec`), lalu pilih salah satu:
+   - Isi di **GitHub Settings > Secrets and variables > Actions** sebagai variable `VITE_GAS_WEBAPP_URL`, **atau**
+   - Tempel langsung pada `GAS_WEBAPP_URL` di `src/config.ts`.
+4. Di GitHub **Settings > Pages**, pilih **Source: GitHub Actions**. Push ke branch `main` akan mempublikasikan kedua halaman secara otomatis.

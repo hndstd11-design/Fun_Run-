@@ -1,0 +1,6 @@
+{
+  "name": "Fun Run Ramadhan 2027",
+  "description": "Portal pendaftaran peserta dan dashboard scanner QR panitia Fun Run Ramadhan 2027 terintegrasi Google Sheets & Google Apps Script, siap deploy ke GitHub Pages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Dashboard &amp; Scanner QR Panitia — Fun Run Ramadhan 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top right, #064e3b, #022c22 50%, #011812 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .input-glass {
+      background: rgba(2, 44, 34, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .input-glass:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+    }
+    #liveQrReader video {
+      border-radius: 0.75rem;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-emerald-950">
+
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl"></div>
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-4 py-6 md:py-10">
+
+    <!-- Header Khusus Panitia + Logo Perusahaan dari Google Drive -->
+    <header class="glass rounded-3xl p-6 md:p-8 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+      <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+        <div class="shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white/95 p-2 shadow-xl border-2 border-amber-400/60 flex items-center justify-center overflow-hidden">
+          <img
+            id="companyLogoPanitiaImg"
+            src="https://lh3.googleusercontent.com/d/1VDKMvo8RxAwy2pILzdkZM2s3oIYDXXPp"
+            alt="Logo Perusahaan"
+            class="w-full h-full object-contain"
+            onerror="handlePanitiaLogoError(this)"
+          />
+          <svg id="companyLogoPanitiaFallback" viewBox="0 0 120 120" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="corpGradPanitia" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#047857"/>
+                <stop offset="100%" stop-color="#022c22"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="108" height="108" rx="22" fill="url(#corpGradPanitia)"/>
+            <path d="M34 78 L54 34 L68 62 L80 44 L92 78 Z" fill="#fbbf24"/>
+            <circle cx="80" cy="30" r="8" fill="#34d399"/>
+            <text x="60" y="99" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="13" letter-spacing="1.5">CORPORATE</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold tracking-wider uppercase mb-2">
+            <span>🛡️</span> PANEL KHUSUS PANITIA • FUN RUN RAMADHAN 2027
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+            Dashboard Rekap &amp; Auto-Scanner QR Check-In
+          </h1>
+          <p class="text-emerald-100/70 text-xs md:text-sm mt-1">
+            BERLARI MENJEMPUT BERKAH, MELANGKAH MENUJU RAMADHAN
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center md:justify-end gap-2">
+        <button type="button" id="btnCopyFormLink" onclick="copyFormLink()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-amber-300 transition cursor-pointer touch-manipulation">
+          🔗 Salin Link Form Peserta
+        </button>
+      </div>
+    </header>
+
+    <!-- Notifikasi Inline Panitia -->
+    <div id="panitiaToast" class="hidden mb-6 p-4 rounded-2xl border text-xs font-semibold flex items-center justify-between gap-3"></div>
+
+    <!-- PIN Gate Panitia -->
+    <div id="panitiaPinGate" class="glass rounded-3xl p-8 max-w-md mx-auto text-center">
+      <div class="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl mx-auto mb-4">
+        🔐
+      </div>
+      <h2 class="text-xl font-bold text-white">Verifikasi Akses Panitia</h2>
+      <p class="text-xs text-emerald-200/75 mt-1 mb-5">Masukkan PIN Panitia untuk membuka Scanner QR &amp; Data Peserta (Default: <strong>1234</strong>).</p>
+      <div class="flex gap-2">
+        <input type="password" inputmode="numeric" id="panitiaPinInput" maxlength="6" placeholder="PIN (1234)" class="w-full px-4 py-3 rounded-xl input-glass text-center text-lg font-bold tracking-widest" />
+        <button type="button" id="btnVerifyPin" onclick="verifyPanitiaPin()" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shrink-0 cursor-pointer touch-manipulation">
+          Masuk
+        </button>
+      </div>
+      <p id="pinErrorMsg" class="hidden text-xs text-rose-300 font-semibold mt-3"></p>
+    </div>
+
+    <!-- Main Panitia Dashboard -->
+    <div id="panitiaContent" class="hidden space-y-6">
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-emerald-200/70 font-medium">Total Terdaftar</p>
+          <p id="statTotal" class="text-3xl font-extrabold text-white mt-1">0</p>
+          <p class="text-[11px] text-amber-300 mt-1">Dari Kuota 200 Peserta</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-emerald-200/70 font-medium">Sisa Kuota Global</p>
+          <p id="statRemainingGlobal" class="text-3xl font-extrabold text-amber-300 mt-1">200</p>
+          <p class="text-[11px] text-emerald-200/70 mt-1">Batas: 02 Januari 2027</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-emerald-200/70 font-medium">Sudah Check-In</p>
+          <p id="statCheckedIn" class="text-3xl font-extrabold text-emerald-400 mt-1">0</p>
+          <p id="statPercent" class="text-[11px] text-emerald-200/70 mt-1">0% Kehadiran</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-emerald-200/70 font-medium">Belum Check-In</p>
+          <p id="statPending" class="text-3xl font-extrabold text-rose-300 mt-1">0</p>
+          <p class="text-[11px] text-emerald-200/70 mt-1">Menunggu pengambilan Race Pack</p>
+        </div>
+      </div>
+
+      <!-- Scanner QR Otomatis & Verifikasi Check-In -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">📷 Auto-Scanner QR Check-In</h3>
+            <button type="button" id="btnRefreshData" onclick="refreshParticipants()" class="text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 font-semibold touch-manipulation">
+              🔄 Sinkron Data
+            </button>
+          </div>
+
+          <!-- 1. LIVE AUTO-SCANNER QR -->
+          <div class="p-4 rounded-2xl bg-emerald-950/85 border border-emerald-400/45 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h4 class="text-xs font-extrabold text-emerald-300 uppercase tracking-wide">⚡ Live Auto-Scan QR (Otomatis Check-In)</h4>
+                <p class="text-[11px] text-emerald-200/75 mt-0.5">Arahkan QR E-Ticket ke kamera, sistem langsung check-in otomatis.</p>
+              </div>
+              <span id="liveScannerBadge" class="px-2.5 py-1 rounded-full bg-white/10 text-slate-300 text-[10px] font-bold">OFF</span>
+            </div>
+
+            <div id="liveQrReaderWrapper" class="hidden overflow-hidden rounded-xl border border-amber-400/50 bg-black/50 p-1">
+              <div id="liveQrReader" class="w-full"></div>
+            </div>
+
+            <div class="flex gap-2">
+              <button
+                type="button"
+                id="btnStartLiveScan"
+                onclick="startLiveAutoScanner()"
+                class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-emerald-950 font-extrabold text-xs shadow-lg flex items-center justify-center gap-2 transition touch-manipulation"
+              >
+                <span>🎥</span> Aktifkan Live Auto-Scan
+              </button>
+              <button
+                type="button"
+                id="btnStopLiveScan"
+                onclick="stopLiveAutoScanner()"
+                class="hidden py-3 px-4 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-white font-bold text-xs transition touch-manipulation"
+              >
+                ⏹ Stop
+              </button>
+            </div>
+            <p id="liveScannerStatusText" class="hidden text-[11px] font-semibold text-amber-300"></p>
+          </div>
+
+          <!-- 2. OPSI CADANGAN: FOTO QR VIA KAMERA BAWAAN HP -->
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-amber-300">📸 Alternatif: Foto QR Code Langsung</span>
+              <button
+                type="button"
+                onclick="triggerDirectCamera()"
+                class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-[11px] transition touch-manipulation"
+              >
+                Buka Kamera Foto
+              </button>
+            </div>
+            <input
+              type="file"
+              id="nativeCameraCaptureInput"
+              accept="image/*"
+              capture="environment"
+              onchange="handleCameraCaptureScan(event)"
+              class="hidden"
+            />
+            <div id="cameraCapturePreviewBox" class="hidden pt-2 border-t border-white/10 flex items-center gap-3">
+              <img id="cameraCapturePreviewImg" src="" alt="Hasil Tangkap Kamera" class="h-12 w-12 rounded-lg object-cover bg-white p-0.5 border border-amber-400/50 shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p id="cameraCaptureStatus" class="text-[11px] font-bold text-amber-300">Memproses tangkapan kamera...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. INPUT MANUAL NOMOR BIB / BARCODE SCANNER GUN -->
+          <div class="pt-2 border-t border-white/10">
+            <label class="block text-xs font-semibold text-emerald-200 mb-1.5">Input Manual Nomor BIB / Barcode Gun</label>
+            <div class="flex gap-2">
+              <input type="text" id="manualBibInput" placeholder="Contoh: 10001 atau 10002" class="w-full px-3.5 py-2.5 rounded-xl input-glass text-sm uppercase font-bold" onkeydown="if(event.key==='Enter') processCheckIn(this.value)" />
+              <button type="button" onclick="processCheckIn(document.getElementById('manualBibInput').value)" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs shrink-0 touch-manipulation">
+                Check-In
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hasil Scan & Detail Verifikasi Peserta -->
+        <div class="lg:col-span-7 glass rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-white mb-4">📋 Hasil Verifikasi Peserta</h3>
+            <div id="scanResultPanel" class="p-6 rounded-2xl bg-emerald-950/60 border border-white/10 text-center text-sm text-emerald-200/70">
+              Belum ada QR Code yang dipindai. Aktifkan <strong>"Live Auto-Scan"</strong> untuk check-in otomatis saat QR diarahkan ke kamera, atau masukkan Nomor BIB (mis. <strong>10001</strong> / <strong>10002</strong>).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Daftar Peserta -->
+      <div class="glass rounded-3xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h3 class="text-base font-bold text-white">Daftar Peserta Terdaftar</h3>
+          <input type="text" id="searchParticipantInput" onkeyup="renderParticipantsTable()" placeholder="Cari nama, NIP, atau BIB..." class="px-4 py-2 rounded-xl input-glass text-xs w-full sm:w-72" />
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-white/10 text-amber-300 uppercase">
+              <tr>
+                <th class="px-3 py-3 rounded-l-xl">No. BIB</th>
+                <th class="px-3 py-3">NIP</th>
+                <th class="px-3 py-3">Nama Lengkap</th>
+                <th class="px-3 py-3">Jenis Kelamin</th>
+                <th class="px-3 py-3">Riwayat Medis</th>
+                <th class="px-3 py-3">Status</th>
+                <th class="px-3 py-3 rounded-r-xl text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="participantsTableBody" class="divide-y divide-white/10">
+              <tr>
+                <td colspan="7" class="px-4 py-8 text-center text-emerald-200/70">Memuat data peserta dari Google Sheets... ⏳</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="cameraScanHiddenContainer" class="hidden"></div>
+
+  <script>
+    (function() {
+      const COMPANY_LOGO_FILE_ID = '1VDKMvo8RxAwy2pILzdkZM2s3oIYDXXPp';
+      const MAX_TOTAL_QUOTA = 200;
+      const logoFallbackUrls = [
+        'https://drive.google.com/uc?export=view&id=' + COMPANY_LOGO_FILE_ID,
+        'https://drive.google.com/thumbnail?id=' + COMPANY_LOGO_FILE_ID + '&sz=w512'
+      ];
+
+      function hasGasBackend() {
+        return (typeof google !== 'undefined' && google && google.script && typeof google.script.run === 'object');
+      }
+
+      function initPanitiaLogo() {
+        if (!hasGasBackend() || typeof google.script.run.getCompanyLogoDataUrl !== 'function') return;
+        try {
+          google.script.run
+            .withSuccessHandler(function(res) {
+              if (res && res.success && res.dataUrl) {
+                const img = document.getElementById('companyLogoPanitiaImg');
+                const fb = document.getElementById('companyLogoPanitiaFallback');
+                if (img) {
+                  img.src = res.dataUrl;
+                  img.classList.remove('hidden');
+                }
+                if (fb) fb.classList.add('hidden');
+              }
+            })
+            .getCompanyLogoDataUrl(COMPANY_LOGO_FILE_ID);
+        } catch (e) {}
+      }
+
+      window.handlePanitiaLogoError = function(imgEl) {
+        if (!imgEl) return;
+        const attempt = Number(imgEl.dataset.retryAttempt || '0');
+        if (attempt < logoFallbackUrls.length) {
+          imgEl.dataset.retryAttempt = String(attempt + 1);
+          imgEl.src = logoFallbackUrls[attempt];
+          return;
+        }
+        imgEl.classList.add('hidden');
+        const fb = document.getElementById('companyLogoPanitiaFallback');
+        if (fb) fb.classList.remove('hidden');
+      };
+
+      let participantsData = [];
+      let isLoadingData = false;
+      let cameraQrDecoder = null;
+      let liveHtml5QrScanner = null;
+      let isLiveScanning = false;
+      let lastAutoScannedCode = '';
+      let lastAutoScannedAt = 0;
+
+      function playScanBeep(isSuccess) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(isSuccess ? 880 : 320, ctx.currentTime);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.14);
+        } catch (e) {}
+      }
+
+      window.showPanitiaToast = function(message, type) {
+        const toast = document.getElementById('panitiaToast');
+        if (!toast) return;
+        const styles = {
+          info: 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200',
+          error: 'bg-rose-500/20 border-rose-400/50 text-rose-200',
+          warning: 'bg-amber-500/20 border-amber-400/50 text-amber-200'
+        };
+        toast.className = 'mb-6 p-4 rounded-2xl border text-xs font-semibold flex items-center justify-between gap-3 ' + (styles[type] || styles.info);
+        toast.innerHTML = '<span>' + message + '</span><button type="button" onclick="this.parentElement.classList.add(\'hidden\')" class="text-white/70 hover:text-white px-2">✕</button>';
+        toast.classList.remove('hidden');
+      };
+
+      function copyTextSafely(text) {
+        const str = String(text || '');
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(str).catch(function() {});
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = str;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+      }
+
+      window.copyFormLink = function() {
+        const fallbackUrl = String(window.location.href || '').split('?')[0];
+        if (hasGasBackend() && typeof google.script.run.getWebAppUrls === 'function') {
+          try {
+            google.script.run
+              .withSuccessHandler(function(urls) {
+                const targetUrl = (urls && urls.pesertaUrl) ? urls.pesertaUrl : fallbackUrl;
+                copyTextSafely(targetUrl);
+                window.showPanitiaToast('Link Form Peserta berhasil disalin ke clipboard: ' + targetUrl, 'info');
+              })
+              .withFailureHandler(function() {
+                copyTextSafely(fallbackUrl);
+                window.showPanitiaToast('Link Form Peserta disalin: ' + fallbackUrl, 'info');
+              })
+              .getWebAppUrls();
+            return;
+          } catch (e) {}
+        }
+        copyTextSafely(fallbackUrl);
+        window.showPanitiaToast('Link Form Peserta berhasil disalin ke clipboard: ' + fallbackUrl, 'info');
+      };
+
+      function openPanitiaDashboardView() {
+        const errEl = document.getElementById('pinErrorMsg');
+        const gateEl = document.getElementById('panitiaPinGate');
+        const contentEl = document.getElementById('panitiaContent');
+        if (errEl) errEl.classList.add('hidden');
+        if (gateEl) gateEl.classList.add('hidden');
+        if (contentEl) contentEl.classList.remove('hidden');
+        window.refreshParticipants();
+      }
+
+      window.verifyPanitiaPin = function() {
+        const pinInput = document.getElementById('panitiaPinInput');
+        const pin = pinInput ? String(pinInput.value || '').trim() : '';
+        const errEl = document.getElementById('pinErrorMsg');
+
+        if (pin === '1234') {
+          openPanitiaDashboardView();
+        } else if (errEl) {
+          errEl.textContent = 'PIN Panitia salah! Silakan masukkan PIN yang benar (1234).';
+          errEl.classList.remove('hidden');
+        }
+      };
+
+      window.refreshParticipants = function() {
+        if (!hasGasBackend() || typeof google.script.run.getParticipants !== 'function') {
+          window.showPanitiaToast('Koneksi server Google Sheets tidak tersedia. Pastikan halaman dibuka melalui URL Web App resmi (/exec).', 'error');
+          return;
+        }
+
+        isLoadingData = true;
+        const btnRefresh = document.getElementById('btnRefreshData');
+        if (btnRefresh) {
+          btnRefresh.disabled = true;
+          btnRefresh.textContent = '⏳ Memuat...';
+        }
+
+        const tbody = document.getElementById('participantsTableBody');
+        if (tbody && participantsData.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-emerald-200/80">Mengambil data terbaru dari Spreadsheet... ⏳</td></tr>';
+        }
+
+        const finishRefresh = function() {
+          isLoadingData = false;
+          if (btnRefresh) {
+            btnRefresh.disabled = false;
+            btnRefresh.textContent = '🔄 Sinkron Data';
+          }
+        };
+
+        try {
+          google.script.run
+            .withSuccessHandler(function(data) {
+              finishRefresh();
+              participantsData = Array.isArray(data) ? data : [];
+              updateDashboardMetrics();
+              window.renderParticipantsTable();
+            })
+            .withFailureHandler(function(err) {
+              finishRefresh();
+              const msg = (err && err.message) ? err.message : String(err || 'Gangguan jaringan');
+              window.showPanitiaToast('Gagal membaca data dari Google Sheets: ' + msg + '. Klik "Sinkron Data" untuk mencoba ulang.', 'error');
+              if (tbody && participantsData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-rose-300">Gagal memuat data dari Spreadsheet. Periksa koneksi internet Anda lalu klik <strong>Sinkron Data</strong>.</td></tr>';
+              }
+            })
+            .getParticipants();
+        } catch (e) {
+          finishRefresh();
+          window.showPanitiaToast('Terjadi kesalahan saat meminta data: ' + e.message, 'error');
+        }
+      };
+
+      function updateDashboardMetrics() {
+        const total = participantsData.length;
+        const remainingGlobal = Math.max(0, MAX_TOTAL_QUOTA - total);
+        const checkedIn = participantsData.filter(function(p) {
+          return String(p.statusCheckIn || '').toLowerCase().indexOf('sudah') !== -1;
+        }).length;
+        const pending = total - checkedIn;
+        const pct = total > 0 ? Math.round((checkedIn / total) * 100) : 0;
+
+        const statTotal = document.getElementById('statTotal');
+        const statRemainingGlobal = document.getElementById('statRemainingGlobal');
+        const statChecked = document.getElementById('statCheckedIn');
+        const statPending = document.getElementById('statPending');
+        const statPercent = document.getElementById('statPercent');
+
+        if (statTotal) statTotal.textContent = String(total);
+        if (statRemainingGlobal) statRemainingGlobal.textContent = String(remainingGlobal);
+        if (statChecked) statChecked.textContent = String(checkedIn);
+        if (statPending) statPending.textContent = String(pending);
+        if (statPercent) statPercent.textContent = pct + '% Kehadiran';
+      }
+
+      window.renderParticipantsTable = function() {
+        const searchEl = document.getElementById('searchParticipantInput');
+        const keyword = String((searchEl && searchEl.value) || '').toLowerCase();
+        const filtered = participantsData.filter(function(p) {
+          return String(p.bib || '').toLowerCase().indexOf(keyword) !== -1 ||
+            String(p.nip || '').toLowerCase().indexOf(keyword) !== -1 ||
+            String(p.nama || '').toLowerCase().indexOf(keyword) !== -1;
+        });
+
+        const tbody = document.getElementById('participantsTableBody');
+        if (!tbody) return;
+
+        if (filtered.length === 0 && !isLoadingData) {
+          tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-emerald-200/70">' +
+            (keyword ? 'Tidak ada peserta yang cocok dengan pencarian "' + keyword + '".' : 'Belum ada data peserta di sheet Data_Peserta.') +
+            '</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function(p) {
+          const isDone = String(p.statusCheckIn || '').toLowerCase().indexOf('sudah') !== -1;
+          const hasMedis = p.medis && String(p.medis).toLowerCase() !== 'tidak ada' && p.medis !== '-';
+          return '<tr class="hover:bg-white/5 transition">' +
+            '<td class="px-3 py-3 font-extrabold text-amber-300">' + p.bib + '</td>' +
+            '<td class="px-3 py-3 font-mono text-xs text-emerald-200">' + (p.nip || '-') + '</td>' +
+            '<td class="px-3 py-3">' +
+              '<div class="font-bold text-white">' + p.nama + '</div>' +
+              '<div class="text-[11px] text-emerald-200/60">BIB: ' + p.namaBib + ' • ' + p.wa + '</div>' +
+            '</td>' +
+            '<td class="px-3 py-3 text-emerald-100">' + (p.gender || '-') + ' (' + (p.usia || '-') + ' Thn)</td>' +
+            '<td class="px-3 py-3">' +
+              (hasMedis
+                ? '<span class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 font-semibold">⚠️ ' + p.medis + '</span>'
+                : '<span class="text-emerald-200/50">Normal</span>') +
+            '</td>' +
+            '<td class="px-3 py-3">' +
+              (isDone
+                ? '<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">✅ Check-In</span>'
+                : '<span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-semibold">Menunggu</span>') +
+            '</td>' +
+            '<td class="px-3 py-3 text-right">' +
+              '<button type="button" onclick="processCheckIn(\'' + p.bib + '\')" class="px-3 py-1.5 rounded-lg touch-manipulation ' + (isDone ? 'bg-white/10 text-slate-300' : 'bg-emerald-500 text-emerald-950 font-bold') + '">' +
+                (isDone ? 'Detail' : 'Check-In') +
+              '</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      };
+
+      window.startLiveAutoScanner = async function() {
+        if (isLiveScanning || typeof window.Html5Qrcode !== 'function') {
+          if (typeof window.Html5Qrcode !== 'function') {
+            window.showPanitiaToast('Library scanner kamera belum termuat. Gunakan tombol "Buka Kamera Foto" atau input BIB manual.', 'warning');
+          }
+          return;
+        }
+
+        const wrapper = document.getElementById('liveQrReaderWrapper');
+        const statusText = document.getElementById('liveScannerStatusText');
+        const badge = document.getElementById('liveScannerBadge');
+        const btnStart = document.getElementById('btnStartLiveScan');
+        const btnStop = document.getElementById('btnStopLiveScan');
+
+        if (wrapper) wrapper.classList.remove('hidden');
+        if (statusText) {
+          statusText.classList.remove('hidden');
+          statusText.textContent = 'Mengaktifkan kamera untuk auto-scan QR... ⏳';
+        }
+
+        try {
+          if (!liveHtml5QrScanner) {
+            liveHtml5QrScanner = new window.Html5Qrcode('liveQrReader');
+          }
+
+          await liveHtml5QrScanner.start(
+            { facingMode: 'environment' },
+            {
+              fps: 12,
+              qrbox: { width: 220, height: 220 },
+              aspectRatio: 1.333334
+            },
+            function(decodedText) {
+              const cleanCode = String(decodedText || '').trim().toUpperCase();
+              if (!cleanCode) return;
+
+              const now = Date.now();
+              if (cleanCode === lastAutoScannedCode && (now - lastAutoScannedAt) < 3500) {
+                return;
+              }
+              lastAutoScannedCode = cleanCode;
+              lastAutoScannedAt = now;
+
+              if (statusText) statusText.textContent = '⚡ QR Terdeteksi (' + cleanCode + ') — Memproses Check-In otomatis...';
+              window.processCheckIn(cleanCode, true);
+            },
+            function() {}
+          );
+
+          isLiveScanning = true;
+          if (badge) {
+            badge.textContent = 'LIVE AUTO';
+            badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-[10px] font-extrabold animate-pulse';
+          }
+          if (btnStart) btnStart.classList.add('hidden');
+          if (btnStop) btnStop.classList.remove('hidden');
+          if (statusText) statusText.textContent = '✅ Kamera aktif! Arahkan QR Code peserta ke kotak pemindai untuk check-in otomatis.';
+        } catch (err) {
+          if (wrapper) wrapper.classList.add('hidden');
+          if (statusText) statusText.textContent = '⚠️ Izin kamera live dibatasi browser/iframe. Gunakan tombol "Buka Kamera Foto" di bawah.';
+          window.showPanitiaToast('Kamera live tidak dapat dibuka langsung di iframe ini. Gunakan tombol "Buka Kamera Foto" untuk langsung memotret & auto check-in.', 'warning');
+        }
+      };
+
+      window.stopLiveAutoScanner = async function() {
+        const wrapper = document.getElementById('liveQrReaderWrapper');
+        const statusText = document.getElementById('liveScannerStatusText');
+        const badge = document.getElementById('liveScannerBadge');
+        const btnStart = document.getElementById('btnStartLiveScan');
+        const btnStop = document.getElementById('btnStopLiveScan');
+
+        if (liveHtml5QrScanner && isLiveScanning) {
+          try {
+            await liveHtml5QrScanner.stop();
+          } catch (e) {}
+        }
+
+        isLiveScanning = false;
+        if (wrapper) wrapper.classList.add('hidden');
+        if (statusText) statusText.classList.add('hidden');
+        if (badge) {
+          badge.textContent = 'OFF';
+          badge.className = 'px-2.5 py-1 rounded-full bg-white/10 text-slate-300 text-[10px] font-bold';
+        }
+        if (btnStart) btnStart.classList.remove('hidden');
+        if (btnStop) btnStop.classList.add('hidden');
+      };
+
+      window.triggerDirectCamera = function() {
+        const camInput = document.getElementById('nativeCameraCaptureInput');
+        if (!camInput) return;
+        camInput.value = '';
+        camInput.click();
+      };
+
+      window.handleCameraCaptureScan = function(event) {
+        const file = event && event.target && event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const previewBox = document.getElementById('cameraCapturePreviewBox');
+        const previewImg = document.getElementById('cameraCapturePreviewImg');
+        const statusEl = document.getElementById('cameraCaptureStatus');
+
+        if (previewBox) previewBox.classList.remove('hidden');
+        if (statusEl) {
+          statusEl.textContent = 'Memindai QR & memproses check-in otomatis... ⏳';
+          statusEl.className = 'text-[11px] font-bold text-amber-300';
+        }
+
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+          const dataUrl = e.target.result;
+          if (previewImg) previewImg.src = dataUrl;
+
+          try {
+            const decodedText = await decodeQrFromDataUrl(file, dataUrl);
+            if (decodedText) {
+              if (statusEl) {
+                statusEl.textContent = '✅ QR Terbaca (' + decodedText + ') — Auto Check-In!';
+                statusEl.className = 'text-[11px] font-bold text-emerald-300';
+              }
+              window.processCheckIn(decodedText, true);
+            } else {
+              playScanBeep(false);
+              if (statusEl) {
+                statusEl.textContent = '❌ QR tidak terdeteksi pada foto. Silakan foto ulang lebih dekat & fokus.';
+                statusEl.className = 'text-[11px] font-bold text-rose-300';
+              }
+            }
+          } catch (err) {
+            playScanBeep(false);
+            if (statusEl) {
+              statusEl.textContent = '❌ QR tidak terdeteksi pada foto. Silakan foto ulang lebih dekat & fokus.';
+              statusEl.className = 'text-[11px] font-bold text-rose-300';
+            }
+          } finally {
+            event.target.value = '';
+          }
+        };
+        reader.readAsDataURL(file);
+      };
+
+      async function decodeQrFromDataUrl(file, dataUrl) {
+        if (typeof window.Html5Qrcode === 'function') {
+          if (!cameraQrDecoder) {
+            cameraQrDecoder = new window.Html5Qrcode('cameraScanHiddenContainer');
+          }
+          try {
+            const text = await cameraQrDecoder.scanFile(file, true);
+            if (text && String(text).trim()) return String(text).trim();
+          } catch (e) {}
+        }
+
+        if (typeof window.jsQR !== 'function') {
+          return null;
+        }
+
+        const img = await new Promise(function(resolve, reject) {
+          const imageEl = new Image();
+          imageEl.onload = function() { resolve(imageEl); };
+          imageEl.onerror = reject;
+          imageEl.src = dataUrl;
+        });
+
+        const variants = [
+          { cropRatio: 1.0, offsetX: 0, offsetY: 0, angleDeg: 0, contrast: 1.0, threshold: false, maxDim: 1600 },
+          { cropRatio: 1.0, offsetX: 0, offsetY: 0, angleDeg: 0, contrast: 1.65, threshold: false, maxDim: 1600 },
+          { cropRatio: 1.0, offsetX: 0, offsetY: 0, angleDeg: 0, contrast: 2.1, threshold: true, maxDim: 1400 },
+          { cropRatio: 0.75, offsetX: 0, offsetY: 0, angleDeg: 0, contrast: 1.5, threshold: false, maxDim: 1400 },
+          { cropRatio: 0.55, offsetX: 0, offsetY: 0, angleDeg: 0, contrast: 1.9, threshold: true, maxDim: 1200 }
+        ];
+
+        for (let i = 0; i < variants.length; i++) {
+          const decoded = scanImageVariantWithJsQr(img, variants[i]);
+          if (decoded) return decoded;
+        }
+
+        return null;
+      }
+
+      function scanImageVariantWithJsQr(img, opts) {
+        const cfg = opts || {};
+        const cropRatio = typeof cfg.cropRatio === 'number' ? cfg.cropRatio : 1.0;
+        const contrast = typeof cfg.contrast === 'number' ? cfg.contrast : 1.0;
+        const threshold = Boolean(cfg.threshold);
+        const maxDim = typeof cfg.maxDim === 'number' ? cfg.maxDim : 1400;
+
+        const srcW = img.naturalWidth || img.width;
+        const srcH = img.naturalHeight || img.height;
+        if (!srcW || !srcH) return null;
+
+        const cropW = Math.max(64, Math.floor(srcW * cropRatio));
+        const cropH = Math.max(64, Math.floor(srcH * cropRatio));
+        const sx = Math.max(0, Math.floor((srcW - cropW) / 2));
+        const sy = Math.max(0, Math.floor((srcH - cropH) / 2));
+
+        const scale = Math.min(1, maxDim / Math.max(cropW, cropH));
+        const targetW = Math.max(1, Math.floor(cropW * scale));
+        const targetH = Math.max(1, Math.floor(cropH * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return null;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, targetW, targetH);
+        ctx.filter = 'contrast(' + contrast + ') brightness(' + (threshold ? 1.08 : 1.0) + ')';
+        ctx.drawImage(img, sx, sy, cropW, cropH, 0, 0, targetW, targetH);
+        ctx.filter = 'none';
+
+        const imageData = ctx.getImageData(0, 0, targetW, targetH);
+        const data = imageData.data;
+
+        if (threshold) {
+          for (let p = 0; p < data.length; p += 4) {
+            const gray = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+            const val = gray > 135 ? 255 : 0;
+            data[p] = val;
+            data[p + 1] = val;
+            data[p + 2] = val;
+          }
+        }
+
+        const result = window.jsQR(data, targetW, targetH, { inversionAttempts: 'attemptBoth' });
+        return result && result.data ? String(result.data).trim() : null;
+      }
+
+      window.processCheckIn = function(bibCode, fromAutoScan) {
+        const cleanBib = String(bibCode || '').trim().toUpperCase();
+        if (!cleanBib) return;
+        const manualEl = document.getElementById('manualBibInput');
+        if (manualEl) manualEl.value = cleanBib;
+
+        if (!hasGasBackend() || typeof google.script.run.checkInParticipant !== 'function') {
+          window.showPanitiaToast('Tidak terhubung ke server Google Sheets. Pastikan halaman dibuka dari link Web App resmi.', 'error');
+          return;
+        }
+
+        try {
+          google.script.run
+            .withSuccessHandler(function(res) {
+              playScanBeep(Boolean(res && res.success));
+              renderScanResult(res, Boolean(fromAutoScan));
+              if (res && res.success) {
+                window.refreshParticipants();
+                if (fromAutoScan && res.participant) {
+                  window.showPanitiaToast('⚡ Auto Check-In Berhasil: ' + res.participant.nama + ' (BIB: ' + res.participant.bib + ')', 'info');
+                }
+              }
+            })
+            .withFailureHandler(function(err) {
+              playScanBeep(false);
+              const msg = (err && err.message) ? err.message : String(err || 'Gangguan koneksi');
+              renderScanResult({ success: false, message: 'Gagal terhubung ke server: ' + msg }, Boolean(fromAutoScan));
+            })
+            .checkInParticipant(cleanBib);
+        } catch (e) {
+          playScanBeep(false);
+          renderScanResult({ success: false, message: 'Error: ' + e.message }, Boolean(fromAutoScan));
+        }
+      };
+
+      function renderScanResult(res, fromAutoScan) {
+        const panel = document.getElementById('scanResultPanel');
+        if (!panel) return;
+        if (!res || !res.success) {
+          panel.innerHTML =
+            '<div class="p-4 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold">' +
+              '❌ ' + ((res && res.message) || 'Data tidak ditemukan.') +
+            '</div>';
+          return;
+        }
+
+        const p = res.participant;
+        const hasMedis = p.medis && String(p.medis).toLowerCase() !== 'tidak ada' && p.medis !== '-';
+
+        panel.innerHTML =
+          '<div class="text-left space-y-4">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">' +
+              '<div>' +
+                '<span class="px-3 py-1 rounded-full text-xs font-extrabold ' + (res.alreadyCheckedIn ? 'bg-amber-400/20 text-amber-300' : 'bg-emerald-500/25 text-emerald-300') + '">' +
+                  (res.alreadyCheckedIn ? '⚠️ SUDAH CHECK-IN SEBELUMNYA' : (fromAutoScan ? '⚡ AUTO CHECK-IN QR BERHASIL' : '✅ CHECK-IN BERHASIL')) +
+                '</span>' +
+                '<h4 class="text-xl font-extrabold text-white mt-2">' + p.nama + '</h4>' +
+                '<p class="text-xs text-emerald-200/75">BIB: <strong class="text-amber-300">' + p.bib + '</strong> (' + p.namaBib + ') • NIP: <strong>' + (p.nip || '-') + '</strong> • ' + p.gender + ', ' + p.usia + ' Thn</p>' +
+              '</div>' +
+            '</div>' +
+            (hasMedis
+              ? '<div class="p-3 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-bold">🚨 PERHATIAN MEDIS: ' + p.medis + ' | Kontak Darurat: ' + p.darurat + '</div>'
+              : '<div class="text-xs text-emerald-200/80"><strong>Kontak Darurat:</strong> ' + p.darurat + ' • <strong>Medis:</strong> Normal</div>') +
+            '<div class="flex items-center justify-between text-xs pt-2">' +
+              '<span class="text-emerald-200/60">Waktu Check-In: ' + (p.waktuCheckIn || '-') + '</span>' +
+            '</div>' +
+          '</div>';
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        initPanitiaLogo();
+        const pinInput = document.getElementById('panitiaPinInput');
+        if (pinInput) {
+          pinInput.addEventListener('keydown', function(ev) {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              window.verifyPanitiaPin();
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

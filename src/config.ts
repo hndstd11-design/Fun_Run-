@@ -19,7 +19,12 @@ export const LOGO_CANDIDATE_URLS: string[] = [
  * URL Web App Google Apps Script (/exec) yang langsung terhubung tanpa UI pengaturan.
  * Isi lewat GitHub Variable / .env (VITE_GAS_WEBAPP_URL) atau langsung pada nilai fallback di bawah.
  */
-export const GAS_WEBAPP_URL = String(import.meta.env.VITE_GAS_WEBAPP_URL ?? '').trim();
+const DEFAULT_GAS_WEBAPP_URL =
+  'https://script.google.com/macros/s/AKfycbydc4Mwl0EEKf7XLyQmFSNq4PvsnH8AsycaDUpQ2CzIS37uUWqRJ8gFQ8FAtkkpR6sM/exec';
+
+export const GAS_WEBAPP_URL = String(
+  import.meta.env.VITE_GAS_WEBAPP_URL || DEFAULT_GAS_WEBAPP_URL,
+).trim();
 
 export function getGasWebAppUrl(): string {
   return GAS_WEBAPP_URL;

@@ -11539,7 +11539,7 @@ var LOGO_CANDIDATE_URLS = [
 	`https://drive.google.com/uc?export=view&id=${EVENT_CONFIG.logoFileId}`,
 	`https://drive.google.com/thumbnail?id=${EVENT_CONFIG.logoFileId}&sz=w512`
 ];
-var GAS_WEBAPP_URL = String("https://script.google.com/macros/s/AKfycbydc4Mwl0EEKf7XLyQmFSNq4PvsnH8AsycaDUpQ2CzIS37uUWqRJ8gFQ8FAtkkpR6sM/exec").trim();
+var GAS_WEBAPP_URL = String("https://script.google.com/macros/s/AKfycby8_F3u4vBL9Ff-JSluH02B2tAt_bD9r6d2UqwwnHDib7ZxqBKGZ9YBAQnKtsVHbDTb/exec").trim();
 function getGasWebAppUrl() {
 	return GAS_WEBAPP_URL;
 }

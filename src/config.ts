@@ -20,7 +20,7 @@ export const LOGO_CANDIDATE_URLS: string[] = [
  * Isi lewat GitHub Variable / .env (VITE_GAS_WEBAPP_URL) atau langsung pada nilai fallback di bawah.
  */
 const DEFAULT_GAS_WEBAPP_URL =
-  'https://script.google.com/macros/s/AKfycbydc4Mwl0EEKf7XLyQmFSNq4PvsnH8AsycaDUpQ2CzIS37uUWqRJ8gFQ8FAtkkpR6sM/exec';
+  'https://script.google.com/macros/s/AKfycby8_F3u4vBL9Ff-JSluH02B2tAt_bD9r6d2UqwwnHDib7ZxqBKGZ9YBAQnKtsVHbDTb/exec';
 
 export const GAS_WEBAPP_URL = String(
   import.meta.env.VITE_GAS_WEBAPP_URL || DEFAULT_GAS_WEBAPP_URL,

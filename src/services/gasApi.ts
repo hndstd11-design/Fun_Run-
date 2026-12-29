@@ -253,6 +253,25 @@ export async function checkInParticipant(bib: string): Promise<CheckInResponse> 
   });
 }
 
+export async function resendWhatsAppNotification(bib: string): Promise<{
+  success: boolean;
+  waNotification?: {
+    sent: boolean;
+    status: string;
+    phone?: string;
+    qrUrl?: string;
+    driveUrl?: string;
+    message?: string;
+  };
+  message?: string;
+}> {
+  const cleanBib = bib.trim().toUpperCase();
+  return requestGasJsonpFirst('resendWhatsAppNotification', [cleanBib], {
+    action: 'resendwa',
+    bib: cleanBib,
+  });
+}
+
 export async function fetchCompanyLogoDataUrl(fileId?: string): Promise<LogoResponse> {
   const params: Record<string, string> = { action: 'getlogo' };
   if (fileId) params.fileId = fileId;

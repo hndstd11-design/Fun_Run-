@@ -1,4 +1,4 @@
-import { _ as require_react, a as registerParticipant, c as EVENT_CONFIG, d as RefreshCw, f as Lock, g as require_client, h as createLucideIcon, i as fetchRegistrationSummary, l as X, m as CircleCheck, n as checkNipEligibility, o as CompanyLogo, p as Download, r as fetchCompanyLogoDataUrl, s as require_jsx_runtime, t as PanitiaApp, u as TriangleAlert, v as __commonJSMin, y as __toESM } from "./src-D_s2PE_1.js";
+import { _ as createLucideIcon, a as registerParticipant, b as __commonJSMin, c as require_jsx_runtime, d as TriangleAlert, f as RefreshCw, g as CircleCheck, h as Download, i as fetchRegistrationSummary, l as EVENT_CONFIG, m as Lock, n as checkNipEligibility, o as resendWhatsAppNotification, p as MessageCircle, r as fetchCompanyLogoDataUrl, s as CompanyLogo, t as PanitiaApp, u as X, v as require_client, x as __toESM, y as require_react } from "./src-DAnNoXWR.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -2669,6 +2669,13 @@ var import_browser = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((ex
 		return SvgRenderer.render(data, opts);
 	});
 })))(), 1);
+function normalizeWaDigits(raw) {
+	const digits = String(raw || "").replace(/\D/g, "");
+	if (!digits) return "";
+	if (digits.startsWith("0")) return `62${digits.slice(1)}`;
+	if (digits.startsWith("8")) return `62${digits}`;
+	return digits;
+}
 function drawRoundedRect(ctx, x, y, w, h, r) {
 	ctx.beginPath();
 	ctx.moveTo(x + r, y);
@@ -2697,10 +2704,15 @@ function drawFallbackLogo(ctx, x, y, w, h) {
 	ctx.arc(x + w * .72, y + h * .22, w * .11, 0, Math.PI * 2);
 	ctx.fill();
 }
-function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }) {
+function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }) {
 	const qrCanvasRef = import_react.useRef(null);
 	const [qrFailed, setQrFailed] = import_react.useState(false);
+	const [waStatus, setWaStatus] = import_react.useState(ticket.waNotification);
+	const [resendingWa, setResendingWa] = import_react.useState(false);
 	const bibValue = String(ticket.bib || "-");
+	import_react.useEffect(() => {
+		setWaStatus(ticket.waNotification);
+	}, [ticket.bib, ticket.waNotification]);
 	import_react.useEffect(() => {
 		const canvas = qrCanvasRef.current;
 		if (!canvas || !bibValue || bibValue === "-") return;
@@ -2716,6 +2728,44 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }) {
 			setQrFailed(Boolean(err));
 		});
 	}, [bibValue]);
+	const qrUrl = waStatus?.qrUrl || `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(bibValue)}`;
+	const waDigits = normalizeWaDigits(waStatus?.phone || ticket.wa);
+	const waShareMessage = [
+		"*E-TICKET FUN RUN RAMADHAN 2027*",
+		EVENT_CONFIG.theme,
+		"",
+		`Nomor BIB: *${bibValue}*`,
+		`Nama Peserta: *${String(ticket.nama || "-").toUpperCase()}*`,
+		`NIP Karyawan: ${ticket.nip || "-"}`,
+		"",
+		"QR Code Check-In:",
+		qrUrl,
+		"",
+		"Tunjukkan QR Code & Nomor BIB ini kepada panitia saat pengambilan Race Pack."
+	].join("\n");
+	const waShareUrl = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waShareMessage)}` : `https://wa.me/?text=${encodeURIComponent(waShareMessage)}`;
+	const handleResendWa = async () => {
+		if (bibValue === "-" || resendingWa) return;
+		setResendingWa(true);
+		try {
+			const res = await resendWhatsAppNotification(bibValue);
+			if (res.waNotification) setWaStatus(res.waNotification);
+			if (res.success && res.waNotification?.sent) onNotify?.(res.waNotification.message || `Notifikasi WhatsApp berhasil dikirim ulang ke +${res.waNotification.phone || waDigits}.`, "success");
+			else onNotify?.(res.waNotification?.message || res.message || "Gagal mengirim ulang notifikasi WhatsApp.", "warning");
+		} catch (err) {
+			const msg = err instanceof Error ? err.message : "Gagal menghubungi server WhatsApp.";
+			setWaStatus({
+				sent: false,
+				status: "error",
+				phone: waDigits || void 0,
+				qrUrl,
+				message: msg
+			});
+			onNotify?.(msg, "error");
+		} finally {
+			setResendingWa(false);
+		}
+	};
 	const handleDownloadPng = async () => {
 		const canvas = document.createElement("canvas");
 		canvas.width = 440;
@@ -2865,25 +2915,70 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }) {
 					})
 				]
 			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `mb-5 p-4 rounded-2xl border text-left text-xs leading-relaxed ${waStatus?.sent ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-100" : "bg-amber-500/15 border-amber-400/40 text-amber-100"}`,
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-start gap-2.5",
+					children: [waStatus?.sent ? /* @__PURE__ */ import_jsx_runtime.jsx(MessageCircle, {
+						className: "w-4 h-4 text-emerald-300 shrink-0 mt-0.5",
+						"aria-hidden": "true"
+					}) : /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
+						className: "w-4 h-4 text-amber-300 shrink-0 mt-0.5",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: `font-bold ${waStatus?.sent ? "text-emerald-300" : "text-amber-300"}`,
+							children: waStatus?.sent ? "Notifikasi WhatsApp Otomatis Terkirim" : waStatus?.status === "duplicate_skipped" ? "Notifikasi WhatsApp Sebelumnya Dilewati" : "Notifikasi WhatsApp Otomatis Belum Aktif / Tertunda"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "opacity-90",
+							children: waStatus?.sent ? `QR Code & Nomor BIB ${bibValue} telah dikirim ke WhatsApp +${waStatus.phone || waDigits}.` : waStatus?.message || "Gateway WhatsApp otomatis belum aktif. Anda tetap dapat menekan tombol \"Kirim ke WhatsApp\" atau mengunduh E-Ticket PNG di bawah ini."
+						})]
+					})]
+				})
+			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-col sm:flex-row gap-3 justify-center",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-					type: "button",
-					onClick: () => void handleDownloadPng(),
-					className: "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shadow-lg transition cursor-pointer touch-manipulation",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, {
-						className: "w-4 h-4",
-						"aria-hidden": "true"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Unduh E-Ticket (PNG)" })]
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-					type: "button",
-					onClick: onRegisterAnother,
-					className: "inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, {
-						className: "w-4 h-4",
-						"aria-hidden": "true"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Daftarkan Peserta Lain (Maks. 2/NIP)" })]
-				})]
+				className: "grid grid-cols-1 sm:grid-cols-2 gap-3 justify-center",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => void handleDownloadPng(),
+						className: "inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shadow-lg transition cursor-pointer touch-manipulation",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, {
+							className: "w-4 h-4",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Unduh E-Ticket (PNG)" })]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+						href: waShareUrl,
+						target: "_blank",
+						rel: "noopener noreferrer",
+						className: "inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm shadow-lg transition touch-manipulation",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageCircle, {
+							className: "w-4 h-4",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Kirim ke WhatsApp" })]
+					}),
+					bibValue !== "-" && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => void handleResendWa(),
+						disabled: resendingWa,
+						className: "inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation disabled:opacity-60",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, {
+							className: `w-4 h-4 ${resendingWa ? "animate-spin" : ""}`,
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: resendingWa ? "Mengirim Ulang..." : "Kirim Ulang WA" })]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: onRegisterAnother,
+						className: `inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation ${bibValue === "-" ? "sm:col-span-2" : ""}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, {
+							className: "w-4 h-4",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Daftarkan Peserta Lain (Maks. 2/NIP)" })]
+					})
+				]
 			})
 		]
 	});
@@ -3115,7 +3210,8 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 		ticket ? /* @__PURE__ */ import_jsx_runtime.jsx(ETicketCard, {
 			ticket,
 			logoDataUrl,
-			onRegisterAnother: resetForAnotherParticipant
+			onRegisterAnother: resetForAnotherParticipant,
+			onNotify
 		}) : isQuotaClosed ? /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 			className: "glass-modal-closed rounded-3xl p-8 md:p-10 text-center space-y-5",
 			children: [

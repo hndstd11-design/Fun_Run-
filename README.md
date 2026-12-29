@@ -37,3 +37,14 @@ Portal pendaftaran peserta dan dashboard check-in QR panitia untuk **Fun Run Ram
    - Isi di **GitHub Settings > Secrets and variables > Actions** sebagai variable `VITE_GAS_WEBAPP_URL`, **atau**
    - Tempel langsung pada `GAS_WEBAPP_URL` di `src/config.ts`.
 4. Di GitHub **Settings > Pages**, pilih **Source: GitHub Actions**. Push ke branch `main` akan mempublikasikan kedua halaman secara otomatis.
+
+## Notifikasi WhatsApp Otomatis (QR Code + Nomor BIB)
+
+Setelah `google-apps-script/Kode.gs` diperbarui dan di-deploy sebagai **New version**, atur **Script Properties** di editor Google Apps Script (**Project Settings > Script Properties**):
+
+- `WA_TOKEN`: Token API gateway WhatsApp Anda (disimpan aman di sisi server, jangan ditaruh di repo GitHub).
+- `WA_PROVIDER` *(opsional)*: `fonnte` (default), `wablas`, atau `meta`.
+- `WA_DOMAIN` *(opsional)*: Domain server Wablas (mis. `https://solo.wablas.com`) atau Phone Number ID untuk Meta Cloud API.
+
+Untuk uji coba langsung dari editor Apps Script, jalankan fungsi `testWhatsAppSetup('0812xxxx')`. Selama `WA_TOKEN` belum diisi, pendaftaran tetap berjalan normal dan peserta dapat menggunakan tombol **Kirim ke WhatsApp** atau **Unduh E-Ticket (PNG)** pada kartu E-Ticket.
+

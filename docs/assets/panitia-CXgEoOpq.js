@@ -1,4 +1,4 @@
-import { g as require_client, s as require_jsx_runtime, t as PanitiaApp } from "./src-D_s2PE_1.js";
+import { c as require_jsx_runtime, t as PanitiaApp, v as require_client } from "./src-DAnNoXWR.js";
 // src/panitia-main.tsx
 var import_client = require_client();
 var import_jsx_runtime = require_jsx_runtime();

@@ -1,14 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
-import { Download, Plus, CheckCircle2 } from 'lucide-react';
+import { Download, Plus, CheckCircle2, MessageCircle, RefreshCw, AlertTriangle } from 'lucide-react';
 import { CompanyLogo } from './CompanyLogo';
 import { EVENT_CONFIG } from '../config';
-import type { RegisterResponse } from '../types';
+import { resendWhatsAppNotification } from '../services/gasApi';
+import type { RegisterResponse, ToastType, WhatsAppNotificationResult } from '../types';
 
 interface ETicketCardProps {
   ticket: RegisterResponse;
   logoDataUrl?: string | null;
   onRegisterAnother: () => void;
+  onNotify?: (message: string, type: ToastType) => void;
+}
+
+function normalizeWaDigits(raw?: string): string {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('0')) return `62${digits.slice(1)}`;
+  if (digits.startsWith('8')) return `62${digits}`;
+  return digits;
 }
 
 function drawRoundedRect(
@@ -49,11 +59,19 @@ function drawFallbackLogo(ctx: CanvasRenderingContext2D, x: number, y: number, w
   ctx.fill();
 }
 
-export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }: ETicketCardProps) {
+export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }: ETicketCardProps) {
   const qrCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [qrFailed, setQrFailed] = useState(false);
+  const [waStatus, setWaStatus] = useState<WhatsAppNotificationResult | undefined>(
+    ticket.waNotification,
+  );
+  const [resendingWa, setResendingWa] = useState(false);
 
   const bibValue = String(ticket.bib || '-');
+
+  useEffect(() => {
+    setWaStatus(ticket.waNotification);
+  }, [ticket.bib, ticket.waNotification]);
 
   useEffect(() => {
     const canvas = qrCanvasRef.current;
@@ -76,6 +94,63 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }: ETicketC
       },
     );
   }, [bibValue]);
+
+  const qrUrl =
+    waStatus?.qrUrl ||
+    `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(bibValue)}`;
+
+  const waDigits = normalizeWaDigits(waStatus?.phone || ticket.wa);
+  const waShareMessage = [
+    '*E-TICKET FUN RUN RAMADHAN 2027*',
+    EVENT_CONFIG.theme,
+    '',
+    `Nomor BIB: *${bibValue}*`,
+    `Nama Peserta: *${String(ticket.nama || '-').toUpperCase()}*`,
+    `NIP Karyawan: ${ticket.nip || '-'}`,
+    '',
+    'QR Code Check-In:',
+    qrUrl,
+    '',
+    'Tunjukkan QR Code & Nomor BIB ini kepada panitia saat pengambilan Race Pack.',
+  ].join('\n');
+
+  const waShareUrl = waDigits
+    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waShareMessage)}`
+    : `https://wa.me/?text=${encodeURIComponent(waShareMessage)}`;
+
+  const handleResendWa = async () => {
+    if (bibValue === '-' || resendingWa) return;
+    setResendingWa(true);
+    try {
+      const res = await resendWhatsAppNotification(bibValue);
+      if (res.waNotification) {
+        setWaStatus(res.waNotification);
+      }
+      if (res.success && res.waNotification?.sent) {
+        onNotify?.(
+          res.waNotification.message || `Notifikasi WhatsApp berhasil dikirim ulang ke +${res.waNotification.phone || waDigits}.`,
+          'success',
+        );
+      } else {
+        onNotify?.(
+          res.waNotification?.message || res.message || 'Gagal mengirim ulang notifikasi WhatsApp.',
+          'warning',
+        );
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Gagal menghubungi server WhatsApp.';
+      setWaStatus({
+        sent: false,
+        status: 'error',
+        phone: waDigits || undefined,
+        qrUrl,
+        message: msg,
+      });
+      onNotify?.(msg, 'error');
+    } finally {
+      setResendingWa(false);
+    }
+  };
 
   const handleDownloadPng = async () => {
     const canvas = document.createElement('canvas');
@@ -211,19 +286,76 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother }: ETicketC
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3 justify-center">
+      {/* Status Notifikasi WhatsApp */}
+      <div
+        className={`mb-5 p-4 rounded-2xl border text-left text-xs leading-relaxed ${
+          waStatus?.sent
+            ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-100'
+            : 'bg-amber-500/15 border-amber-400/40 text-amber-100'
+        }`}
+      >
+        <div className="flex items-start gap-2.5">
+          {waStatus?.sent ? (
+            <MessageCircle className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" aria-hidden="true" />
+          ) : (
+            <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" aria-hidden="true" />
+          )}
+          <div className="space-y-1">
+            <p className={`font-bold ${waStatus?.sent ? 'text-emerald-300' : 'text-amber-300'}`}>
+              {waStatus?.sent
+                ? 'Notifikasi WhatsApp Otomatis Terkirim'
+                : waStatus?.status === 'duplicate_skipped'
+                  ? 'Notifikasi WhatsApp Sebelumnya Dilewati'
+                  : 'Notifikasi WhatsApp Otomatis Belum Aktif / Tertunda'}
+            </p>
+            <p className="opacity-90">
+              {waStatus?.sent
+                ? `QR Code & Nomor BIB ${bibValue} telah dikirim ke WhatsApp +${waStatus.phone || waDigits}.`
+                : waStatus?.message ||
+                  'Gateway WhatsApp otomatis belum aktif. Anda tetap dapat menekan tombol "Kirim ke WhatsApp" atau mengunduh E-Ticket PNG di bawah ini.'}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 justify-center">
         <button
           type="button"
           onClick={() => void handleDownloadPng()}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shadow-lg transition cursor-pointer touch-manipulation"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shadow-lg transition cursor-pointer touch-manipulation"
         >
           <Download className="w-4 h-4" aria-hidden="true" />
           <span>Unduh E-Ticket (PNG)</span>
         </button>
+
+        <a
+          href={waShareUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm shadow-lg transition touch-manipulation"
+        >
+          <MessageCircle className="w-4 h-4" aria-hidden="true" />
+          <span>Kirim ke WhatsApp</span>
+        </a>
+
+        {bibValue !== '-' && (
+          <button
+            type="button"
+            onClick={() => void handleResendWa()}
+            disabled={resendingWa}
+            className="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation disabled:opacity-60"
+          >
+            <RefreshCw className={`w-4 h-4 ${resendingWa ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <span>{resendingWa ? 'Mengirim Ulang...' : 'Kirim Ulang WA'}</span>
+          </button>
+        )}
+
         <button
           type="button"
           onClick={onRegisterAnother}
-          className="inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation"
+          className={`inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation ${
+            bibValue === '-' ? 'sm:col-span-2' : ''
+          }`}
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
           <span>Daftarkan Peserta Lain (Maks. 2/NIP)</span>

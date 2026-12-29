@@ -46,6 +46,15 @@ export interface RegisterPayload {
   medis: string;
 }
 
+export interface WhatsAppNotificationResult {
+  sent: boolean;
+  status: string;
+  phone?: string;
+  qrUrl?: string;
+  driveUrl?: string;
+  message?: string;
+}
+
 export interface RegisterResponse {
   success: boolean;
   duplicatePrevented?: boolean;
@@ -53,10 +62,12 @@ export interface RegisterResponse {
   nip?: string;
   nama?: string;
   namaBib?: string;
+  wa?: string;
   kategori?: string;
   jersey?: string;
   ktpUrl?: string;
   tanggalDaftar?: string;
+  waNotification?: WhatsAppNotificationResult;
   message?: string;
 }
 

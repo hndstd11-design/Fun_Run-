@@ -29,6 +29,7 @@ const SPREADSHEET_ID = '1TFSy5crjYzA2UXdSoB1U1lR-jSCDfPP1eCnJ8R2fBr8';
 const SHEET_NAME = 'Data_Peserta';
 const EMPLOYEE_SHEET_NAME = 'Daftar_Karyawan';
 const KTP_FOLDER_NAME = 'KTP_Peserta_FunRun_2027';
+const QR_FOLDER_NAME = 'QR_ETicket_FunRun_2027';
 const COMPANY_LOGO_FILE_ID = '1VDKMvo8RxAwy2pILzdkZM2s3oIYDXXPp';
 
 const MAX_TOTAL_QUOTA = 200; // Total kuota seluruh peserta
@@ -224,8 +225,12 @@ function doGet(e) {
     }
   }
 
+  if (action === 'resendwa') {
+    return buildApiResponse(resendWhatsAppNotification(params.bib), cb);
+  }
+
   // Fallback jika dibuka langsung di browser tanpa parameter action
-  const page = params.page ? String(params.page).toLowerCase() : '';
+  const page = params.page ? String(params.page).toLowerCase() : 'peserta';
   if (page === 'panitia') {
     try {
       return HtmlService.createHtmlOutputFromFile('Panitia')
@@ -233,14 +238,14 @@ function doGet(e) {
         .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
         .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=5');
     } catch (e) {}
-  } else if (page === 'peserta') {
-    try {
-      return HtmlService.createHtmlOutputFromFile('Peserta')
-        .setTitle('Pendaftaran Peserta — Fun Run Ramadhan 2027')
-        .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
-        .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=5');
-    } catch (e) {}
   }
+
+  try {
+    return HtmlService.createHtmlOutputFromFile('Peserta')
+      .setTitle('Pendaftaran Peserta — Fun Run Ramadhan 2027')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=5');
+  } catch (e) {}
 
   return buildApiResponse({
     success: true,
@@ -274,6 +279,8 @@ function doPost(e) {
       result = getCompanyLogoDataUrl(body.fileId);
     } else if (action === 'verifypin') {
       result = verifyPanitiaPinServer(body.pin);
+    } else if (action === 'resendwa') {
+      result = resendWhatsAppNotification(body.bib);
     } else {
       result = registerParticipant(body.payload || body);
     }
@@ -770,7 +777,15 @@ function registerParticipant(payload) {
           kategori: String(data[d][11] || 'Fun Run').trim(),
           jersey: String(data[d][12] || '-').trim(),
           ktpUrl: String(data[d][15] || '').trim(),
-          tanggalDaftar: String(data[d][2] || '').trim()
+          wa: String(data[d][9] || '').replace(/^'/, '').trim(),
+          tanggalDaftar: String(data[d][2] || '').trim(),
+          waNotification: {
+            sent: false,
+            status: 'duplicate_skipped',
+            phone: normalizeWhatsAppNumber(data[d][9]),
+            qrUrl: buildQrImageUrl(String(data[d][1] || '').trim()),
+            message: 'Peserta sudah terdaftar sebelumnya. Gunakan tombol Kirim Ulang WA bila diperlukan.'
+          }
         };
       }
     }
@@ -840,16 +855,39 @@ function registerParticipant(payload) {
     sheet.getRange(targetRow, 1, 1, 18).setValues([rowValues]);
     SpreadsheetApp.flush();
 
+    const cleanWa = String(payload.wa || '').replace(/^'/, '').trim();
+    let waNotification;
+    try {
+      waNotification = sendWhatsAppTicketNotification({
+        bib: assignedBib,
+        nip: cleanNip,
+        nama: payload.nama.trim(),
+        namaBib: namaBibFinal,
+        wa: cleanWa,
+        tanggalDaftar: todayStr
+      });
+    } catch (waErr) {
+      waNotification = {
+        sent: false,
+        status: 'error',
+        phone: normalizeWhatsAppNumber(cleanWa),
+        qrUrl: buildQrImageUrl(assignedBib),
+        message: 'Notifikasi WA gagal dikirim: ' + waErr.message
+      };
+    }
+
     return {
       success: true,
       bib: assignedBib,
       nip: cleanNip,
       nama: payload.nama.trim(),
       namaBib: namaBibFinal,
+      wa: cleanWa,
       kategori: kategoriFinal,
       jersey: jerseyFinal,
       ktpUrl: ktpDriveUrl,
-      tanggalDaftar: todayStr
+      tanggalDaftar: todayStr,
+      waNotification: waNotification
     };
   } catch (err) {
     return {
@@ -964,3 +1002,285 @@ function checkInParticipant(bibCode) {
     }
   }
 }
+
+/* =====================================================================
+ * NOTIFIKASI WHATSAPP OTOMATIS (QR CODE + NOMOR BIB)
+ * ---------------------------------------------------------------------
+ * Cara mengaktifkan pengiriman otomatis ke WhatsApp peserta:
+ * 1. Buka Apps Script > Project Settings (ikon gerigi) > Script Properties.
+ * 2. Tambahkan properti berikut:
+ *    - WA_TOKEN    : Token API dari gateway WhatsApp Anda (WAJIB)
+ *    - WA_PROVIDER : 'fonnte' (default) | 'wablas' | 'meta'
+ *    - WA_DOMAIN   : Opsional:
+ *                    • Wablas -> contoh: https://pati.wablas.com
+ *                    • Meta   -> Phone Number ID WhatsApp Cloud API
+ * 3. Jalankan fungsi testWhatsAppSetup('0812xxxx') untuk uji kirim.
+ * ===================================================================== */
+
+/**
+ * Normalisasi nomor HP Indonesia menjadi format internasional (628xxxx).
+ */
+function normalizeWhatsAppNumber(rawWa) {
+  let digits = String(rawWa || '').replace(/\D+/g, '');
+  if (!digits) return '';
+  if (digits.indexOf('0') === 0) {
+    digits = '62' + digits.substring(1);
+  } else if (digits.indexOf('8') === 0) {
+    digits = '62' + digits;
+  }
+  return digits;
+}
+
+/**
+ * URL gambar QR Code publik berbasis PNG (berisi Nomor BIB peserta).
+ */
+function buildQrImageUrl(bibCode) {
+  const cleanBib = String(bibCode || '').trim().toUpperCase();
+  return 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=' + encodeURIComponent(cleanBib);
+}
+
+/**
+ * Mengambil atau membuat folder arsip QR Code E-Ticket di Google Drive.
+ */
+function getOrCreateQrFolder() {
+  const folders = DriveApp.getFoldersByName(QR_FOLDER_NAME);
+  if (folders.hasNext()) {
+    return folders.next();
+  }
+  return DriveApp.createFolder(QR_FOLDER_NAME);
+}
+
+/**
+ * Menyimpan salinan gambar PNG QR Code peserta ke Google Drive (aman jika gagal).
+ */
+function saveQrImageToDrive(bibCode, namaPeserta, qrImageUrl) {
+  try {
+    const resp = UrlFetchApp.fetch(qrImageUrl, { muteHttpExceptions: true });
+    if (resp.getResponseCode() !== 200) return '';
+    const blob = resp.getBlob();
+    const safeName = String(namaPeserta || 'Peserta').replace(/[^a-zA-Z0-9 _-]/g, '').trim();
+    const fileName = 'QR_' + String(bibCode || '').trim() + '_' + safeName + '.png';
+    blob.setName(fileName);
+    const folder = getOrCreateQrFolder();
+    const file = folder.createFile(blob);
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    return file.getUrl();
+  } catch (err) {
+    return '';
+  }
+}
+
+/**
+ * Menyusun isi pesan notifikasi WhatsApp lengkap untuk peserta.
+ */
+function buildWhatsAppTicketMessage(ticket) {
+  return [
+    '✅ *PENDAFTARAN BERHASIL — FUN RUN RAMADHAN 2027*',
+    '_Berlari Menjemput Berkah, Melangkah Menuju Ramadhan_',
+    '',
+    'Halo *' + String(ticket.nama || '').trim().toUpperCase() + '*,',
+    'Terima kasih telah mendaftar! Data Anda sudah tercatat di sistem kami.',
+    '',
+    '🎫 *Nomor BIB:* ' + String(ticket.bib || '-'),
+    '🏷️ *Nama di BIB:* ' + String(ticket.namaBib || '-'),
+    '🪪 *NIP Karyawan:* ' + String(ticket.nip || '-'),
+    '📅 *Tanggal Daftar:* ' + String(ticket.tanggalDaftar || '-'),
+    '',
+    'Tunjukkan *QR Code* pada pesan ini kepada panitia saat pengambilan Race Pack.',
+    'Simpan pesan ini sebagai bukti registrasi resmi Anda.'
+  ].join('\n');
+}
+
+/**
+ * Mengirim notifikasi WhatsApp otomatis beserta gambar QR Code dan Nomor BIB
+ * melalui gateway yang dikonfigurasi di Script Properties.
+ */
+function sendWhatsAppTicketNotification(ticket) {
+  const phone = normalizeWhatsAppNumber(ticket && ticket.wa);
+  const bib = String((ticket && ticket.bib) || '').trim();
+  const qrUrl = buildQrImageUrl(bib);
+
+  if (!phone || !bib) {
+    return {
+      sent: false,
+      status: 'invalid_phone',
+      phone: phone,
+      qrUrl: qrUrl,
+      message: 'Nomor WhatsApp atau Nomor BIB tidak valid.'
+    };
+  }
+
+  const driveUrl = saveQrImageToDrive(bib, ticket.nama, qrUrl);
+  const props = PropertiesService.getScriptProperties();
+  const token = String(props.getProperty('WA_TOKEN') || '').trim();
+  const provider = String(props.getProperty('WA_PROVIDER') || 'fonnte').trim().toLowerCase();
+  const domain = String(props.getProperty('WA_DOMAIN') || '').trim();
+  const caption = buildWhatsAppTicketMessage(ticket);
+
+  if (!token) {
+    return {
+      sent: false,
+      status: 'not_configured',
+      phone: phone,
+      qrUrl: qrUrl,
+      driveUrl: driveUrl,
+      message: 'Token WA_TOKEN belum dikonfigurasi di Script Properties Apps Script.'
+    };
+  }
+
+  try {
+    let response;
+    if (provider === 'wablas') {
+      const baseUrl = (domain || 'https://pati.wablas.com').replace(/\/+$/, '');
+      response = UrlFetchApp.fetch(baseUrl + '/api/send-image', {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { Authorization: token },
+        payload: JSON.stringify({
+          phone: phone,
+          image: qrUrl,
+          caption: caption
+        }),
+        muteHttpExceptions: true
+      });
+    } else if (provider === 'meta') {
+      if (!domain) {
+        return {
+          sent: false,
+          status: 'missing_phone_id',
+          phone: phone,
+          qrUrl: qrUrl,
+          driveUrl: driveUrl,
+          message: 'WA_DOMAIN (Phone Number ID Meta) belum diisi di Script Properties.'
+        };
+      }
+      response = UrlFetchApp.fetch('https://graph.facebook.com/v20.0/' + encodeURIComponent(domain) + '/messages', {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { Authorization: 'Bearer ' + token },
+        payload: JSON.stringify({
+          messaging_product: 'whatsapp',
+          to: phone,
+          type: 'image',
+          image: {
+            link: qrUrl,
+            caption: caption
+          }
+        }),
+        muteHttpExceptions: true
+      });
+    } else {
+      // Default: Fonnte (https://fonnte.com)
+      response = UrlFetchApp.fetch('https://api.fonnte.com/send', {
+        method: 'post',
+        headers: { Authorization: token },
+        payload: {
+          target: phone,
+          message: caption,
+          url: qrUrl,
+          filename: 'QR_' + bib + '.png',
+          countryCode: '62'
+        },
+        muteHttpExceptions: true
+      });
+    }
+
+    const code = response.getResponseCode();
+    const rawBody = response.getContentText() || '';
+    let parsed = null;
+    try {
+      parsed = JSON.parse(rawBody);
+    } catch (parseErr) {}
+
+    const okHttp = code >= 200 && code < 300;
+    const providerOk = parsed && typeof parsed.status === 'boolean' ? parsed.status : okHttp;
+
+    if (okHttp && providerOk) {
+      return {
+        sent: true,
+        status: 'sent',
+        phone: phone,
+        qrUrl: qrUrl,
+        driveUrl: driveUrl,
+        message: 'Notifikasi WhatsApp berhasil dikirim ke +' + phone
+      };
+    }
+
+    return {
+      sent: false,
+      status: 'gateway_error',
+      phone: phone,
+      qrUrl: qrUrl,
+      driveUrl: driveUrl,
+      message: (parsed && (parsed.reason || parsed.message)) || ('Gateway merespons HTTP ' + code)
+    };
+  } catch (err) {
+    return {
+      sent: false,
+      status: 'error',
+      phone: phone,
+      qrUrl: qrUrl,
+      driveUrl: driveUrl,
+      message: 'Gagal menghubungi gateway WhatsApp: ' + err.message
+    };
+  }
+}
+
+/**
+ * Mengirim ulang notifikasi WhatsApp (QR + BIB) berdasarkan Nomor BIB peserta.
+ */
+function resendWhatsAppNotification(bibCode) {
+  try {
+    const cleanBib = String(bibCode || '').replace(/^['`"]+/, '').trim().toUpperCase();
+    if (!cleanBib) {
+      return { success: false, message: 'Nomor BIB tidak boleh kosong.' };
+    }
+
+    const participants = getParticipants();
+    const found = participants.find(function(p) {
+      return String(p.bib || '').replace(/^['`"]+/, '').trim().toUpperCase() === cleanBib;
+    });
+
+    if (!found) {
+      return { success: false, message: 'Nomor BIB "' + cleanBib + '" tidak ditemukan.' };
+    }
+
+    const waResult = sendWhatsAppTicketNotification({
+      bib: found.bib,
+      nip: found.nip,
+      nama: found.nama,
+      namaBib: found.namaBib,
+      wa: found.wa,
+      tanggalDaftar: found.tanggalDaftar
+    });
+
+    return {
+      success: Boolean(waResult && waResult.sent),
+      waNotification: waResult,
+      message: waResult.message
+    };
+  } catch (err) {
+    return {
+      success: false,
+      message: 'Gagal mengirim ulang WhatsApp: ' + err.message
+    };
+  }
+}
+
+/**
+ * Fungsi uji cepat dari editor Apps Script.
+ * Contoh: jalankan testWhatsAppSetup('081234567890')
+ */
+function testWhatsAppSetup(targetWa) {
+  const result = sendWhatsAppTicketNotification({
+    bib: '10001',
+    nip: 'TEST',
+    nama: 'PESERTA UJI COBA',
+    namaBib: 'UJI COBA',
+    wa: targetWa || '081234567890',
+    tanggalDaftar: Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd')
+  });
+  Logger.log(JSON.stringify(result, null, 2));
+  return result;
+}
+

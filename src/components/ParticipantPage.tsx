@@ -306,6 +306,7 @@ export function ParticipantPage({
           ticket={ticket}
           logoDataUrl={logoDataUrl}
           onRegisterAnother={resetForAnotherParticipant}
+          onNotify={onNotify}
         />
       ) : isQuotaClosed ? (
         <section className="glass-modal-closed rounded-3xl p-8 md:p-10 text-center space-y-5">

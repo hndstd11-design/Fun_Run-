@@ -11410,6 +11410,16 @@ var Lock = createLucideIcon("lock", [["rect", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var MessageCircle = createLucideIcon("message-circle", [["path", {
+	d: "M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719",
+	key: "1sd12s"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var RefreshCw = createLucideIcon("refresh-cw", [
 	["path", {
 		d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
@@ -11821,6 +11831,13 @@ async function checkInParticipant(bib) {
 	const cleanBib = bib.trim().toUpperCase();
 	return requestGasJsonpFirst("checkInParticipant", [cleanBib], {
 		action: "checkin",
+		bib: cleanBib
+	});
+}
+async function resendWhatsAppNotification(bib) {
+	const cleanBib = bib.trim().toUpperCase();
+	return requestGasJsonpFirst("resendWhatsAppNotification", [cleanBib], {
+		action: "resendwa",
 		bib: cleanBib
 	});
 }
@@ -51642,6 +51659,7 @@ function PanitiaPage({ logoDataUrl, onNotify, toast, onCloseToast }) {
 	const [searchQuery, setSearchQuery] = import_react.useState("");
 	const [statusFilter, setStatusFilter] = import_react.useState("all");
 	const [checkingIn, setCheckingIn] = import_react.useState(false);
+	const [resendingWa, setResendingWa] = import_react.useState(false);
 	const [scanResult, setScanResult] = import_react.useState(null);
 	const [lastFromAuto, setLastFromAuto] = import_react.useState(false);
 	const loadParticipants = import_react.useCallback(async () => {
@@ -51700,6 +51718,20 @@ function PanitiaPage({ logoDataUrl, onNotify, toast, onCloseToast }) {
 			onNotify(msg, "error");
 		} finally {
 			setCheckingIn(false);
+		}
+	};
+	const handleResendWa = async (bibCode) => {
+		const clean = bibCode.trim().toUpperCase();
+		if (!clean || resendingWa) return;
+		setResendingWa(true);
+		try {
+			const res = await resendWhatsAppNotification(clean);
+			if (res.success && res.waNotification?.sent) onNotify(res.waNotification.message || `QR Code & BIB ${clean} berhasil dikirim ulang ke WhatsApp peserta.`, "success");
+			else onNotify(res.waNotification?.message || res.message || `Gagal mengirim ulang WhatsApp untuk BIB ${clean}.`, "warning");
+		} catch (err) {
+			onNotify(err instanceof Error ? err.message : "Gagal menghubungi server WhatsApp.", "error");
+		} finally {
+			setResendingWa(false);
 		}
 	};
 	const handleCopyParticipantLink = async () => {
@@ -52082,12 +52114,21 @@ function PanitiaPage({ logoDataUrl, onNotify, toast, onCloseToast }) {
 										" Normal"
 									]
 								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "flex items-center justify-between text-xs pt-2",
-									children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-center justify-between gap-3 text-xs pt-2 border-t border-white/10",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "text-emerald-200/60 tabular-nums",
 										children: ["Waktu Check-In: ", scanResult.participant.waktuCheckIn || "-"]
-									})
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => void handleResendWa(scanResult.participant.bib),
+										disabled: resendingWa,
+										className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs transition cursor-pointer touch-manipulation disabled:opacity-60",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(MessageCircle, {
+											className: "w-3.5 h-3.5",
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: resendingWa ? "Mengirim WA..." : "Kirim Ulang WA (QR + BIB)" })]
+									})]
 								})
 							]
 						})] })
@@ -52303,4 +52344,4 @@ function PanitiaApp() {
 		})]
 	});
 }
-export { require_react as _, registerParticipant as a, EVENT_CONFIG as c, RefreshCw as d, Lock as f, require_client as g, createLucideIcon as h, fetchRegistrationSummary as i, X as l, CircleCheck as m, checkNipEligibility as n, CompanyLogo as o, Download as p, fetchCompanyLogoDataUrl as r, require_jsx_runtime as s, PanitiaApp as t, TriangleAlert as u, __commonJSMin as v, __toESM as y };
+export { createLucideIcon as _, registerParticipant as a, __commonJSMin as b, require_jsx_runtime as c, TriangleAlert as d, RefreshCw as f, CircleCheck as g, Download as h, fetchRegistrationSummary as i, EVENT_CONFIG as l, Lock as m, checkNipEligibility as n, resendWhatsAppNotification as o, MessageCircle as p, fetchCompanyLogoDataUrl as r, CompanyLogo as s, PanitiaApp as t, X as u, require_client as v, __toESM as x, require_react as y };

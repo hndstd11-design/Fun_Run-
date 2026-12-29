@@ -10,6 +10,7 @@ import {
   XCircle,
   X,
   Download,
+  MessageCircle,
 } from 'lucide-react';
 import { CompanyLogo } from './CompanyLogo';
 import { QrScannerPanel } from './QrScannerPanel';
@@ -17,6 +18,7 @@ import { EVENT_CONFIG, getPesertaPageUrl } from '../config';
 import {
   checkInParticipant,
   fetchParticipants,
+  resendWhatsAppNotification,
   verifyPanitiaPin,
 } from '../services/gasApi';
 import type { CheckInResponse, Participant, ToastMessage, ToastType } from '../types';
@@ -66,6 +68,7 @@ export function PanitiaPage({
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
 
   const [checkingIn, setCheckingIn] = useState(false);
+  const [resendingWa, setResendingWa] = useState(false);
   const [scanResult, setScanResult] = useState<CheckInResponse | null>(null);
   const [lastFromAuto, setLastFromAuto] = useState(false);
 
@@ -139,6 +142,31 @@ export function PanitiaPage({
       onNotify(msg, 'error');
     } finally {
       setCheckingIn(false);
+    }
+  };
+
+  const handleResendWa = async (bibCode: string) => {
+    const clean = bibCode.trim().toUpperCase();
+    if (!clean || resendingWa) return;
+    setResendingWa(true);
+    try {
+      const res = await resendWhatsAppNotification(clean);
+      if (res.success && res.waNotification?.sent) {
+        onNotify(
+          res.waNotification.message || `QR Code & BIB ${clean} berhasil dikirim ulang ke WhatsApp peserta.`,
+          'success',
+        );
+      } else {
+        onNotify(
+          res.waNotification?.message || res.message || `Gagal mengirim ulang WhatsApp untuk BIB ${clean}.`,
+          'warning',
+        );
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Gagal menghubungi server WhatsApp.';
+      onNotify(msg, 'error');
+    } finally {
+      setResendingWa(false);
     }
   };
 
@@ -451,10 +479,19 @@ export function PanitiaPage({
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between text-xs pt-2">
+                    <div className="flex flex-wrap items-center justify-between gap-3 text-xs pt-2 border-t border-white/10">
                       <span className="text-emerald-200/60 tabular-nums">
                         Waktu Check-In: {scanResult.participant.waktuCheckIn || '-'}
                       </span>
+                      <button
+                        type="button"
+                        onClick={() => void handleResendWa(scanResult.participant!.bib)}
+                        disabled={resendingWa}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs transition cursor-pointer touch-manipulation disabled:opacity-60"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{resendingWa ? 'Mengirim WA...' : 'Kirim Ulang WA (QR + BIB)'}</span>
+                      </button>
                     </div>
                   </div>
                 )}

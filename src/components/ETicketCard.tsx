@@ -306,13 +306,13 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }
                 ? 'Notifikasi WhatsApp Otomatis Terkirim'
                 : waStatus?.status === 'duplicate_skipped'
                   ? 'Notifikasi WhatsApp Sebelumnya Dilewati'
-                  : 'Notifikasi WhatsApp Otomatis Belum Aktif / Tertunda'}
+                  : 'Notifikasi WhatsApp Otomatis Belum Terkirim'}
             </p>
             <p className="opacity-90">
               {waStatus?.sent
-                ? `QR Code & Nomor BIB ${bibValue} telah dikirim ke WhatsApp +${waStatus.phone || waDigits}.`
+                ? `QR Code & Nomor BIB ${bibValue} sudah dikirim otomatis ke WhatsApp +${waStatus.phone || waDigits} tanpa perlu klik manual.`
                 : waStatus?.message ||
-                  'Gateway WhatsApp otomatis belum aktif. Anda tetap dapat menekan tombol "Kirim ke WhatsApp" atau mengunduh E-Ticket PNG di bawah ini.'}
+                  'Gateway WhatsApp otomatis belum merespons. Anda dapat menekan "Kirim Ulang WA", "Kirim ke WhatsApp", atau mengunduh E-Ticket PNG di bawah ini.'}
             </p>
           </div>
         </div>
@@ -328,15 +328,17 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }
           <span>Unduh E-Ticket (PNG)</span>
         </button>
 
-        <a
-          href={waShareUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm shadow-lg transition touch-manipulation"
-        >
-          <MessageCircle className="w-4 h-4" aria-hidden="true" />
-          <span>Kirim ke WhatsApp</span>
-        </a>
+        {!waStatus?.sent && (
+          <a
+            href={waShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm shadow-lg transition touch-manipulation"
+          >
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+            <span>Kirim ke WhatsApp</span>
+          </a>
+        )}
 
         {bibValue !== '-' && (
           <button
@@ -354,7 +356,7 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }
           type="button"
           onClick={onRegisterAnother}
           className={`inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation ${
-            bibValue === '-' ? 'sm:col-span-2' : ''
+            waStatus?.sent || bibValue === '-' ? 'sm:col-span-2' : ''
           }`}
         >
           <Plus className="w-4 h-4" aria-hidden="true" />

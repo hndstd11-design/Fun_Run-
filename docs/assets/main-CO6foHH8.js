@@ -1,4 +1,4 @@
-import { _ as createLucideIcon, a as registerParticipant, b as __commonJSMin, c as require_jsx_runtime, d as TriangleAlert, f as RefreshCw, g as CircleCheck, h as Download, i as fetchRegistrationSummary, l as EVENT_CONFIG, m as Lock, n as checkNipEligibility, o as resendWhatsAppNotification, p as MessageCircle, r as fetchCompanyLogoDataUrl, s as CompanyLogo, t as PanitiaApp, u as X, v as require_client, x as __toESM, y as require_react } from "./src-DAnNoXWR.js";
+import { _ as createLucideIcon, a as registerParticipant, b as __commonJSMin, c as require_jsx_runtime, d as TriangleAlert, f as RefreshCw, g as CircleCheck, h as Download, i as fetchRegistrationSummary, l as EVENT_CONFIG, m as Lock, n as checkNipEligibility, o as resendWhatsAppNotification, p as MessageCircle, r as fetchCompanyLogoDataUrl, s as CompanyLogo, t as PanitiaApp, u as X, v as require_client, x as __toESM, y as require_react } from "./src-BuUC3Wf8.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -2929,10 +2929,10 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }) {
 						className: "space-y-1",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: `font-bold ${waStatus?.sent ? "text-emerald-300" : "text-amber-300"}`,
-							children: waStatus?.sent ? "Notifikasi WhatsApp Otomatis Terkirim" : waStatus?.status === "duplicate_skipped" ? "Notifikasi WhatsApp Sebelumnya Dilewati" : "Notifikasi WhatsApp Otomatis Belum Aktif / Tertunda"
+							children: waStatus?.sent ? "Notifikasi WhatsApp Otomatis Terkirim" : waStatus?.status === "duplicate_skipped" ? "Notifikasi WhatsApp Sebelumnya Dilewati" : "Notifikasi WhatsApp Otomatis Belum Terkirim"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "opacity-90",
-							children: waStatus?.sent ? `QR Code & Nomor BIB ${bibValue} telah dikirim ke WhatsApp +${waStatus.phone || waDigits}.` : waStatus?.message || "Gateway WhatsApp otomatis belum aktif. Anda tetap dapat menekan tombol \"Kirim ke WhatsApp\" atau mengunduh E-Ticket PNG di bawah ini."
+							children: waStatus?.sent ? `QR Code & Nomor BIB ${bibValue} sudah dikirim otomatis ke WhatsApp +${waStatus.phone || waDigits} tanpa perlu klik manual.` : waStatus?.message || "Gateway WhatsApp otomatis belum merespons. Anda dapat menekan \"Kirim Ulang WA\", \"Kirim ke WhatsApp\", atau mengunduh E-Ticket PNG di bawah ini."
 						})]
 					})]
 				})
@@ -2949,7 +2949,7 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }) {
 							"aria-hidden": "true"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Unduh E-Ticket (PNG)" })]
 					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+					!waStatus?.sent && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 						href: waShareUrl,
 						target: "_blank",
 						rel: "noopener noreferrer",
@@ -2972,7 +2972,7 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }) {
 					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 						type: "button",
 						onClick: onRegisterAnother,
-						className: `inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation ${bibValue === "-" ? "sm:col-span-2" : ""}`,
+						className: `inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition cursor-pointer touch-manipulation ${waStatus?.sent || bibValue === "-" ? "sm:col-span-2" : ""}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, {
 							className: "w-4 h-4",
 							"aria-hidden": "true"

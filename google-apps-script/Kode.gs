@@ -1051,30 +1051,32 @@ function getOrCreateQrFolder() {
 }
 
 /**
- * Menyimpan salinan gambar PNG QR Code peserta ke Google Drive (aman jika gagal).
+ * Menyimpan salinan gambar PNG QR Code peserta ke Google Drive sekaligus mengembalikan blob-nya (aman jika gagal).
  */
 function saveQrImageToDrive(bibCode, namaPeserta, qrImageUrl) {
+  let blob = null;
+  let driveUrl = '';
   try {
     const resp = UrlFetchApp.fetch(qrImageUrl, { muteHttpExceptions: true });
-    if (resp.getResponseCode() !== 200) return '';
-    const blob = resp.getBlob();
+    if (resp.getResponseCode() !== 200) return { driveUrl: '', blob: null };
     const safeName = String(namaPeserta || 'Peserta').replace(/[^a-zA-Z0-9 _-]/g, '').trim();
     const fileName = 'QR_' + String(bibCode || '').trim() + '_' + safeName + '.png';
-    blob.setName(fileName);
+    blob = resp.getBlob().setContentType('image/png').setName(fileName);
     const folder = getOrCreateQrFolder();
     const file = folder.createFile(blob);
     file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-    return file.getUrl();
+    driveUrl = file.getUrl();
   } catch (err) {
-    return '';
+    // Tetap lanjut meski penyimpanan Drive gagal
   }
+  return { driveUrl: driveUrl, blob: blob };
 }
 
 /**
- * Menyusun isi pesan notifikasi WhatsApp lengkap untuk peserta.
+ * Menyusun isi pesan notifikasi WhatsApp lengkap untuk peserta (termasuk tautan langsung QR Code).
  */
-function buildWhatsAppTicketMessage(ticket) {
-  return [
+function buildWhatsAppTicketMessage(ticket, qrUrl, driveUrl) {
+  const lines = [
     '✅ *PENDAFTARAN BERHASIL — FUN RUN RAMADHAN 2027*',
     '_Berlari Menjemput Berkah, Melangkah Menuju Ramadhan_',
     '',
@@ -1085,10 +1087,22 @@ function buildWhatsAppTicketMessage(ticket) {
     '🏷️ *Nama di BIB:* ' + String(ticket.namaBib || '-'),
     '🪪 *NIP Karyawan:* ' + String(ticket.nip || '-'),
     '📅 *Tanggal Daftar:* ' + String(ticket.tanggalDaftar || '-'),
-    '',
-    'Tunjukkan *QR Code* pada pesan ini kepada panitia saat pengambilan Race Pack.',
-    'Simpan pesan ini sebagai bukti registrasi resmi Anda.'
-  ].join('\n');
+  ];
+
+  if (qrUrl) {
+    lines.push('');
+    lines.push('📲 *QR Code Check-In:*');
+    lines.push(qrUrl);
+  }
+  if (driveUrl) {
+    lines.push('💾 *Arsip QR (Drive):* ' + driveUrl);
+  }
+
+  lines.push('');
+  lines.push('Tunjukkan *QR Code* pada pesan/tautan di atas kepada panitia saat pengambilan Race Pack.');
+  lines.push('Simpan pesan ini sebagai bukti registrasi resmi Anda.');
+
+  return lines.join('\n');
 }
 
 /**
@@ -1110,12 +1124,14 @@ function sendWhatsAppTicketNotification(ticket) {
     };
   }
 
-  const driveUrl = saveQrImageToDrive(bib, ticket.nama, qrUrl);
+  const qrAsset = saveQrImageToDrive(bib, ticket.nama, qrUrl);
+  const driveUrl = qrAsset.driveUrl || '';
+  const qrBlob = qrAsset.blob || null;
   const props = PropertiesService.getScriptProperties();
   const token = String(props.getProperty('WA_TOKEN') || '').trim();
   const provider = String(props.getProperty('WA_PROVIDER') || 'fonnte').trim().toLowerCase();
   const domain = String(props.getProperty('WA_DOMAIN') || '').trim();
-  const caption = buildWhatsAppTicketMessage(ticket);
+  const caption = buildWhatsAppTicketMessage(ticket, qrUrl, driveUrl);
 
   if (!token) {
     return {
@@ -1171,16 +1187,23 @@ function sendWhatsAppTicketNotification(ticket) {
       });
     } else {
       // Default: Fonnte (https://fonnte.com)
+      // Kirim file PNG langsung agar gambar tampil pada paket berbayar tanpa kendala fetch URL;
+      // pada paket gratis Fonnte (teks saja), tautan QR Code tetap ada di isi pesan.
+      const fonntePayload = {
+        target: phone,
+        message: caption,
+        filename: 'QR_' + bib + '.png',
+        countryCode: '62'
+      };
+      if (qrBlob) {
+        fonntePayload.file = qrBlob;
+      } else {
+        fonntePayload.url = qrUrl;
+      }
       response = UrlFetchApp.fetch('https://api.fonnte.com/send', {
         method: 'post',
         headers: { Authorization: token },
-        payload: {
-          target: phone,
-          message: caption,
-          url: qrUrl,
-          filename: 'QR_' + bib + '.png',
-          countryCode: '62'
-        },
+        payload: fonntePayload,
         muteHttpExceptions: true
       });
     }
@@ -1202,7 +1225,7 @@ function sendWhatsAppTicketNotification(ticket) {
         phone: phone,
         qrUrl: qrUrl,
         driveUrl: driveUrl,
-        message: 'Notifikasi WhatsApp berhasil dikirim ke +' + phone
+        message: 'Notifikasi WhatsApp otomatis berhasil dikirim ke +' + phone
       };
     }
 

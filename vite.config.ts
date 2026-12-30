@@ -45,6 +45,7 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           panitia: path.resolve(__dirname, 'panitia.html'),
+          umum: path.resolve(__dirname, 'umum.html'),
         },
       },
     },

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { CompanyLogo } from './CompanyLogo';
 import { QrScannerPanel } from './QrScannerPanel';
-import { EVENT_CONFIG, getPesertaPageUrl } from '../config';
+import { EVENT_CONFIG, getPesertaPageUrl, getUmumPageUrl } from '../config';
 import {
   checkInParticipant,
   fetchParticipants,
@@ -174,9 +174,19 @@ export function PanitiaPage({
     const url = getPesertaPageUrl();
     try {
       await navigator.clipboard.writeText(url);
-      onNotify(`Link Form Peserta berhasil disalin ke clipboard: ${url}`, 'info');
+      onNotify(`Link Form Peserta (Karyawan) berhasil disalin: ${url}`, 'info');
     } catch {
-      onNotify(`Link Form Peserta: ${url}`, 'info');
+      onNotify(`Link Form Peserta (Karyawan): ${url}`, 'info');
+    }
+  };
+
+  const handleCopyUmumLink = async () => {
+    const url = getUmumPageUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      onNotify(`Link Form Peserta Umum (Tanpa NIP) berhasil disalin: ${url}`, 'info');
+    } catch {
+      onNotify(`Link Form Peserta Umum (Tanpa NIP): ${url}`, 'info');
     }
   };
 
@@ -292,7 +302,15 @@ export function PanitiaPage({
             className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-amber-300 transition cursor-pointer touch-manipulation inline-flex items-center gap-1.5"
           >
             <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Salin Link Form Peserta</span>
+            <span>Link Karyawan</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleCopyUmumLink()}
+            className="px-4 py-2.5 rounded-xl bg-emerald-400/15 hover:bg-emerald-400/25 border border-emerald-400/35 text-xs font-bold text-emerald-200 transition cursor-pointer touch-manipulation inline-flex items-center gap-1.5"
+          >
+            <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Link Umum (Non-NIP)</span>
           </button>
         </div>
       </header>
@@ -460,9 +478,17 @@ export function PanitiaPage({
                         </h4>
                         <p className="text-xs text-emerald-200/75 tabular-nums">
                           BIB: <strong className="text-amber-300">{scanResult.participant.bib}</strong> (
-                          {scanResult.participant.namaBib}) • NIP:{' '}
-                          <strong>{scanResult.participant.nip || '-'}</strong> •{' '}
-                          {scanResult.participant.gender}, {scanResult.participant.usia} Thn
+                          {scanResult.participant.namaBib}) •{' '}
+                          {String(scanResult.participant.nip || '').toUpperCase() === 'UMUM' ? (
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-200 font-bold">
+                              UMUM
+                            </span>
+                          ) : (
+                            <>
+                              NIP: <strong>{scanResult.participant.nip || '-'}</strong>
+                            </>
+                          )}{' '}
+                          • {scanResult.participant.gender}, {scanResult.participant.usia} Thn
                         </p>
                       </div>
                     </div>
@@ -578,7 +604,13 @@ export function PanitiaPage({
                             {p.bib}
                           </td>
                           <td className="px-3 py-3 font-mono text-xs text-emerald-200 tabular-nums whitespace-nowrap">
-                            {p.nip || '-'}
+                            {String(p.nip || '').toUpperCase() === 'UMUM' ? (
+                              <span className="px-2 py-0.5 rounded-md bg-emerald-400/20 border border-emerald-400/40 text-emerald-200 font-sans font-bold text-[10px] tracking-wide">
+                                UMUM
+                              </span>
+                            ) : (
+                              p.nip || '-'
+                            )}
                           </td>
                           <td className="px-3 py-3">
                             <div className="font-bold text-white">{p.nama}</div>

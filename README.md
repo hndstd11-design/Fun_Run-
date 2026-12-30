@@ -4,7 +4,8 @@ Portal pendaftaran peserta dan dashboard check-in QR panitia untuk **Fun Run Ram
 
 ## Link Halaman Terpisah
 
-- **Halaman Pendaftaran Peserta**: `/` (`index.html`) — tidak memuat menu atau tautan ke Dashboard Panitia.
+- **Halaman Pendaftaran Peserta (Karyawan)**: `/` (`index.html`) — menggunakan verifikasi NIP Karyawan (maks. 2 peserta/NIP), tanpa tautan ke Dashboard Panitia.
+- **Halaman Pendaftaran Peserta Umum (Non-Karyawan)**: `/umum.html` (atau `/?page=umum`) — pendaftaran peserta umum **tanpa perlu memasukkan NIP**.
 - **Halaman Dashboard Panitia**: `/panitia.html` (atau `/?page=panitia`) — dilindungi PIN Panitia (default `1234`, dapat diubah lewat `PANITIA_PIN` di `Kode.gs` atau env `VITE_PANITIA_PIN`).
 
 ## Struktur Repositori
@@ -14,12 +15,14 @@ Portal pendaftaran peserta dan dashboard check-in QR panitia untuk **Fun Run Ram
 │   └── Kode.gs              # Backend Google Apps Script (JSON + JSONP + POST API)
 ├── .github/workflows/
 │   └── deploy.yml           # Auto-deploy ke GitHub Pages saat push ke branch main
-├── index.html               # Entry point khusus Peserta
+├── index.html               # Entry point khusus Peserta Karyawan
+├── umum.html                # Entry point khusus Peserta Umum (Tanpa NIP)
 ├── panitia.html             # Entry point khusus Panitia
 ├── src/
-│   ├── PesertaApp.tsx       # Shell halaman Pendaftaran Peserta
+│   ├── PesertaApp.tsx       # Shell halaman Pendaftaran Peserta Karyawan
+│   ├── UmumApp.tsx          # Shell halaman Pendaftaran Peserta Umum
 │   ├── PanitiaApp.tsx       # Shell halaman Dashboard Panitia
-│   ├── components/          # Komponen modular Peserta, Panitia, QR Scanner, E-Ticket
+│   ├── components/          # Komponen modular Peserta, Umum, Panitia, QR Scanner, E-Ticket
 │   ├── services/gasApi.ts   # Klien langsung Google Apps Script (POST + JSONP + GAS Run)
 │   ├── config.ts            # Konfigurasi event & URL Web App Google Apps Script
 │   └── types.ts             # Definisi TypeScript

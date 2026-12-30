@@ -10,6 +10,7 @@ interface ETicketCardProps {
   ticket: RegisterResponse;
   logoDataUrl?: string | null;
   onRegisterAnother: () => void;
+  registerAnotherLabel?: string;
   onNotify?: (message: string, type: ToastType) => void;
 }
 
@@ -59,7 +60,13 @@ function drawFallbackLogo(ctx: CanvasRenderingContext2D, x: number, y: number, w
   ctx.fill();
 }
 
-export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }: ETicketCardProps) {
+export function ETicketCard({
+  ticket,
+  logoDataUrl,
+  onRegisterAnother,
+  registerAnotherLabel,
+  onNotify,
+}: ETicketCardProps) {
   const qrCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [qrFailed, setQrFailed] = useState(false);
   const [waStatus, setWaStatus] = useState<WhatsAppNotificationResult | undefined>(
@@ -68,6 +75,7 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }
   const [resendingWa, setResendingWa] = useState(false);
 
   const bibValue = String(ticket.bib || '-');
+  const isPublicParticipant = String(ticket.nip || '').trim().toUpperCase() === 'UMUM';
 
   useEffect(() => {
     setWaStatus(ticket.waNotification);
@@ -106,7 +114,9 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }
     '',
     `Nomor BIB: *${bibValue}*`,
     `Nama Peserta: *${String(ticket.nama || '-').toUpperCase()}*`,
-    `NIP Karyawan: ${ticket.nip || '-'}`,
+    isPublicParticipant
+      ? 'Kategori: Peserta Umum (Non-Karyawan)'
+      : `NIP Karyawan: ${ticket.nip || '-'}`,
     '',
     'QR Code Check-In:',
     qrUrl,
@@ -217,7 +227,11 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }
 
     ctx.fillStyle = '#6ee7b7';
     ctx.font = 'bold 13px sans-serif';
-    ctx.fillText(`NIP: ${ticket.nip || '-'}`, 220, 512);
+    ctx.fillText(
+      isPublicParticipant ? 'PESERTA UMUM (NON-KARYAWAN)' : `NIP: ${ticket.nip || '-'}`,
+      220,
+      512,
+    );
 
     ctx.fillStyle = '#d1fae5';
     ctx.font = '14px sans-serif';
@@ -280,7 +294,9 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }
           <p className="text-3xl font-black text-slate-900 tracking-tight tabular-nums">{bibValue}</p>
           <p className="text-sm font-bold text-slate-800 mt-1">{String(ticket.nama || '').toUpperCase()}</p>
           <p className="text-[11px] font-semibold text-emerald-700 mt-0.5">
-            NIP Karyawan: {ticket.nip || '-'}
+            {isPublicParticipant
+              ? 'Kategori: Peserta Umum (Non-Karyawan)'
+              : `NIP Karyawan: ${ticket.nip || '-'}`}
           </p>
           <p className="text-xs text-slate-500 mt-1">Fun Run Ramadhan 2027</p>
         </div>
@@ -360,7 +376,7 @@ export function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }
           }`}
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
-          <span>Daftarkan Peserta Lain (Maks. 2/NIP)</span>
+          <span>{registerAnotherLabel || 'Daftarkan Peserta Lain (Maks. 2/NIP)'}</span>
         </button>
       </div>
     </section>

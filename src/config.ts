@@ -47,6 +47,11 @@ export function getFallbackPanitiaPin(): string {
 
 export function getPesertaPageUrl(): string {
   const { origin, pathname } = window.location;
-  const cleanPath = pathname.replace(/panitia\.html$/i, '');
+  const cleanPath = pathname.replace(/(panitia|umum)\.html$/i, '');
   return `${origin}${cleanPath}`;
+}
+
+export function getUmumPageUrl(): string {
+  const base = getPesertaPageUrl();
+  return base.endsWith('/') ? `${base}umum.html` : `${base}/umum.html`;
 }

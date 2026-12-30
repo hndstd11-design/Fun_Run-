@@ -4,6 +4,7 @@ import type {
   LogoResponse,
   NipEligibilityResponse,
   Participant,
+  PublicRegisterPayload,
   RegisterPayload,
   RegisterResponse,
   RegistrationSummary,
@@ -223,6 +224,41 @@ export async function registerParticipant(payload: RegisterPayload): Promise<Reg
       throw postError instanceof Error
         ? postError
         : new Error(`Gagal menyimpan pendaftaran ke Google Sheets. ${GAS_PERMISSION_HINT}`);
+    }
+  }
+}
+
+export async function registerPublicParticipant(
+  payload: PublicRegisterPayload,
+): Promise<RegisterResponse> {
+  if (getGasRunner()) {
+    return callGasRun<RegisterResponse>('registerPublicParticipant', [payload]);
+  }
+
+  const baseUrl = ensureGasUrl();
+  try {
+    return await postToGas<RegisterResponse>({ action: 'registerumum', payload });
+  } catch (postError) {
+    try {
+      return await requestJsonp<RegisterResponse>(baseUrl, {
+        action: 'registerumum',
+        nama: payload.nama,
+        namaBib: payload.namaBib,
+        gender: payload.gender,
+        tglLahir: payload.tglLahir,
+        usia: payload.usia,
+        wa: payload.wa,
+        email: payload.email,
+        instansi: payload.instansi || '',
+        kategori: payload.kategori,
+        jersey: payload.jersey,
+        darurat: payload.darurat,
+        medis: payload.medis,
+      });
+    } catch {
+      throw postError instanceof Error
+        ? postError
+        : new Error(`Gagal menyimpan pendaftaran peserta umum ke Google Sheets. ${GAS_PERMISSION_HINT}`);
     }
   }
 }

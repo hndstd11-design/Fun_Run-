@@ -1,4 +1,4 @@
-import { _ as createLucideIcon, a as registerParticipant, b as __commonJSMin, c as require_jsx_runtime, d as TriangleAlert, f as RefreshCw, g as CircleCheck, h as Download, i as fetchRegistrationSummary, l as EVENT_CONFIG, m as Lock, n as checkNipEligibility, o as resendWhatsAppNotification, p as MessageCircle, r as fetchCompanyLogoDataUrl, s as CompanyLogo, t as PanitiaApp, u as X, v as require_client, x as __toESM, y as require_react } from "./src-BuUC3Wf8.js";
+import { E as __toESM, S as createLucideIcon, T as __commonJSMin, _ as RefreshCw, a as fetchRegistrationSummary, b as Download, c as resendWhatsAppNotification, d as require_jsx_runtime, f as EVENT_CONFIG, g as TriangleAlert, h as X, r as fetchCompanyLogoDataUrl, s as registerPublicParticipant, u as CompanyLogo, v as MessageCircle, w as require_react, x as CircleCheck, y as Lock } from "./src-BUKW5LJK.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -77,37 +77,12 @@ var Megaphone = createLucideIcon("megaphone", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Moon = createLucideIcon("moon", [["path", {
-	d: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401",
-	key: "kfwtm"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Plus = createLucideIcon("plus", [["path", {
 	d: "M5 12h14",
 	key: "1ays0h"
 }], ["path", {
 	d: "M12 5v14",
 	key: "s699le"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Search = createLucideIcon("search", [["path", {
-	d: "m21 21-4.34-4.34",
-	key: "14j7rj"
-}], ["circle", {
-	cx: "11",
-	cy: "11",
-	r: "8",
-	key: "4ej97u"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -135,9 +110,34 @@ var Sparkles = createLucideIcon("sparkles", [
 		key: "6kqj1y"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Users = createLucideIcon("users", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["path", {
+		d: "M16 3.128a4 4 0 0 1 0 7.744",
+		key: "16gr8j"
+	}],
+	["path", {
+		d: "M22 21v-2a4 4 0 0 0-3-3.87",
+		key: "kshegd"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
 // src/components/QuotaModal.tsx
 var import_react = require_react();
-var import_client = require_client();
 var import_jsx_runtime = require_jsx_runtime();
 function QuotaModal({ open, onClose, summary, loading }) {
 	if (!open) return null;
@@ -2704,12 +2704,13 @@ function drawFallbackLogo(ctx, x, y, w, h) {
 	ctx.arc(x + w * .72, y + h * .22, w * .11, 0, Math.PI * 2);
 	ctx.fill();
 }
-function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }) {
+function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, registerAnotherLabel, onNotify }) {
 	const qrCanvasRef = import_react.useRef(null);
 	const [qrFailed, setQrFailed] = import_react.useState(false);
 	const [waStatus, setWaStatus] = import_react.useState(ticket.waNotification);
 	const [resendingWa, setResendingWa] = import_react.useState(false);
 	const bibValue = String(ticket.bib || "-");
+	const isPublicParticipant = String(ticket.nip || "").trim().toUpperCase() === "UMUM";
 	import_react.useEffect(() => {
 		setWaStatus(ticket.waNotification);
 	}, [ticket.bib, ticket.waNotification]);
@@ -2736,7 +2737,7 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }) {
 		"",
 		`Nomor BIB: *${bibValue}*`,
 		`Nama Peserta: *${String(ticket.nama || "-").toUpperCase()}*`,
-		`NIP Karyawan: ${ticket.nip || "-"}`,
+		isPublicParticipant ? "Kategori: Peserta Umum (Non-Karyawan)" : `NIP Karyawan: ${ticket.nip || "-"}`,
 		"",
 		"QR Code Check-In:",
 		qrUrl,
@@ -2816,7 +2817,7 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }) {
 		ctx.fillText(String(ticket.nama || "").toUpperCase(), 220, 486);
 		ctx.fillStyle = "#6ee7b7";
 		ctx.font = "bold 13px sans-serif";
-		ctx.fillText(`NIP: ${ticket.nip || "-"}`, 220, 512);
+		ctx.fillText(isPublicParticipant ? "PESERTA UMUM (NON-KARYAWAN)" : `NIP: ${ticket.nip || "-"}`, 220, 512);
 		ctx.fillStyle = "#d1fae5";
 		ctx.font = "14px sans-serif";
 		ctx.fillText("FUN RUN RAMADHAN 2027", 220, 538);
@@ -2903,9 +2904,9 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }) {
 								className: "text-sm font-bold text-slate-800 mt-1",
 								children: String(ticket.nama || "").toUpperCase()
 							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-[11px] font-semibold text-emerald-700 mt-0.5",
-								children: ["NIP Karyawan: ", ticket.nip || "-"]
+								children: isPublicParticipant ? "Kategori: Peserta Umum (Non-Karyawan)" : `NIP Karyawan: ${ticket.nip || "-"}`
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-xs text-slate-500 mt-1",
@@ -2976,14 +2977,14 @@ function ETicketCard({ ticket, logoDataUrl, onRegisterAnother, onNotify }) {
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, {
 							className: "w-4 h-4",
 							"aria-hidden": "true"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Daftarkan Peserta Lain (Maks. 2/NIP)" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: registerAnotherLabel || "Daftarkan Peserta Lain (Maks. 2/NIP)" })]
 					})
 				]
 			})
 		]
 	});
 }
-// src/components/ParticipantPage.tsx
+// src/components/PublicParticipantPage.tsx
 function parseDobDate(rawVal) {
 	const s = rawVal.trim();
 	if (!s) return null;
@@ -3006,10 +3007,7 @@ function computeAge(dobStr) {
 	if (monthDiff < 0 || monthDiff === 0 && today.getDate() < dob.getDate()) age -= 1;
 	return age >= 0 ? String(age) : "0";
 }
-function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuotaModal, logoDataUrl, onNotify, toast, toastClasses, onCloseToast }) {
-	const [nipInput, setNipInput] = import_react.useState("");
-	const [checkingNip, setCheckingNip] = import_react.useState(false);
-	const [nipResult, setNipResult] = import_react.useState(null);
+function PublicParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuotaModal, logoDataUrl, onNotify, toast, toastClasses, onCloseToast }) {
 	const [nama, setNama] = import_react.useState("");
 	const [namaBib, setNamaBib] = import_react.useState("");
 	const [gender, setGender] = import_react.useState("");
@@ -3017,35 +3015,12 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 	const [usia, setUsia] = import_react.useState("");
 	const [wa, setWa] = import_react.useState("");
 	const [email, setEmail] = import_react.useState("");
+	const [instansi, setInstansi] = import_react.useState("");
 	const [darurat, setDarurat] = import_react.useState("");
 	const [medis, setMedis] = import_react.useState("");
 	const [agreement, setAgreement] = import_react.useState(false);
 	const [submitting, setSubmitting] = import_react.useState(false);
 	const [ticket, setTicket] = import_react.useState(null);
-	const isNipVerified = Boolean(nipResult?.valid && nipResult?.registered && !nipResult?.isQuotaFull);
-	const handleNipInputChange = (value) => {
-		const upper = value.toUpperCase();
-		setNipInput(upper);
-		if (nipResult && nipResult.nip !== upper.trim()) setNipResult(null);
-	};
-	const handleCheckNip = async () => {
-		const clean = nipInput.trim().toUpperCase();
-		if (!clean) {
-			onNotify("Silakan masukkan NIP Karyawan terlebih dahulu.", "warning");
-			return;
-		}
-		setCheckingNip(true);
-		try {
-			const res = await checkNipEligibility(clean);
-			setNipResult(res);
-			if (!res.valid || !res.registered) onNotify(res.message || "NIP tidak terdaftar.", "error");
-			else if (res.isQuotaFull) onNotify(res.message || "Kuota NIP sudah penuh.", "warning");
-		} catch (err) {
-			onNotify(`Gagal memverifikasi NIP: ${err instanceof Error ? err.message : "Gangguan koneksi ke Google Sheets."}`, "error");
-		} finally {
-			setCheckingNip(false);
-		}
-	};
 	const handleDobChange = (value) => {
 		setTglLahir(value);
 		setUsia(computeAge(value));
@@ -3053,10 +3028,6 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		if (submitting) return;
-		if (!isNipVerified || !nipResult?.nip) {
-			onNotify("Silakan verifikasi NIP Karyawan terlebih dahulu dan pastikan kuota masih tersedia.", "error");
-			return;
-		}
 		const calculatedAge = tglLahir ? computeAge(tglLahir) : usia;
 		if (calculatedAge && calculatedAge !== usia) setUsia(calculatedAge);
 		const missing = [];
@@ -3076,8 +3047,7 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 		}
 		setSubmitting(true);
 		try {
-			const res = await registerParticipant({
-				nip: nipResult.nip,
+			const res = await registerPublicParticipant({
 				nama: nama.trim(),
 				namaBib: namaBib.trim().toUpperCase().slice(0, 12),
 				gender,
@@ -3085,8 +3055,9 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 				usia: calculatedAge,
 				wa: wa.trim(),
 				email: email.trim(),
-				kategori: "Fun Run",
-				jersey: "-",
+				instansi: instansi.trim(),
+				kategori: "Umum (Non-Karyawan)",
+				jersey: instansi.trim() || "-",
 				darurat: darurat.trim(),
 				medis: medis.trim()
 			});
@@ -3101,8 +3072,7 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 			setSubmitting(false);
 		}
 	};
-	const resetForAnotherParticipant = () => {
-		const savedNip = nipResult?.nip || nipInput;
+	const resetForm = () => {
 		setTicket(null);
 		setNama("");
 		setNamaBib("");
@@ -3111,21 +3081,10 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 		setUsia("");
 		setWa("");
 		setEmail("");
+		setInstansi("");
 		setDarurat("");
 		setMedis("");
 		setAgreement(false);
-		setNipInput(savedNip);
-		if (savedNip) (async () => {
-			setCheckingNip(true);
-			try {
-				const updated = await checkNipEligibility(savedNip);
-				setNipResult(updated);
-			} catch {
-				setNipResult(null);
-			} finally {
-				setCheckingNip(false);
-			}
-		})();
 	};
 	const maxTotal = summary?.maxTotalQuota ?? EVENT_CONFIG.maxTotalQuota;
 	const totalRegistered = summary?.totalRegistered ?? 0;
@@ -3150,11 +3109,11 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 					className: "text-center md:text-left flex-1",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-3",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Moon, {
+							className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-200 text-xs font-semibold tracking-wider uppercase mb-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Users, {
 								className: "w-3.5 h-3.5",
 								"aria-hidden": "true"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "PORTAL PENDAFTARAN KARYAWAN & KELUARGA • 2027" })]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "PORTAL PESERTA UMUM / NON-KARYAWAN • 2027" })]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
 							className: "text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight",
@@ -3173,8 +3132,8 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 								className: "text-xs text-emerald-100/80",
 								children: [
-									"Maksimal ",
-									/* @__PURE__ */ import_jsx_runtime.jsxs("strong", { children: [EVENT_CONFIG.maxQuotaPerNip, " Peserta per NIP"] }),
+									"Pendaftaran ",
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Tanpa Perlu NIP" }),
 									" • Batas Akhir:",
 									" ",
 									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
@@ -3210,7 +3169,8 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 		ticket ? /* @__PURE__ */ import_jsx_runtime.jsx(ETicketCard, {
 			ticket,
 			logoDataUrl,
-			onRegisterAnother: resetForAnotherParticipant,
+			onRegisterAnother: resetForm,
+			registerAnotherLabel: "Daftarkan Peserta Umum Lain",
 			onNotify
 		}) : isQuotaClosed ? /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 			className: "glass-modal-closed rounded-3xl p-8 md:p-10 text-center space-y-5",
@@ -3262,378 +3222,247 @@ function ParticipantPage({ summary, summaryLoading, onRefreshSummary, onOpenQuot
 			]
 		}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "glass rounded-3xl p-6 md:p-10 space-y-6",
-			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "p-5 md:p-6 rounded-2xl bg-emerald-950/75 border border-amber-400/40 space-y-4",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "inline-block px-2.5 py-0.5 rounded-md bg-amber-400 text-emerald-950 text-[11px] font-extrabold uppercase",
-							children: "Langkah 1 • Wajib"
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-							className: "text-lg font-bold text-white mt-1",
-							children: "Verifikasi NIP Karyawan"
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "text-xs text-emerald-200/75",
-							children: [
-								"Masukkan NIP Karyawan untuk mengecek status kepesertaan & sisa kuota (Maks.",
-								" ",
-								/* @__PURE__ */ import_jsx_runtime.jsxs("strong", { children: [EVENT_CONFIG.maxQuotaPerNip, " orang/NIP"] }),
-								")."
-							]
-						})
-					] }),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col sm:flex-row gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-							type: "text",
-							value: nipInput,
-							onChange: (e) => handleNipInputChange(e.target.value),
-							onKeyDown: (e) => {
-								if (e.key === "Enter") {
-									e.preventDefault();
-									handleCheckNip();
-								}
-							},
-							placeholder: "Masukkan NIP Karyawan (Contoh: EMP001 atau 9299)",
-							"aria-label": "NIP Karyawan",
-							className: "w-full px-4 py-3.5 rounded-xl input-glass text-sm uppercase font-bold tracking-wider"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: () => void handleCheckNip(),
-							disabled: checkingNip,
-							className: "px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm shrink-0 shadow-lg transition cursor-pointer touch-manipulation inline-flex items-center justify-center gap-2 disabled:opacity-60",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Search, {
-								className: "w-4 h-4",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: checkingNip ? "Memeriksa NIP..." : "Cek NIP & Kuota" })]
-						})]
-					}),
-					nipResult && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "pt-2",
-						children: !nipResult.valid || !nipResult.registered ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "p-4 rounded-2xl bg-rose-500/20 border border-rose-400/50 text-rose-100 space-y-1.5",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center gap-2 font-extrabold text-rose-300 text-sm",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
-										className: "w-4 h-4 shrink-0",
-										"aria-hidden": "true"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "AKSES REGISTRASI DITOLAK" })]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-xs leading-relaxed",
-									children: nipResult.message || "NIP tidak valid atau gagal terhubung ke database."
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-[11px] text-rose-200/75",
-									children: "Pastikan NIP yang dimasukkan benar atau hubungi bagian HR / Panitia jika NIP Anda belum tercantum."
-								})
-							]
-						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: `p-4 rounded-2xl border space-y-2 ${nipResult.isQuotaFull ? "bg-amber-500/20 border-amber-400/60 text-amber-100" : "bg-emerald-500/15 border-emerald-400/40 text-emerald-100"}`,
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex flex-wrap items-center justify-between gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: `text-xs font-extrabold uppercase inline-flex items-center gap-1.5 ${nipResult.isQuotaFull ? "text-amber-300" : "text-emerald-300"}`,
-										children: [nipResult.isQuotaFull ? /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
-											className: "w-3.5 h-3.5",
-											"aria-hidden": "true"
-										}) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
-											className: "w-3.5 h-3.5",
-											"aria-hidden": "true"
-										}), nipResult.isQuotaFull ? `KUOTA NIP SUDAH PENUH (${nipResult.usedQuota}/${nipResult.maxQuota})` : "NIP TERVERIFIKASI"]
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-sm font-bold text-white mt-0.5",
-										children: [
-											nipResult.namaKaryawan,
-											" ",
-											/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "text-xs font-normal text-emerald-200/75",
-												children: ["• ", nipResult.isQuotaFull ? nipResult.nip : nipResult.divisi || "Karyawan"]
-											})
-										]
-									})] }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: `px-3 py-1 rounded-full text-xs font-extrabold ${nipResult.isQuotaFull ? "bg-rose-500/30 border border-rose-400/50 text-rose-200" : "bg-amber-400 text-emerald-950"}`,
-										children: nipResult.isQuotaFull ? "Sisa Kuota: 0" : `Sisa Kuota: ${nipResult.remainingQuota} dari ${nipResult.maxQuota}`
-									})]
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-[11px] opacity-85 leading-relaxed",
-									children: nipResult.isQuotaFull ? nipResult.message : `Maksimal kuota pendaftaran adalah ${EVENT_CONFIG.maxQuotaPerNip} peserta per NIP. Nomor BIB diberikan otomatis berurutan mulai dari ${EVENT_CONFIG.bibStartNumber}.`
-								}),
-								nipResult.registeredList && nipResult.registeredList.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "mt-3 pt-3 border-t border-white/10",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2",
-										children: [
-											"Daftar Peserta Terdaftar pada NIP ",
-											nipResult.nip,
-											" (",
-											nipResult.usedQuota,
-											"/",
-											nipResult.maxQuota,
-											"):"
-										]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "space-y-1.5",
-										children: nipResult.registeredList.map((item, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center justify-between px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-center gap-2",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "w-5 h-5 rounded-full bg-amber-400/20 text-amber-300 font-bold flex items-center justify-center text-[11px]",
-													children: idx + 1
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "font-bold text-white",
-													children: item.nama
-												})]
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "text-[11px] text-emerald-200/80 font-mono",
-												children: ["BIB: ", item.bib]
-											})]
-										}, `${item.bib}-${idx}`))
-									})]
-								}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "mt-3 pt-3 border-t border-white/10 text-xs text-emerald-200/75",
-									children: [
-										"Belum ada peserta yang didaftarkan menggunakan NIP ",
-										/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: nipResult.nip }),
-										"."
-									]
-								})
-							]
-						})
-					})
-				]
-			}), isNipVerified && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "space-y-6 pt-2 border-t border-white/10",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: "inline-block px-2.5 py-0.5 rounded-md bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase",
-						children: "Langkah 2 • Semua Kolom Wajib Diisi"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "text-xl font-bold text-white mt-1",
-						children: "Biodata Peserta"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-						className: "text-xs text-emerald-200/70 mt-0.5",
-						children: [
-							"Seluruh kolom di bawah ini bersifat wajib (",
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-amber-400",
-								children: "*"
-							}),
-							")."
-						]
-					})
-				] }), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
-					onSubmit: (e) => void handleSubmit(e),
-					noValidate: true,
-					className: "space-y-6",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "inline-block px-2.5 py-0.5 rounded-md bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase",
+					children: "Formulir Peserta Umum • Tanpa NIP"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+					className: "text-xl font-bold text-white mt-1.5",
+					children: "Biodata Peserta"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+					className: "text-xs text-emerald-200/70 mt-0.5",
 					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "grid grid-cols-1 md:grid-cols-2 gap-5",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									htmlFor: "regNama",
-									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
-									children: ["Nama Lengkap Peserta (Sesuai KTP) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						"Khusus peserta non-karyawan. Lengkapi seluruh kolom bertanda (",
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-amber-400",
+							children: "*"
+						}),
+						") untuk mendapatkan Nomor BIB & QR Code E-Ticket."
+					]
+				})
+			] }), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+				onSubmit: (e) => void handleSubmit(e),
+				noValidate: true,
+				className: "space-y-6",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid grid-cols-1 md:grid-cols-2 gap-5",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								htmlFor: "pubNama",
+								className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+								children: ["Nama Lengkap Peserta (Sesuai KTP) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-amber-400",
+									children: "*"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "pubNama",
+								type: "text",
+								value: nama,
+								onChange: (e) => setNama(e.target.value),
+								placeholder: "Contoh: AHMAD FAUZI",
+								className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex justify-between items-center mb-1.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									htmlFor: "pubNamaBib",
+									className: "block text-xs font-semibold text-emerald-200",
+									children: ["Nama di BIB (Maks. 12 Karakter) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "text-amber-400",
 										children: "*"
 									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "regNama",
-									type: "text",
-									value: nama,
-									onChange: (e) => setNama(e.target.value),
-									placeholder: "Contoh: NOVIA HENDRI",
-									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
-								})] }),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex justify-between items-center mb-1.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-										htmlFor: "regNamaBib",
-										className: "block text-xs font-semibold text-emerald-200",
-										children: ["Nama di BIB (Maks. 12 Karakter) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-amber-400",
-											children: "*"
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "text-[11px] text-amber-300 font-mono tabular-nums",
-										children: [namaBib.length, "/12"]
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "regNamaBib",
-									type: "text",
-									maxLength: 12,
-									value: namaBib,
-									onChange: (e) => setNamaBib(e.target.value.toUpperCase()),
-									placeholder: "Contoh: HENDRI",
-									className: "w-full px-4 py-3 rounded-xl input-glass text-sm uppercase font-bold tracking-wider"
-								})] }),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									htmlFor: "regGender",
-									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
-									children: ["Jenis Kelamin ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-400",
-										children: "*"
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
-									id: "regGender",
-									value: gender,
-									onChange: (e) => setGender(e.target.value),
-									className: "w-full px-4 py-3 rounded-xl input-glass text-sm",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-											value: "",
-											children: "-- Pilih Jenis Kelamin --"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-											value: "Laki-laki",
-											children: "Laki-laki"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("option", {
-											value: "Perempuan",
-											children: "Perempuan"
-										})
-									]
-								})] }),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									htmlFor: "regTglLahir",
-									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
-									children: ["Tanggal Lahir ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-400",
-										children: "*"
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "regTglLahir",
-									type: "date",
-									value: tglLahir,
-									onChange: (e) => handleDobChange(e.target.value),
-									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
-								})] }),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									htmlFor: "regUsia",
-									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
-									children: ["Usia (Otomatis) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-400",
-										children: "*"
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "regUsia",
-									type: "number",
-									readOnly: true,
-									value: usia,
-									placeholder: "Terisi otomatis dari tanggal lahir",
-									className: "w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-amber-300 font-bold text-sm cursor-not-allowed tabular-nums"
-								})] }),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									htmlFor: "regWa",
-									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
-									children: ["Nomor WhatsApp Aktif ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-400",
-										children: "*"
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "regWa",
-									type: "tel",
-									value: wa,
-									onChange: (e) => setWa(e.target.value),
-									placeholder: "Contoh: 081234567890",
-									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
-								})] }),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									htmlFor: "regEmail",
-									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
-									children: ["Alamat Email Aktif ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-amber-400",
-										children: "*"
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "regEmail",
-									type: "email",
-									value: email,
-									onChange: (e) => setEmail(e.target.value),
-									placeholder: "nama@perusahaan.co.id",
-									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
-								})] }),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-									htmlFor: "regDarurat",
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-[11px] text-amber-300 font-mono tabular-nums",
+									children: [namaBib.length, "/12"]
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "pubNamaBib",
+								type: "text",
+								maxLength: 12,
+								value: namaBib,
+								onChange: (e) => setNamaBib(e.target.value.toUpperCase()),
+								placeholder: "Contoh: FAUZI",
+								className: "w-full px-4 py-3 rounded-xl input-glass text-sm uppercase font-bold tracking-wider"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								htmlFor: "pubGender",
+								className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+								children: ["Jenis Kelamin ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-amber-400",
+									children: "*"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
+								id: "pubGender",
+								value: gender,
+								onChange: (e) => setGender(e.target.value),
+								className: "w-full px-4 py-3 rounded-xl input-glass text-sm",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+										value: "",
+										children: "-- Pilih Jenis Kelamin --"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+										value: "Laki-laki",
+										children: "Laki-laki"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("option", {
+										value: "Perempuan",
+										children: "Perempuan"
+									})
+								]
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								htmlFor: "pubTglLahir",
+								className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+								children: ["Tanggal Lahir ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-amber-400",
+									children: "*"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "pubTglLahir",
+								type: "date",
+								value: tglLahir,
+								onChange: (e) => handleDobChange(e.target.value),
+								className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								htmlFor: "pubUsia",
+								className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+								children: ["Usia (Otomatis) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-amber-400",
+									children: "*"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "pubUsia",
+								type: "number",
+								readOnly: true,
+								value: usia,
+								placeholder: "Terisi otomatis dari tanggal lahir",
+								className: "w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-amber-300 font-bold text-sm cursor-not-allowed tabular-nums"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								htmlFor: "pubWa",
+								className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+								children: ["Nomor WhatsApp Aktif ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-amber-400",
+									children: "*"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "pubWa",
+								type: "tel",
+								value: wa,
+								onChange: (e) => setWa(e.target.value),
+								placeholder: "Contoh: 081234567890",
+								className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								htmlFor: "pubEmail",
+								className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+								children: ["Alamat Email Aktif ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-amber-400",
+									children: "*"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "pubEmail",
+								type: "email",
+								value: email,
+								onChange: (e) => setEmail(e.target.value),
+								placeholder: "nama@email.com",
+								className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								htmlFor: "pubInstansi",
+								className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+								children: ["Asal / Instansi / Komunitas ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-emerald-200/50 font-normal",
+									children: "(Opsional)"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								id: "pubInstansi",
+								type: "text",
+								value: instansi,
+								onChange: (e) => setInstansi(e.target.value),
+								placeholder: "Contoh: Komunitas Lari / Tamu Undangan",
+								className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+							})] }),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "md:col-span-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									htmlFor: "pubDarurat",
 									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
 									children: ["Kontak Darurat (Nama & No. HP) ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "text-amber-400",
 										children: "*"
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "regDarurat",
+									id: "pubDarurat",
 									type: "text",
 									value: darurat,
 									onChange: (e) => setDarurat(e.target.value),
-									placeholder: "Contoh: ARSY (081298765432)",
+									placeholder: "Contoh: SITI (081298765432)",
 									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
-								})] }),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "md:col-span-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-										htmlFor: "regMedis",
-										className: "block text-xs font-semibold text-emerald-200 mb-1.5",
-										children: ["Riwayat Medis / Kondisi Kesehatan ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-amber-400",
-											children: "*"
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										id: "regMedis",
-										type: "text",
-										value: medis,
-										onChange: (e) => setMedis(e.target.value),
-										placeholder: "Wajib diisi (Contoh: Tidak ada / Asma ringan / Alergi obat)",
-										className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
-									})]
-								})
-							]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-							className: "flex items-start gap-3 cursor-pointer select-none",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-								type: "checkbox",
-								checked: agreement,
-								onChange: (e) => setAgreement(e.target.checked),
-								className: "mt-1 w-4 h-4 rounded accent-amber-400 shrink-0"
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "text-xs text-emerald-100/80 leading-relaxed",
-								children: [
-									"Saya menyatakan bahwa data yang diinput benar, peserta merupakan karyawan atau keluarga inti karyawan bersangkutan, dan dalam kondisi sehat jasmani untuk mengikuti",
-									" ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Fun Run Ramadhan 2027" }),
-									". ",
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "md:col-span-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									htmlFor: "pubMedis",
+									className: "block text-xs font-semibold text-emerald-200 mb-1.5",
+									children: ["Riwayat Medis / Kondisi Kesehatan ", /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "text-amber-400",
 										children: "*"
-									})
-								]
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "submit",
-							disabled: submitting,
-							className: "w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-emerald-950 font-extrabold text-base shadow-xl shadow-amber-500/20 transition transform active:scale-[0.99] touch-manipulation cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-60",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: submitting ? "Menyimpan ke Spreadsheet..." : "Daftar Sekarang & Dapatkan QR Code E-Ticket" }), !submitting && /* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, {
-								className: "w-4 h-4",
-								"aria-hidden": "true"
-							})]
-						})
-					]
-				})]
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									id: "pubMedis",
+									type: "text",
+									value: medis,
+									onChange: (e) => setMedis(e.target.value),
+									placeholder: "Wajib diisi (Contoh: Tidak ada / Asma ringan / Alergi obat)",
+									className: "w-full px-4 py-3 rounded-xl input-glass text-sm"
+								})]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+						className: "flex items-start gap-3 cursor-pointer select-none",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "checkbox",
+							checked: agreement,
+							onChange: (e) => setAgreement(e.target.checked),
+							className: "mt-1 w-4 h-4 rounded accent-amber-400 shrink-0"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-xs text-emerald-100/80 leading-relaxed",
+							children: [
+								"Saya menyatakan bahwa data yang diinput benar dan dalam kondisi sehat jasmani untuk mengikuti",
+								" ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Fun Run Ramadhan 2027" }),
+								". ",
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-amber-400",
+									children: "*"
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "submit",
+						disabled: submitting,
+						className: "w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-emerald-950 font-extrabold text-base shadow-xl shadow-amber-500/20 transition transform active:scale-[0.99] touch-manipulation cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-60",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: submitting ? "Menyimpan ke Spreadsheet..." : "Daftar Sekarang & Dapatkan QR Code E-Ticket" }), !submitting && /* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, {
+							className: "w-4 h-4",
+							"aria-hidden": "true"
+						})]
+					})
+				]
 			})]
 		})
 	] });
 }
-// src/PesertaApp.tsx
-function PesertaApp() {
+// src/UmumApp.tsx
+function UmumApp() {
 	const [summary, setSummary] = import_react.useState(null);
 	const [summaryLoading, setSummaryLoading] = import_react.useState(false);
 	const [logoDataUrl, setLogoDataUrl] = import_react.useState(null);
@@ -3679,7 +3508,7 @@ function PesertaApp() {
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "relative z-10 max-w-4xl mx-auto px-4 py-6 md:py-10 space-y-6",
-				children: /* @__PURE__ */ import_jsx_runtime.jsx(ParticipantPage, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(PublicParticipantPage, {
 					summary,
 					summaryLoading,
 					onRefreshSummary: () => void refreshSummary(),
@@ -3709,16 +3538,4 @@ function PesertaApp() {
 		]
 	});
 }
-// src/App.tsx
-function isPanitiaQuery() {
-	try {
-		return (new URLSearchParams(window.location.search).get("page") || "").toLowerCase() === "panitia";
-	} catch {
-		return false;
-	}
-}
-function App() {
-	return isPanitiaQuery() ? /* @__PURE__ */ import_jsx_runtime.jsx(PanitiaApp, {}) : /* @__PURE__ */ import_jsx_runtime.jsx(PesertaApp, {});
-}
-// src/main.tsx
-import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(App, {}));
+export { ChartColumn as a, Sparkles as i, ETicketCard as n, QuotaModal as r, UmumApp as t };

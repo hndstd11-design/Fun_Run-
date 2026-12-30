@@ -1,15 +1,19 @@
 import PesertaApp from './PesertaApp';
 import PanitiaApp from './PanitiaApp';
+import UmumApp from './UmumApp';
 
-function isPanitiaQuery(): boolean {
+function getPageQuery(): string {
   try {
     const params = new URLSearchParams(window.location.search);
-    return (params.get('page') || '').toLowerCase() === 'panitia';
+    return (params.get('page') || '').toLowerCase();
   } catch {
-    return false;
+    return '';
   }
 }
 
 export default function App() {
-  return isPanitiaQuery() ? <PanitiaApp /> : <PesertaApp />;
+  const page = getPageQuery();
+  if (page === 'panitia') return <PanitiaApp />;
+  if (page === 'umum') return <UmumApp />;
+  return <PesertaApp />;
 }

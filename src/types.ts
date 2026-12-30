@@ -1,4 +1,4 @@
-export type AppRoute = 'peserta' | 'panitia';
+export type AppRoute = 'peserta' | 'umum' | 'panitia';
 
 export interface RegistrationSummary {
   success: boolean;
@@ -40,6 +40,21 @@ export interface RegisterPayload {
   usia: string;
   wa: string;
   email: string;
+  kategori: string;
+  jersey: string;
+  darurat: string;
+  medis: string;
+}
+
+export interface PublicRegisterPayload {
+  nama: string;
+  namaBib: string;
+  gender: string;
+  tglLahir: string;
+  usia: string;
+  wa: string;
+  email: string;
+  instansi?: string;
   kategori: string;
   jersey: string;
   darurat: string;

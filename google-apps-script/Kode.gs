@@ -11,6 +11,7 @@
  * Endpoint GET (JSON / JSONP ?callback=...):
  * - ?action=getsummary
  * - ?action=checknip&nip=EMP001
+ * - ?action=registerumum&nama=...
  * - ?action=getparticipants
  * - ?action=checkin&bib=10001
  * - ?action=getlogo
@@ -19,6 +20,7 @@
  * - { action: 'getsummary' }
  * - { action: 'checknip', nip: '...' }
  * - { action: 'register', payload: { ... } }
+ * - { action: 'registerumum', payload: { ... } }
  * - { action: 'getparticipants' }
  * - { action: 'checkin', bib: '...' }
  * - { action: 'getlogo', fileId?: '...' }
@@ -203,6 +205,23 @@ function doGet(e) {
     }), cb);
   }
 
+  if (action === 'registerumum') {
+    return buildApiResponse(registerPublicParticipant({
+      nama: params.nama,
+      namaBib: params.namaBib,
+      gender: params.gender,
+      tglLahir: params.tglLahir,
+      usia: params.usia,
+      wa: params.wa,
+      email: params.email,
+      instansi: params.instansi || '',
+      kategori: params.kategori || 'Umum (Non-Karyawan)',
+      jersey: params.jersey || '-',
+      darurat: params.darurat,
+      medis: params.medis,
+    }), cb);
+  }
+
   if (action === 'getlogo') {
     return buildApiResponse(getCompanyLogoDataUrl(params.fileId), cb);
   }
@@ -235,6 +254,15 @@ function doGet(e) {
     try {
       return HtmlService.createHtmlOutputFromFile('Panitia')
         .setTitle('Dashboard & Scanner QR Panitia — Fun Run Ramadhan 2027')
+        .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+        .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=5');
+    } catch (e) {}
+  }
+
+  if (page === 'umum') {
+    try {
+      return HtmlService.createHtmlOutputFromFile('Umum')
+        .setTitle('Pendaftaran Peserta Umum — Fun Run Ramadhan 2027')
         .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
         .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=5');
     } catch (e) {}
@@ -281,6 +309,8 @@ function doPost(e) {
       result = verifyPanitiaPinServer(body.pin);
     } else if (action === 'resendwa') {
       result = resendWhatsAppNotification(body.bib);
+    } else if (action === 'registerumum') {
+      result = registerPublicParticipant(body.payload || body);
     } else {
       result = registerParticipant(body.payload || body);
     }
@@ -900,6 +930,193 @@ function registerParticipant(payload) {
 }
 
 /**
+ * Menyimpan pendaftaran peserta UMUM / NON-KARYAWAN tanpa verifikasi NIP.
+ * Tetap menggunakan kuota global (200), penomoran BIB berurutan, proteksi duplikasi,
+ * dan pengiriman notifikasi WhatsApp otomatis.
+ */
+function registerPublicParticipant(payload) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+
+  try {
+    if (!payload || typeof payload !== 'object') {
+      return { success: false, message: 'Data pendaftaran tidak valid.' };
+    }
+
+    const globalSummary = getRegistrationSummary();
+    if (globalSummary.remainingQuota <= 0) {
+      return {
+        success: false,
+        message: 'Mohon maaf, total kuota pendaftaran seluruh peserta (' + MAX_TOTAL_QUOTA + ' peserta) sudah penuh.'
+      };
+    }
+
+    const requiredFields = [
+      { key: 'nama', label: 'Nama Lengkap' },
+      { key: 'namaBib', label: 'Nama di BIB' },
+      { key: 'gender', label: 'Jenis Kelamin' },
+      { key: 'tglLahir', label: 'Tanggal Lahir' },
+      { key: 'wa', label: 'Nomor WhatsApp' },
+      { key: 'email', label: 'Alamat Email' },
+      { key: 'darurat', label: 'Kontak Darurat' },
+      { key: 'medis', label: 'Riwayat Medis' }
+    ];
+
+    for (let f = 0; f < requiredFields.length; f++) {
+      const field = requiredFields[f];
+      if (!String(payload[field.key] || '').trim()) {
+        return {
+          success: false,
+          message: 'Field "' + field.label + '" wajib diisi!'
+        };
+      }
+    }
+
+    const ss = getTargetSpreadsheet();
+    if (!ss) {
+      return {
+        success: false,
+        message: 'Spreadsheet tidak dapat diakses.'
+      };
+    }
+    const sheet = ensureParticipantSheet(ss);
+    if (!sheet) {
+      return {
+        success: false,
+        message: 'Sheet "' + SHEET_NAME + '" tidak ditemukan.'
+      };
+    }
+
+    const lastRow = Math.max(sheet.getLastRow(), 5);
+    const data = sheet.getRange(5, 1, lastRow - 4, 18).getDisplayValues();
+    const publicMarker = 'UMUM';
+    const cleanNamaUpper = String(payload.nama || '').trim().toUpperCase();
+    const cleanTglLahir = String(payload.tglLahir || '').trim();
+
+    for (let d = 0; d < data.length; d++) {
+      const rowNip = normalizeNipValue(data[d][3]);
+      const rowNama = String(data[d][4] || '').trim().toUpperCase();
+      const rowDob = String(data[d][7] || '').trim();
+      if (rowNip === publicMarker && rowNama === cleanNamaUpper && rowDob === cleanTglLahir && rowNama !== '') {
+        return {
+          success: true,
+          duplicatePrevented: true,
+          bib: String(data[d][1] || ''),
+          nip: publicMarker,
+          nama: String(data[d][4] || '').trim(),
+          namaBib: String(data[d][5] || '').trim(),
+          kategori: String(data[d][11] || 'Umum (Non-Karyawan)').trim(),
+          jersey: String(data[d][12] || '-').trim(),
+          ktpUrl: String(data[d][15] || '').trim(),
+          wa: String(data[d][9] || '').replace(/^'/, '').trim(),
+          tanggalDaftar: String(data[d][2] || '').trim(),
+          waNotification: {
+            sent: false,
+            status: 'duplicate_skipped',
+            phone: normalizeWhatsAppNumber(data[d][9]),
+            qrUrl: buildQrImageUrl(String(data[d][1] || '').trim()),
+            message: 'Peserta umum sudah terdaftar sebelumnya. Gunakan tombol Kirim Ulang WA bila diperlukan.'
+          }
+        };
+      }
+    }
+
+    const assignedBib = generateNextSequentialBib(data);
+
+    let targetRow = -1;
+    let assignedNo = 0;
+    let populatedRowsCount = 0;
+
+    for (let i = 0; i < data.length; i++) {
+      const existingName = String(data[i][4] || '').trim();
+      if (existingName) {
+        populatedRowsCount++;
+      } else if (targetRow === -1) {
+        targetRow = i + 5;
+        assignedNo = Number(data[i][0]) || (populatedRowsCount + 1);
+      }
+    }
+
+    if (targetRow === -1) {
+      targetRow = lastRow + 1;
+      assignedNo = populatedRowsCount + 1;
+    }
+
+    const todayStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    const namaBibFinal = String(payload.namaBib).toUpperCase().substring(0, 12);
+    const instansiClean = String(payload.instansi || '').trim();
+    const kategoriFinal = String(payload.kategori || 'Umum (Non-Karyawan)').trim() || 'Umum (Non-Karyawan)';
+    const jerseyFinal = instansiClean || String(payload.jersey || '-').trim() || '-';
+    const cleanWa = String(payload.wa || '').replace(/^'/, '').trim();
+
+    const rowValues = [
+      assignedNo,
+      "'" + assignedBib,
+      todayStr,
+      "'" + publicMarker,
+      payload.nama.trim(),
+      namaBibFinal,
+      payload.gender,
+      payload.tglLahir,
+      String(payload.usia),
+      "'" + cleanWa,
+      payload.email.trim(),
+      kategoriFinal,
+      jerseyFinal,
+      payload.darurat.trim(),
+      payload.medis.trim(),
+      '',
+      'Belum Check-in',
+      ''
+    ];
+
+    sheet.getRange(targetRow, 1, 1, 18).setValues([rowValues]);
+    SpreadsheetApp.flush();
+
+    let waNotification;
+    try {
+      waNotification = sendWhatsAppTicketNotification({
+        bib: assignedBib,
+        nip: publicMarker,
+        nama: payload.nama.trim(),
+        namaBib: namaBibFinal,
+        wa: cleanWa,
+        tanggalDaftar: todayStr
+      });
+    } catch (waErr) {
+      waNotification = {
+        sent: false,
+        status: 'error',
+        phone: normalizeWhatsAppNumber(cleanWa),
+        qrUrl: buildQrImageUrl(assignedBib),
+        message: 'Notifikasi WA gagal dikirim: ' + waErr.message
+      };
+    }
+
+    return {
+      success: true,
+      bib: assignedBib,
+      nip: publicMarker,
+      nama: payload.nama.trim(),
+      namaBib: namaBibFinal,
+      wa: cleanWa,
+      kategori: kategoriFinal,
+      jersey: jerseyFinal,
+      ktpUrl: '',
+      tanggalDaftar: todayStr,
+      waNotification: waNotification
+    };
+  } catch (err) {
+    return {
+      success: false,
+      message: 'Gagal menyimpan pendaftaran peserta umum: ' + err.message
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
  * Melakukan Check-In peserta saat panitia melakukan Scan QR Code / Input BIB
  */
 function checkInParticipant(bibCode) {
@@ -1085,7 +1302,9 @@ function buildWhatsAppTicketMessage(ticket, qrUrl, driveUrl) {
     '',
     '🎫 *Nomor BIB:* ' + String(ticket.bib || '-'),
     '🏷️ *Nama di BIB:* ' + String(ticket.namaBib || '-'),
-    '🪪 *NIP Karyawan:* ' + String(ticket.nip || '-'),
+    String(ticket.nip || '').trim().toUpperCase() === 'UMUM'
+      ? '👥 *Kategori:* Peserta Umum (Non-Karyawan)'
+      : '🪪 *NIP Karyawan:* ' + String(ticket.nip || '-'),
     '📅 *Tanggal Daftar:* ' + String(ticket.tanggalDaftar || '-'),
   ];
 
